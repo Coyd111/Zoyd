@@ -476,7 +476,7 @@ controle visuel du ou des ecrans corriges en production.
 | 3 - copie et finition | ZD-15 a ZD-18 | `2d7ea8a`, `7656acb` | corrige, deploye, verifie en production ; ZD-19 differe (coordonnees actuelles conservees) |
 | 4 - donnees reelles et mobile | ZD-20 a ZD-22 | `318f7c2`, `ab0ad16` | corrige, deploye et verifie en production |
 | 5 - images et polices | ZD-23, ZD-24 | `4079ef5`, `8f836b7` | corrige, deploye et verifie en production |
-| 6 - graphe JavaScript public | ZD-25, ZD-26 | a venir | corrige, verification locale ; deploiement a suivre |
+| 6 - graphe JavaScript public | ZD-25, ZD-26 | `0f42b13`, `a7152cb` | corrige, deploye et verifie en production |
 
 Verification production du Lot 1 (`buildId bf712ad0f2ad`) : `/mode` ne
 promet plus ni prix ni capacite ; `/classements` affiche `NC` pour le compte
@@ -762,10 +762,27 @@ Trois problemes ont ete trouves en relisant le diff, puis corriges :
 
 ### Gates du Lot 6
 
-TypeScript application et serveur, ESLint, 179 fichiers / 1680 tests
-Vitest, build Vite, audit du bundle public et 33 tests Playwright cibles
-sont verts. La suite Playwright complete et la verification production
-sont consignees apres leur execution.
+TypeScript application et serveur, ESLint complet, 179 fichiers / 1681
+tests Vitest, build Vite final sans sourcemaps et audit du bundle public
+sont verts. La suite Playwright a ete rejouee par lots apres trois
+interruptions de serveur : 124 tests UI verifies (dont `responsive` E,
+flake connu sous charge et vert au retry) et 197 tests API, sans echec
+de regression.
+
+### Verification production du Lot 6
+
+Build `a7152cb5a44b`, 11/11 controles passes :
+
+- `/` et `/auth/login` : aucun chunk temps reel, aucune requete privee,
+  225,6 Ko de JS sur la landing ;
+- apres connexion du compte de test : `AppLayout` et le client temps reel
+  se chargent, puis six requetes privees partent — `/api/chat/bootstrap`,
+  `/api/wallet/me`, `/api/matches`, `/api/tournaments`,
+  `/api/realtime/auth/session` et `/api/realtime/state/bootstrap`.
+
+Le comportement est donc exactement inverse de l'etat initial : le
+visiteur anonyme ne paie plus le temps reel, et le joueur connecte le
+recupere integralement.
 
 ---
 

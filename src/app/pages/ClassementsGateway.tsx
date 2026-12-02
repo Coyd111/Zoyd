@@ -25,13 +25,13 @@
  * ClassementsPage.tsx.
  */
 import React, { Suspense } from 'react';
-import AppLayout from '../layouts/AppLayout';
 import { Skeleton } from '../components/ui/Skeleton';
 import { useAuthStore } from '../stores/authStore';
 import PublicClassementsPage from './PublicClassementsPage';
 
 // Lazy : la page authentifiee reste dans son chunk dedie (comme elle
 // l'etait quand le routeur la chargait directement).
+const AppLayout = React.lazy(() => import('../layouts/AppLayout'));
 const AuthedClassements = React.lazy(() => import('./ClassementsPage'));
 
 const GatewayLoading: React.FC = () => (
@@ -58,11 +58,13 @@ const ClassementsGateway: React.FC = () => {
   if (isLoading) return <GatewayLoading />;
   if (!isAuthenticated) return <PublicClassementsPage />;
   return (
-    <AppLayout>
-      <Suspense fallback={<RowsFallback />}>
-        <AuthedClassements />
-      </Suspense>
-    </AppLayout>
+    <Suspense fallback={<GatewayLoading />}>
+      <AppLayout>
+        <Suspense fallback={<RowsFallback />}>
+          <AuthedClassements />
+        </Suspense>
+      </AppLayout>
+    </Suspense>
   );
 };
 

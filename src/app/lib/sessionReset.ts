@@ -15,7 +15,7 @@
  * PIEGE : chaque etape est isolee dans un try/catch : une purge partielle
  * ne doit pas empecher les autres stores d'etre vides.
  */
-import { useSocketStore } from '../stores/socketStore';
+import { resetRealtimeSession } from './realtimeReset';
 import { useWalletStore } from '../stores/walletStore';
 import { useMatchStore } from '../stores/matchStore';
 import { useTournamentStore } from '../stores/tournamentStore';
@@ -40,7 +40,7 @@ import { useToastStore } from '../stores/toastStore';
  */
 export const resetAllSessionStores = () => {
   try {
-    useSocketStore.getState().disconnect();
+    resetRealtimeSession();
   } catch { /* store non initialisé */ }
   try {
     useWalletStore.setState({

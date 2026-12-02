@@ -15,6 +15,7 @@
  * laisse l'interface affichee sans jamais resynchroniser.
  */
 import React from 'react';
+import '../lib/sessionResetRegistration';
 import { Outlet, Navigate, useLocation } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import { Navbar } from '../components/layout/Navbar';

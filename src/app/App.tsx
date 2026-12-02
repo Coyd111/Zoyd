@@ -1,13 +1,16 @@
 /**
- * App.tsx - racine de l'application : providers, bootstrap de session, routeur.
+ * App.tsx - racine de l'application : providers, bootstrap public, routeur.
  *
- * Monte dans cet ordre : useServiceWorker, useAuthSessionBootstrap,
- * useChatSessionBootstrap, useWalletSessionBootstrap, puis ErrorBoundary ->
- * HelmetProvider -> MotionConfig -> RouterProvider. Les hooks de bootstrap
- * tournent avant le routeur : ils remplissent les stores lus par les ecrans.
+ * Monte dans cet ordre : useServiceWorker, useAuthSessionBootstrap, puis
+ * ErrorBoundary -> HelmetProvider -> MotionConfig -> RouterProvider.
  *
+ * INVARIANT : les bootstraps chat et wallet ne sont PAS ici. Ils vivent dans
+ * SessionCollectionsBootstrap (chunk prive), dont l'evaluation enregistre le
+ * gestionnaire de purge AVANT que ces effets puissent ecrire. Un 401 pendant
+ * le chargement de ce chunk ne doit donc pas laisser le solde ou les
+ * messages du compte precedent visibles chez le nouveau compte.
  * INVARIANT : SEOHead ne fonctionne que sous HelmetProvider. Deplace-le, et
- * le titre, la canonique et les cartes Open Graph de chaque page disparaisent.
+ * le titre, la canonique et les cartes Open Graph de chaque page disparaissent.
  * INVARIANT : MotionConfig reducedMotion="user" neutralise les animations JS ;
  * 26 composants sont animes par motion, la preference CSS ne les atteint pas.
  * PIEGE : le bootstrap ne purge la session que sur un vrai 401 ; un timeout
@@ -20,9 +23,7 @@ import { useEffect } from 'react';
 import { router } from './routes';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { useAuthSessionBootstrap } from './hooks/useAuthSessionBootstrap';
-import { useChatSessionBootstrap } from './hooks/useChatSessionBootstrap';
 import { useServiceWorker } from './hooks/useServiceWorker';
-import { useWalletSessionBootstrap } from './hooks/useWalletSessionBootstrap';
 
 /**
  * Publie la preference systeme resolue sur `<html>`, ce qui la rend
@@ -40,8 +41,9 @@ function MotionPreferenceReporter() {
 export default function App() {
   useServiceWorker();
   useAuthSessionBootstrap();
-  useChatSessionBootstrap();
-  useWalletSessionBootstrap();
+  // useChatSessionBootstrap et useWalletSessionBootstrap vivent dans
+  // SessionCollectionsBootstrap (chunk prive), apres l'enregistrement du
+  // gestionnaire de purge de session.
   return (
     <ErrorBoundary>
       <HelmetProvider>

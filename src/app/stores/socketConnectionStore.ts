@@ -22,6 +22,7 @@
  * conditionner a un compteur de matchs.
  */
 import { create } from 'zustand';
+import { setRealtimeResetHandler } from '../lib/realtimeReset';
 import type { User } from './authStore';
 import { useAuthStore } from './authStore';
 import { useWalletStore } from './walletStore';
@@ -430,3 +431,7 @@ connect: (user) => {
     }
   },
 }));
+
+// Si ce module est charge, sessionReset peut deconnecter le socket sans
+// l'importer statiquement. Sinon aucun socket n'existe : rien a purger.
+setRealtimeResetHandler(() => useSocketConnectionStore.getState().disconnect());

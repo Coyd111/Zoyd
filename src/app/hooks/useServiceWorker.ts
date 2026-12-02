@@ -22,7 +22,6 @@
  */
 import { useEffect, useState, useRef } from 'react';
 import { useAuthStore } from '../stores/authStore';
-import { subscribeToRealtimePush } from '../lib/realtimeClient';
 import { logWarning } from '../lib/logger';
 import { waitForServiceWorkerReady } from '../lib/serviceWorkerReady';
 
@@ -146,7 +145,10 @@ export function useServiceWorker() {
     navigator.serviceWorker.ready
       .then((registration) => {
         pushSubscribedFor.add(user.id);
-        return subscribeToRealtimePush(user, registration);
+        // Le client Socket.IO n'est charge que si un utilisateur a deja
+        // accorde les notifications : jamais sur une page publique anonyme.
+        return import('../lib/realtimeClient')
+          .then(({ subscribeToRealtimePush }) => subscribeToRealtimePush(user, registration));
       })
       .catch((err) => {
         pushSubscribedFor.delete(user.id);
@@ -171,6 +173,7 @@ export function useServiceWorker() {
       try {
         const registration = await waitForServiceWorkerReady();
         if (registration) {
+          const { subscribeToRealtimePush } = await import('../lib/realtimeClient');
           await subscribeToRealtimePush(user, registration);
         }
       } catch (err) {

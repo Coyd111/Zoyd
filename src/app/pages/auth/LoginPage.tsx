@@ -17,7 +17,7 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
+import { z } from 'zod/mini';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { motion } from 'motion/react';
 import { toast } from '../../lib/toast';
@@ -34,8 +34,8 @@ import Illustration from '../../components/ui/Illustration';
 import { getPostLoginPath } from '../../lib/postLoginRedirect';
 
 const loginSchema = z.object({
-  emailOrPseudo: z.string().min(1, 'Email ou pseudo requis'),
-  password: z.string().min(8, 'Le mot de passe doit contenir au moins 8 caractères'),
+  emailOrPseudo: z.string().check(z.minLength(1, 'Email ou pseudo requis')),
+  password: z.string().check(z.minLength(8, 'Le mot de passe doit contenir au moins 8 caractères')),
 });
 
 type LoginFormData = z.infer<typeof loginSchema>;

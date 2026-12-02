@@ -18,6 +18,10 @@
  * organise la resynchronisation.
  * PIEGE : le push et l'authentification temps reel utilisent un Bearer, pas
  * le cookie applicatif.
+ * PIEGE : ce module peut etre charge par le push SEUL (useServiceWorker),
+ * donc avant socketConnectionStore. Il enregistre lui-meme un reset minimal
+ * dans realtimeReset : sans lui, une bascule A -> B laissait la session
+ * temps reel de A vivante, faute de gestionnaire enregistre.
  */
 import { io } from 'socket.io-client';
 import type { Socket } from 'socket.io-client';
@@ -26,6 +30,7 @@ import type { User } from '../stores/authStore';
 // -> socketConnectionStore -> nous-memes. Passer par le module feuille casse
 // le cycle (cf. apiUrl.ts).
 import { getApiUrl, getBaseUrl } from './apiUrl';
+import { setRealtimeResetHandler } from './realtimeReset';
 import type { ChatChannelDef, ChatMessage } from '../stores/chatStore';
 import type { Match } from '../stores/matchStore';
 import type { Tournament } from '../stores/tournamentStore';
@@ -101,6 +106,7 @@ let boundHandlers: RealtimeHandlers | null = null;
 let identifiedUser: Pick<User, 'id' | 'pseudo' | 'role'> | null = null;
 let activeSession: RealtimeSession | null = null;
 let sessionPromise: Promise<RealtimeSession> | null = null;
+let sessionPromiseUserId: string | null = null;
 
 const isSessionValid = (session: RealtimeSession | null, user: User) => {
   if (!session) return false;
@@ -113,12 +119,17 @@ const ensureRealtimeSession = async (user: User) => {
     return activeSession as RealtimeSession;
   }
 
-  if (sessionPromise) {
+  // PIEGE (A -> B) : ne JAMAIS partager une session en VOL avec un autre
+  // compte. La promesse n'a pas de garde d'identite : sur une bascule
+  // pendant le POST du compte A, B attendait la session de A puis repartait
+  // avec son token temps reel (rooms user:A, notifications de A).
+  if (sessionPromise && sessionPromiseUserId === user.id) {
     return sessionPromise;
   }
 
   // La session app est prouvée par le cookie httpOnly (credentials:include),
   // plus besoin du token en JS.
+  sessionPromiseUserId = user.id;
   sessionPromise = fetch(getApiUrl('/api/realtime/auth/session'), {
     method: 'POST',
     credentials: 'include',
@@ -137,6 +148,7 @@ const ensureRealtimeSession = async (user: User) => {
     })
     .finally(() => {
       sessionPromise = null;
+      sessionPromiseUserId = null;
     });
 
   return sessionPromise;
@@ -470,3 +482,9 @@ export const unsubscribeFromRealtimePush = async (user: User, registration: Serv
 
   await subscription.unsubscribe();
 };
+
+// Reset minimal garanti des que ce module est evalue (chargement push seul,
+// sans socketConnectionStore) : invalide la session temps reel en cours et
+// coupe le socket. socketConnectionStore, s'il se charge ensuite, remplace
+// ce handler par la purge complete du store (presence incluse).
+setRealtimeResetHandler(disconnectRealtimeSocket);

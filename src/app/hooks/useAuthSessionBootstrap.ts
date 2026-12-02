@@ -2,37 +2,23 @@
  * useAuthSessionBootstrap - revalide la session au chargement de l'application.
  *
  * Appelle GET /api/auth/me (le cookie httpOnly part tout seul), puis hydrate
- * le store d'authentification. Enregistre aussi la purge de session dans le
- * registre sessionPurge.ts, branche au chargement du module.
+ * le store d'authentification. La purge lourde est enregistree separement
+ * par sessionResetRegistration, dans le runtime prive charge a la demande.
  *
  * INVARIANT : le cookie est la seule preuve de session. Aucun token n'est
  * lu ni ecrit en JavaScript, et expiresAt n'est qu'un MIROIR cote store.
  * PIEGE : la purge n'a lieu que sur un vrai 401. Un cold-start Render
  * (timeout 30 s) ou un 502 doivent proposer un reessai, pas ejecter le joueur
  * alors que son cookie est valide.
- * PIEGE : l'enregistrement du handler de purge se fait au CHARGEMENT du
- * module (top-level de App.tsx), donc avant le premier rendu et avant toute
- * requete : ne pas le deplacer dans un useEffect.
+ * PIEGE : un 401 anonyme n'a aucune donnee metier a purger. Sur une session
+ * deja utilisee, le module prive a deja enregistre la purge : elle reste
+ * synchrone et n'attend jamais un import dynamique.
  */
 import { useEffect, useRef } from 'react';
 import { toast } from '../lib/toast';
 import { fetchCurrentUser, type AuthResponse } from '../lib/authApi';
-import { resetAllSessionStores } from '../lib/sessionReset';
-import { setSessionPurgeHandler } from '../lib/sessionPurge';
+import { purgeSessionStores } from '../lib/sessionPurge';
 import { useAuthStore } from '../stores/authStore';
-
-// `apiClient` ne peut pas importer `sessionReset` : le module tire le store
-// socket, ce qui refermait le graphe d'imports
-// apiClient -> sessionReset -> socketStore -> socketConnectionStore ->
-// realtimeClient -> apiClient.
-//
-// On lui passe donc la purge par registre. L'enregistrement se fait AU
-// CHARGEMENT de ce module, appele au top-level de `App.tsx` : il est donc
-// garanti avant le premier rendu et avant toute requête réseau, et la purge
-// reste synchrone — un import dynamique l'aurait retardee d'un tick, ce qui
-// laissait une fenêtre où une reconnexion pouvait écrire ses propres données
-// avant que la purge de l'ancienne session ne tombe.
-setSessionPurgeHandler(resetAllSessionStores);
 
 // Cookie-only : au chargement, la session est revalidée via GET /api/auth/me
 // (le cookie httpOnly part automatiquement). Pas de token en JS.
@@ -43,7 +29,7 @@ export const useAuthSessionBootstrap = () => {
   const bootstrappedRef = useRef(false);
 
   const logoutAndPurge = () => {
-    resetAllSessionStores();
+    purgeSessionStores();
     logout();
   };
 

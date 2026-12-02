@@ -7,11 +7,10 @@
  * INVARIANT : ce fichier ne doit JAMAIS importer un store. C'est tout son
  * interet : il casse le cycle apiClient -> sessionReset -> socketStore ->
  * socketConnectionStore -> realtimeClient -> apiClient.
- * INVARIANT : l'enregistrement se fait au CHARGEMENT du module qui connait
- * les stores (useAuthSessionBootstrap), donc avant le premier rendu et avant
- * toute requete. Une purge differee ouvrirait une fenetre ou une
- * reconnexion ecrirait ses donnees avant que celles de l'ancienne session
- * soient effacees.
+ * INVARIANT : l'enregistrement se fait a l'evaluation de
+ * sessionResetRegistration, importe par le runtime prive. Sur une session
+ * deja utilisee, la purge est donc disponible avant toute requete privee.
+ * Un visiteur anonyme n'a aucune donnee metier a purger.
  * PIEGE : purgeSessionStores est SILENCIEUX si aucun gestionnaire n'est
  * branche. Ne pas "corriger" ce silence par une exception : une purge ratee
  * ne doit jamais masquer la reponse d'origine.
@@ -29,15 +28,10 @@
 //   apiClient -> sessionReset -> socketStore -> socketConnectionStore
 //             -> realtimeClient -> apiClient
 //
-// Un `import()` différé coupait le cycle, mais Vite signalait alors que le
-// module est DÉJÀ statiquement importé ailleurs (`useAuthSessionBootstrap`)
-// et que l'import dynamique ne le sortait donc pas dans un autre chunk :
-// un avertissement permanent, monté pour rien.
-//
-// On passe donc par un registre : `apiClient` ne connaît plus que ce fichier,
-// qui n'importe rien. Le vrai travail est enregistré au chargement de
-// `useAuthSessionBootstrap` — appelé au top-level de `App.tsx`, donc avant
-// le premier rendu et avant toute requête.
+// On passe donc par un registre : `apiClient` ne connaît que ce fichier,
+// qui n'importe rien. Le vrai travail est enregistre a l'evaluation de
+// `sessionResetRegistration`, importe par le runtime prive paresseux. Sur
+// un changement de compte dans la meme SPA, ce module est deja charge.
 // ─────────────────────────────────────────────────────────────────────────────
 
 type SessionPurgeHandler = () => void;

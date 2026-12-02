@@ -56,17 +56,16 @@ describe('registre de purge de session', () => {
 });
 
 describe('branche applicative de la purge', () => {
-  it('useAuthSessionBootstrap enregistre la vraie purge', async () => {
+  it('le runtime prive enregistre la vraie purge', async () => {
     // `resetModules` donne un graphe de modules neuf : il faut importer le
-    // registre ET le hook DANS ce graphe. Importer le registre en haut de
-    // fichier donnerait une autre instance que celle dans laquelle le hook
-    // s'enregistre — le test passerait ou échouerait pour la mauvaise
-    // raison.
+    // registre ET le module prive DANS ce graphe. Importer le registre en
+    // haut de fichier donnerait une autre instance que celle dans laquelle
+    // le module prive s'enregistre.
     vi.resetModules();
     const purge = await import('./sessionPurge');
     purge.setSessionPurgeHandler(null);
 
-    await import('../hooks/useAuthSessionBootstrap');
+    await import('./sessionResetRegistration');
     const { useWalletStore } = await import('../stores/walletStore');
 
     // Le solde du compte précédent : c'est LA donnée qui ne doit jamais
@@ -129,5 +128,27 @@ describe('branche applicative de la purge', () => {
     const friends = useFriendsStore.getState();
     expect(friends.reports).toEqual([]);
     expect(friends.pendingId).toBeNull();
+  });
+
+  it('realtimeReset deconnecte un socket deja charge sans importer Socket.IO', async () => {
+    // `realtimeReset` est un registre FEUILLE : sessionReset peut purger le
+    // temps reel sans importer Socket.IO. Teste directement ici, sans dependre
+    // du partage d'instance ESM entre modules sous `vi.resetModules()`.
+    vi.resetModules();
+    const realtime = await import('./realtimeReset');
+    const disconnect = vi.fn();
+    realtime.setRealtimeResetHandler(disconnect);
+
+    realtime.resetRealtimeSession();
+    expect(disconnect).toHaveBeenCalledTimes(1);
+
+    // Desenregistrement : la purge suivante est silencieuse, sans throw.
+    realtime.setRealtimeResetHandler(null);
+    expect(() => realtime.resetRealtimeSession()).not.toThrow();
+
+    // Une purge ratee ne doit jamais masquer l'erreur d'origine (401).
+    realtime.setRealtimeResetHandler(() => { throw new Error('socket indisponible'); });
+    expect(() => realtime.resetRealtimeSession()).not.toThrow();
+    realtime.setRealtimeResetHandler(null);
   });
 });

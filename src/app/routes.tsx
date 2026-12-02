@@ -1,6 +1,6 @@
 /**
  * routes.tsx - routeur du front : 35 entrees, statiques pour l'accueil et
- * l'authentification, paresseuses pour tout le reste.
+ * la connexion, paresseuses pour tout le reste.
  *
  * createBrowserRouter. RootLayout est la racine, AppLayout enveloppe les
  * ecrans authentifies. Les pages legales sont hors AppLayout (pas de session
@@ -11,30 +11,20 @@
  * `requireAdmin` d'AppLayout, qui est de l'UX, PAS une securite. La seule
  * barriere reelle est serveur (requireAdmin / requireAdmin2fa sur /api/admin/*).
  * PIEGE : toute page ajoutee ici doit l'etre via un loader paresseux, sauf
- * s'il s'agit de l'accueil, de l'auth, d'une page legale ou du 404.
+ * s'il s'agit de l'accueil ou de la connexion.
  * PIEGE : deux routes de compatibilite redirigent les URLs accentuees vers
  * les URLs ASCII ; les supprimer casse les liens deja partages.
  */
 import { createBrowserRouter, Navigate } from 'react-router';
 import RootLayout from './layouts/RootLayout';
 import AuthLayout from './layouts/AuthLayout';
-import AppLayout from './layouts/AppLayout';
 import { RouteErrorBoundary } from './components/RouteErrorBoundary';
 import { isStaleChunkError, chunkRetryKey, reloadWithFreshBuild } from '../lib/buildVersion';
 
-// Critical pages loaded synchronously (landing + auth)
+// Seuls la landing et le login restent synchrones. Les autres pages
+// publiques sont paresseuses : elles n'alourdissent pas ces deux entrees.
 import LoginPage from './pages/auth/LoginPage';
-import RegisterPage from './pages/auth/RegisterPage';
-import ActivatePage from './pages/auth/ActivatePage';
-import ForgotPasswordPage from './pages/auth/ForgotPasswordPage';
-import NotFoundPage from './pages/NotFoundPage';
 import RootIndexPage from './pages/RootIndexPage';
-import ConditionsPage from './pages/legal/ConditionsPage';
-import LitigesPage from './pages/legal/LitigesPage';
-import AntiFraudePage from './pages/legal/AntiFraudePage';
-import ConfidentialitePage from './pages/legal/ConfidentialitePage';
-import MentionsPage from './pages/legal/MentionsPage';
-import JeuResponsablePage from './pages/legal/JeuResponsablePage';
 
 // Lazy page loaders — retry sur chunk périmé (déploiement entre le
 // chargement de la page et le premier rendu paresseux : le hash du chunk a
@@ -62,6 +52,21 @@ const lazyWithRetry = (loader: () => Promise<{ default: React.ComponentType }>) 
     throw error;
   }
 };
+const registerLoader = lazyWithRetry(() => import('./pages/auth/RegisterPage'));
+const activateLoader = lazyWithRetry(() => import('./pages/auth/ActivatePage'));
+const forgotLoader = lazyWithRetry(() => import('./pages/auth/ForgotPasswordPage'));
+const notFoundLoader = lazyWithRetry(() => import('./pages/NotFoundPage'));
+const conditionsLoader = lazyWithRetry(() => import('./pages/legal/ConditionsPage'));
+const litigesLoader = lazyWithRetry(() => import('./pages/legal/LitigesPage'));
+const antiFraudeLoader = lazyWithRetry(() => import('./pages/legal/AntiFraudePage'));
+const confidentialiteLoader = lazyWithRetry(() => import('./pages/legal/ConfidentialitePage'));
+const mentionsLoader = lazyWithRetry(() => import('./pages/legal/MentionsPage'));
+const jeuResponsableLoader = lazyWithRetry(() => import('./pages/legal/JeuResponsablePage'));
+const appLayoutLoader = lazyWithRetry(() => import('./layouts/AppLayout'));
+const adminLayoutLoader = lazyWithRetry(async () => {
+  const { default: AppLayoutComponent } = await import('./layouts/AppLayout');
+  return { default: () => <AppLayoutComponent requireAdmin /> };
+});
 const modeLoader = lazyWithRetry(() => import('./pages/ModeSelectionPage'));
 const hubLoader = lazyWithRetry(() => import('./pages/mj/HubMJPage'));
 const createMatchLoader = lazyWithRetry(() => import('./pages/mj/CreateMatchPage'));
@@ -103,15 +108,15 @@ export const router = createBrowserRouter([
           },
           {
             path: 'register',
-            Component: RegisterPage,
+            lazy: registerLoader,
           },
           {
             path: 'activate',
-            Component: ActivatePage,
+            lazy: activateLoader,
           },
           {
             path: 'forgot',
-            Component: ForgotPasswordPage,
+            lazy: forgotLoader,
           },
         ],
       },
@@ -122,31 +127,31 @@ export const router = createBrowserRouter([
       // Pages légales publiques (pas de login requis)
       {
         path: 'conditions',
-        Component: ConditionsPage,
+        lazy: conditionsLoader,
       },
       {
         path: 'reglement-litiges',
-        Component: LitigesPage,
+        lazy: litigesLoader,
       },
       {
         path: 'anti-fraude',
-        Component: AntiFraudePage,
+        lazy: antiFraudeLoader,
       },
       {
         path: 'confidentialite',
-        Component: ConfidentialitePage,
+        lazy: confidentialiteLoader,
       },
       {
         path: 'mentions',
-        Component: MentionsPage,
+        lazy: mentionsLoader,
       },
       {
         path: 'jeu-responsable',
-        Component: JeuResponsablePage,
+        lazy: jeuResponsableLoader,
       },
       {
         path: 'mj',
-        element: <AppLayout />,
+        lazy: appLayoutLoader,
         errorElement: <RouteErrorBoundary />,
         children: [
           {
@@ -187,7 +192,7 @@ export const router = createBrowserRouter([
       // Other top-level routes
       {
         path: 'wallet',
-        element: <AppLayout />,
+        lazy: appLayoutLoader,
         errorElement: <RouteErrorBoundary />,
         children: [
           {
@@ -198,7 +203,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'earnings',
-        element: <AppLayout />,
+        lazy: appLayoutLoader,
         errorElement: <RouteErrorBoundary />,
         children: [{ index: true, lazy: earningsLoader }],
       },
@@ -211,13 +216,13 @@ export const router = createBrowserRouter([
       },
       {
         path: 'chat',
-        element: <AppLayout />,
+        lazy: appLayoutLoader,
         errorElement: <RouteErrorBoundary />,
         children: [{ index: true, lazy: chatLoader }],
       },
       {
         path: 'profil',
-        element: <AppLayout />,
+        lazy: appLayoutLoader,
         errorElement: <RouteErrorBoundary />,
         children: [
           { index: true, lazy: profilLoader },
@@ -226,13 +231,13 @@ export const router = createBrowserRouter([
       },
       {
         path: 'parametres',
-        element: <AppLayout />,
+        lazy: appLayoutLoader,
         errorElement: <RouteErrorBoundary />,
         children: [{ index: true, lazy: parametresLoader }],
       },
       {
         path: 'br-league',
-        element: <AppLayout />,
+        lazy: appLayoutLoader,
         errorElement: <RouteErrorBoundary />,
         children: [
           { index: true, lazy: leagueLoader },
@@ -243,7 +248,7 @@ export const router = createBrowserRouter([
         // Battle Royale : salon unique, un seul match. Distinct de br-league
         // (5 jours, top 40) et de mj (1v1-5v5).
         path: 'br',
-        element: <AppLayout />,
+        lazy: appLayoutLoader,
         errorElement: <RouteErrorBoundary />,
         children: [
           { index: true, lazy: brLoader },
@@ -252,19 +257,19 @@ export const router = createBrowserRouter([
       },
       {
         path: 'infos',
-        element: <AppLayout />,
+        lazy: appLayoutLoader,
         errorElement: <RouteErrorBoundary />,
         children: [{ index: true, lazy: leaksLoader }],
       },
       {
         path: 'admin',
-        element: <AppLayout requireAdmin />,
+        lazy: adminLayoutLoader,
         errorElement: <RouteErrorBoundary />,
         children: [{ index: true, lazy: adminLoader }],
       },
       {
         path: '*',
-        Component: NotFoundPage,
+        lazy: notFoundLoader,
       },
     ],
   },

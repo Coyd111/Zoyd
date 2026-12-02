@@ -125,15 +125,36 @@ describe('course d identite — sessionPromise (P11 C2)', () => {
     expect(socketB.auth).toEqual({ token: 'token-b' });
   });
 
-  it('sans deconnexion : un second appel pendant le vol reutilise la meme promesse (deja correct)', async () => {
+  it('sans deconnexion : un second COMPTE pendant le vol obtient sa PROPRE session', async () => {
+    // PIEGE (revue du correctif) : l'ancien test verrouillait le comportement
+    // NON SÛR — « agrege a la promesse en vol », ce qui faisait porter a B le
+    // token de A (rooms user:A, notifications de A). La promesse est desormais
+    // liee a un compte : B doit lancer son propre POST.
     stubSessionFetch({ hangFirst: true, session: { userId: 'user-b', token: 'token-b' } });
     const userA = makeUser('user-a', 'Alice');
     const userB = makeUser('user-b', 'Bob');
 
-    void connectRealtimeSocket(userA);
-    void connectRealtimeSocket(userB); // second appel : agrege a la promesse en vol (comportement pre-existant)
+    void connectRealtimeSocket(userA); // POST de A : reste en vol
+    const socketB = await connectRealtimeSocket(userB); // B : NOUVEAU POST
+
+    expect(sessionCalls).toBe(2);
+    expect(socketB.auth).toEqual({ token: 'token-b' });
+  });
+
+  it('meme compte pendant le vol : la promesse est partagee, pas de double POST', async () => {
+    // Le garde d'identite ne doit pas degrader le cas nominal : deux appels
+    // concurrents du MEME compte partagent la session en vol.
+    stubSessionFetch({ hangFirst: false, session: { userId: 'user-a', token: 'token-a' } });
+    const userA = makeUser('user-a', 'Alice');
+
+    const [socket1, socket2] = await Promise.all([
+      connectRealtimeSocket(userA),
+      connectRealtimeSocket(userA),
+    ]);
 
     expect(sessionCalls).toBe(1);
+    expect(socket1).toBe(socket2);
+    expect(socket1.auth).toEqual({ token: 'token-a' });
   });
 });
 

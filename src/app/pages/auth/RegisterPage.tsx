@@ -17,7 +17,7 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
+import { z } from 'zod/mini';
 import { Link, useNavigate } from 'react-router';
 import { motion, AnimatePresence } from 'motion/react';
 import { toast } from '../../lib/toast';
@@ -61,27 +61,28 @@ import { urlIllustration } from '../../lib/illustrations';
 // règles s'appliquent bien à ce que l'utilisateur saisit réellement.
 // `z.coerce.number()` est remplacé par un union + transform : il type l'entrée
 // du resolver en `unknown`, ce qui le rend incompatible avec le resolver RHF.
-const levelCODMSchema = z
-  .union([z.number(), z.string()])
-  .transform((value) => Number(value));
+const levelCODMSchema = z.pipe(
+  z.union([z.number(), z.string()]),
+  z.transform((value) => Number(value)),
+);
 
 const registerFormBaseSchema = z.object({
-  pseudo: z.string().optional(),
-  email: z.string().optional(),
-  phone: z.string().optional(),
-  password: z.string().optional(),
-  confirmPassword: z.string().optional(),
-  gameId: z.string().optional(),
-  levelCODM: levelCODMSchema.optional(),
-  rankMJ: z.string().optional(),
-  rankBR: z.string().optional(),
-  country: z.string().optional(),
-  streamerPseudo: z.string().optional(),
-  controllerType: z.enum(['touch', 'controller', 'emulator', 'pc', 'other']).optional(),
-  device: z.enum(['phone', 'tablet', 'pc', 'other']).optional(),
-  streamerMode: z.boolean().optional(),
-  acceptAdult: z.boolean().optional(),
-  acceptTerms: z.boolean().optional(),
+  pseudo: z.optional(z.string()),
+  email: z.optional(z.string()),
+  phone: z.optional(z.string()),
+  password: z.optional(z.string()),
+  confirmPassword: z.optional(z.string()),
+  gameId: z.optional(z.string()),
+  levelCODM: z.optional(levelCODMSchema),
+  rankMJ: z.optional(z.string()),
+  rankBR: z.optional(z.string()),
+  country: z.optional(z.string()),
+  streamerPseudo: z.optional(z.string()),
+  controllerType: z.optional(z.enum(['touch', 'controller', 'emulator', 'pc', 'other'])),
+  device: z.optional(z.enum(['phone', 'tablet', 'pc', 'other'])),
+  streamerMode: z.optional(z.boolean()),
+  acceptAdult: z.optional(z.boolean()),
+  acceptTerms: z.optional(z.boolean()),
 });
 
 // P2-1 (audit UI) : la promesse etait en haut, la realite en bas — la jauge
@@ -104,40 +105,40 @@ const PASSWORD_RULES = [
   { label: 'Un caractère spécial', test: (value: string) => /[^A-Za-z0-9]/.test(value) },
 ];
 
-const step1Schema = registerFormBaseSchema
-  .extend({
-    // P13 C16 (audit-3) : max 30, aligne sur la troncature serveur
-    // (auth.mjs:439) et sur ParametresPage (maxLength=30) : les deux ecrans
-    // divergeaient (20 ici, 30 a l'edition) pour un meme plafond reel.
-    pseudo: z.string().min(3, 'Minimum 3 caractères').max(30, 'Maximum 30 caractères').optional(),
-    email: z.string().email('Email invalide').optional(),
-    // `.min(8)` laissait passer `+2290165240654` : dix chiffres après l'indicatif
-// alors qu'un mobile béninois en compte huit. Le compte était stocké avec un
-// numéro que ZOYD ne pouvait jamais payer, et l'erreur n'apparaissait qu'au
-// moment du retrait. Même règle que le serveur, appliquée à la saisie.
-phone: z
-  .string()
-  .min(1, 'Numéro requis')
-  .refine((value) => isAnySupportedPhone(value), {
-    message: 'Numéro invalide. Exemple : +229 61 00 00 01',
-  })
-  .optional(),
-    password: z
-      .string()
-      .min(8, 'Minimum 8 caractères')
-      .regex(/[A-Z]/, 'Doit contenir au moins une majuscule')
-      .regex(/[0-9]/, 'Doit contenir au moins un chiffre')
-      .regex(/[^A-Za-z0-9]/, 'Doit contenir au moins un caractère spécial')
-      .optional(),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: 'Les mots de passe ne correspondent pas',
-    path: ['confirmPassword'],
-  });
+const step1Schema = z.extend(registerFormBaseSchema, {
+  // P13 C16 (audit-3) : max 30, aligne sur la troncature serveur
+  // (auth.mjs:439) et sur ParametresPage (maxLength=30) : les deux ecrans
+  // divergeaient (20 ici, 30 a l'edition) pour un meme plafond reel.
+  pseudo: z.optional(z.string().check(
+    z.minLength(3, 'Minimum 3 caractères'),
+    z.maxLength(30, 'Maximum 30 caractères'),
+  )),
+  email: z.optional(z.email('Email invalide')),
+  // La regle telephone reste identique a celle du serveur : huit chiffres
+  // apres l'indicatif pour un mobile beninois, pas seulement une longueur.
+  phone: z.optional(z.string().check(
+    z.minLength(1, 'Numéro requis'),
+    z.refine((value) => isAnySupportedPhone(value), {
+      message: 'Numéro invalide. Exemple : +229 61 00 00 01',
+    }),
+  )),
+  password: z.optional(z.string().check(
+    z.minLength(8, 'Minimum 8 caractères'),
+    z.regex(/[A-Z]/, 'Doit contenir au moins une majuscule'),
+    z.regex(/[0-9]/, 'Doit contenir au moins un chiffre'),
+    z.regex(/[^A-Za-z0-9]/, 'Doit contenir au moins un caractère spécial'),
+  )),
+}).check(z.refine((data) => data.password === data.confirmPassword, {
+  message: 'Les mots de passe ne correspondent pas',
+  path: ['confirmPassword'],
+}));
 
-const step2Schema = registerFormBaseSchema.extend({
-  gameId: z.string().min(1, 'UID CODM requis').optional(),
-  levelCODM: levelCODMSchema.pipe(z.number().min(1, 'Niveau invalide')).optional(),
+const step2Schema = z.extend(registerFormBaseSchema, {
+  gameId: z.optional(z.string().check(z.minLength(1, 'UID CODM requis'))),
+  levelCODM: z.optional(z.pipe(
+    levelCODMSchema,
+    z.number().check(z.gte(1, 'Niveau invalide')),
+  )),
 });
 
 // Les valeurs du formulaire ne sont pas le payload : chaque étape n'en renseigne

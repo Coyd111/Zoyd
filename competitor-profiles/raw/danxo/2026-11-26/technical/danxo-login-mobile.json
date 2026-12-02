@@ -1,0 +1,530 @@
+{
+  "slug": "danxo-login-mobile",
+  "url": "https://danxo.settinglabs.com/connexion",
+  "title": "Connexion · DANXO",
+  "resources": [
+    {
+      "name": "https://danxo.settinglabs.com/games/efootball.webp",
+      "type": "link",
+      "transfer": 53668,
+      "encoded": 53368,
+      "duration": 196.70000000298023
+    },
+    {
+      "name": "https://danxo.settinglabs.com/games/fc27.webp",
+      "type": "link",
+      "transfer": 43892,
+      "encoded": 43592,
+      "duration": 261
+    },
+    {
+      "name": "https://danxo.settinglabs.com/games/codm.webp",
+      "type": "link",
+      "transfer": 44144,
+      "encoded": 43844,
+      "duration": 280.20000000298023
+    },
+    {
+      "name": "https://danxo.settinglabs.com/games/warzone.webp",
+      "type": "link",
+      "transfer": 20968,
+      "encoded": 20668,
+      "duration": 367.6000000089407
+    },
+    {
+      "name": "https://danxo.settinglabs.com/games/fortnite.webp",
+      "type": "link",
+      "transfer": 41392,
+      "encoded": 41092,
+      "duration": 582.2999999970198
+    },
+    {
+      "name": "https://danxo.settinglabs.com/games/tekken8.webp",
+      "type": "link",
+      "transfer": 50070,
+      "encoded": 49770,
+      "duration": 571.5999999940395
+    },
+    {
+      "name": "https://danxo.settinglabs.com/games/freefire.webp",
+      "type": "link",
+      "transfer": 38874,
+      "encoded": 38574,
+      "duration": 581.8000000119209
+    },
+    {
+      "name": "https://danxo.settinglabs.com/games/pubgm.webp",
+      "type": "link",
+      "transfer": 36876,
+      "encoded": 36576,
+      "duration": 574.2999999970198
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/styles-BbF1b2UZ.css",
+      "type": "link",
+      "transfer": 22230,
+      "encoded": 21930,
+      "duration": 188.19999998807907
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/index-7j66JI6a.js",
+      "type": "other",
+      "transfer": 156349,
+      "encoded": 156049,
+      "duration": 369.8999999910593
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/jsx-runtime-DyZJNswf.js",
+      "type": "other",
+      "transfer": 3787,
+      "encoded": 3487,
+      "duration": 398.29999999701977
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/react-dom-DdqeDuuV.js",
+      "type": "other",
+      "transfer": 1782,
+      "encoded": 1482,
+      "duration": 400
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/matchContext-BBjPSEYu.js",
+      "type": "other",
+      "transfer": 22478,
+      "encoded": 22178,
+      "duration": 428.90000000596046
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/api-DN4CiDDj.js",
+      "type": "other",
+      "transfer": 29914,
+      "encoded": 29614,
+      "duration": 348.20000000298023
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/QueryClientProvider-DG8NeCrX.js",
+      "type": "other",
+      "transfer": 573,
+      "encoded": 273,
+      "duration": 408.79999999701977
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/useSelector-BFjCdu7Y.js",
+      "type": "other",
+      "transfer": 571,
+      "encoded": 271,
+      "duration": 403.3999999910593
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/with-selector-D6CcDo68.js",
+      "type": "other",
+      "transfer": 1047,
+      "encoded": 747,
+      "duration": 407.90000000596046
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/preload-helper-CnEkONeH.js",
+      "type": "other",
+      "transfer": 2431,
+      "encoded": 2131,
+      "duration": 409.40000000596046
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/link-C-U2hIkJ.js",
+      "type": "other",
+      "transfer": 2558,
+      "encoded": 2258,
+      "duration": 352.79999999701977
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/useMatch-BUbcTPBA.js",
+      "type": "other",
+      "transfer": 665,
+      "encoded": 365,
+      "duration": 412.29999999701977
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/useNavigate-BWRBk2Ad.js",
+      "type": "other",
+      "transfer": 482,
+      "encoded": 182,
+      "duration": 412.5
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/useRouteContext-DR4mTeen.js",
+      "type": "other",
+      "transfer": 417,
+      "encoded": 117,
+      "duration": 412.59999999403954
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/auth-client-BTSqSjLn.js",
+      "type": "other",
+      "transfer": 13051,
+      "encoded": 12751,
+      "duration": 434.5
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/createLucideIcon-PthtgxMs.js",
+      "type": "other",
+      "transfer": 1841,
+      "encoded": 1541,
+      "duration": 414
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/site-Cyi2co72.js",
+      "type": "other",
+      "transfer": 10609,
+      "encoded": 10309,
+      "duration": 366
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/useRouterState-CZv5VfGa.js",
+      "type": "other",
+      "transfer": 489,
+      "encoded": 189,
+      "duration": 367.1000000089407
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/x-CTzYvfze.js",
+      "type": "other",
+      "transfer": 469,
+      "encoded": 169,
+      "duration": 436.5
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/panther-a29GYbt0.js",
+      "type": "other",
+      "transfer": 1052,
+      "encoded": 752,
+      "duration": 437.1000000089407
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/pwa-DTjioOuL.js",
+      "type": "other",
+      "transfer": 1436,
+      "encoded": 1136,
+      "duration": 446.8999999910593
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/button-DtwXEsT0.js",
+      "type": "other",
+      "transfer": 5611,
+      "encoded": 5311,
+      "duration": 445.8999999910593
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/useQuery-O5KoAFBl.js",
+      "type": "other",
+      "transfer": 395,
+      "encoded": 95,
+      "duration": 448.29999999701977
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/sheet-DryN5RwA.js",
+      "type": "other",
+      "transfer": 6348,
+      "encoded": 6048,
+      "duration": 448.5
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/composite-bdL8ib2-.js",
+      "type": "other",
+      "transfer": 15685,
+      "encoded": 15385,
+      "duration": 457.6000000089407
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/useBaseUiId-I1VS6g0q.js",
+      "type": "other",
+      "transfer": 1175,
+      "encoded": 875,
+      "duration": 485.29999999701977
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/useOpenChangeComplete-B0R7QbxD.js",
+      "type": "other",
+      "transfer": 1911,
+      "encoded": 1611,
+      "duration": 484
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/dropdown-menu-CSkja7-i.js",
+      "type": "other",
+      "transfer": 15367,
+      "encoded": 15067,
+      "duration": 490.59999999403954
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/getPseudoElementBounds-CrtgohOC.js",
+      "type": "other",
+      "transfer": 16095,
+      "encoded": 15795,
+      "duration": 494.80000001192093
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/useValueChanged-TF-b_LKo.js",
+      "type": "other",
+      "transfer": 481,
+      "encoded": 181,
+      "duration": 497.09999999403954
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/DialogTitle-CyUceFC1.js",
+      "type": "other",
+      "transfer": 3114,
+      "encoded": 2814,
+      "duration": 497.40000000596046
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/DialogRoot-Dn3jl2GO.js",
+      "type": "other",
+      "transfer": 430,
+      "encoded": 130,
+      "duration": 500
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/trophy-DJ1WMI6B.js",
+      "type": "other",
+      "transfer": 808,
+      "encoded": 508,
+      "duration": 499.59999999403954
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/games-DTKTXgf7.js",
+      "type": "other",
+      "transfer": 3114,
+      "encoded": 2814,
+      "duration": 500
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/user-round-BhLi6oYt.js",
+      "type": "other",
+      "transfer": 505,
+      "encoded": 205,
+      "duration": 500.20000000298023
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/user-menu-BEPxX5kz.js",
+      "type": "other",
+      "transfer": 3452,
+      "encoded": 3152,
+      "duration": 500
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/check-DrjxoyO3.js",
+      "type": "other",
+      "transfer": 459,
+      "encoded": 159,
+      "duration": 504.20000000298023
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/use-me-CaWUcUp3.js",
+      "type": "other",
+      "transfer": 423,
+      "encoded": 123,
+      "duration": 503.8999999910593
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/input-OMUr_fFI.js",
+      "type": "other",
+      "transfer": 2580,
+      "encoded": 2280,
+      "duration": 506
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/select-CyeN2ikz.js",
+      "type": "other",
+      "transfer": 12126,
+      "encoded": 11826,
+      "duration": 506.09999999403954
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/useControlled-CUtG1pAA.js",
+      "type": "other",
+      "transfer": 514,
+      "encoded": 214,
+      "duration": 506.20000000298023
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/key-round-DEWKhOji.js",
+      "type": "other",
+      "transfer": 587,
+      "encoded": 287,
+      "duration": 509.79999999701977
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/connexion-CVPvh1MA.js",
+      "type": "other",
+      "transfer": 9901,
+      "encoded": 9601,
+      "duration": 507.40000000596046
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/map-pin-CqVJwYeR.js",
+      "type": "other",
+      "transfer": 552,
+      "encoded": 252,
+      "duration": 510.09999999403954
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/user-plus-BM1A5jTj.js",
+      "type": "other",
+      "transfer": 561,
+      "encoded": 261,
+      "duration": 510.20000000298023
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/signup-consent-Cblaopq5.js",
+      "type": "other",
+      "transfer": 514,
+      "encoded": 214,
+      "duration": 511
+    },
+    {
+      "name": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "type": "script",
+      "transfer": 0,
+      "encoded": 0,
+      "duration": 384.59999999403954
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/barlow-latin-400-normal-qiz4-Cze.woff2",
+      "type": "css",
+      "transfer": 22496,
+      "encoded": 22196,
+      "duration": 392.59999999403954
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/big-shoulders-display-latin-900-normal-CW8trzgu.woff2",
+      "type": "css",
+      "transfer": 14316,
+      "encoded": 14016,
+      "duration": 388.29999999701977
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/barlow-latin-500-normal-BPAOfeC8.woff2",
+      "type": "css",
+      "transfer": 22308,
+      "encoded": 22008,
+      "duration": 400.09999999403954
+    },
+    {
+      "name": "https://danxo.settinglabs.com/assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2",
+      "type": "css",
+      "transfer": 22608,
+      "encoded": 22308,
+      "duration": 129.8999999910593
+    },
+    {
+      "name": "https://danxo.settinglabs.com/cdn-cgi/rum?",
+      "type": "xmlhttprequest",
+      "transfer": 300,
+      "encoded": 0,
+      "duration": 81.1000000089407
+    },
+    {
+      "name": "https://danxo.settinglabs.com/api/auth/get-session",
+      "type": "fetch",
+      "transfer": 304,
+      "encoded": 4,
+      "duration": 271.59999999403954
+    }
+  ],
+  "navigation": {
+    "ttfb": 421,
+    "domContentLoaded": 1280,
+    "load": 1429.2000000029802
+  },
+  "paint": [
+    {
+      "name": "first-paint",
+      "startTime": 1068
+    },
+    {
+      "name": "first-contentful-paint",
+      "startTime": 1068
+    }
+  ],
+  "lcp": [
+    {
+      "startTime": 1068,
+      "size": 11718,
+      "tag": "P",
+      "text": "Ton email et ton mot de passe. Sur un nouvel appareil, on t'envoie aussi un code par email."
+    }
+  ],
+  "scripts": [
+    "https://danxo.settinglabs.com/assets/index-7j66JI6a.js",
+    "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+  ],
+  "nextJs": false,
+  "manifest": "https://danxo.settinglabs.com/manifest.json",
+  "domNodes": 260,
+  "images": [
+    {
+      "src": "https://danxo.settinglabs.com/games/efootball.webp",
+      "naturalWidth": 960
+    },
+    {
+      "src": "https://danxo.settinglabs.com/games/fc27.webp",
+      "naturalWidth": 960
+    },
+    {
+      "src": "https://danxo.settinglabs.com/games/codm.webp",
+      "naturalWidth": 512
+    },
+    {
+      "src": "https://danxo.settinglabs.com/games/warzone.webp",
+      "naturalWidth": 960
+    },
+    {
+      "src": "https://danxo.settinglabs.com/games/fortnite.webp",
+      "naturalWidth": 736
+    },
+    {
+      "src": "https://danxo.settinglabs.com/games/tekken8.webp",
+      "naturalWidth": 960
+    },
+    {
+      "src": "https://danxo.settinglabs.com/games/freefire.webp",
+      "naturalWidth": 512
+    },
+    {
+      "src": "https://danxo.settinglabs.com/games/pubgm.webp",
+      "naturalWidth": 512
+    },
+    {
+      "src": "https://danxo.settinglabs.com/games/efootball.webp",
+      "naturalWidth": 960
+    },
+    {
+      "src": "https://danxo.settinglabs.com/games/fc27.webp",
+      "naturalWidth": 960
+    },
+    {
+      "src": "https://danxo.settinglabs.com/games/codm.webp",
+      "naturalWidth": 512
+    },
+    {
+      "src": "https://danxo.settinglabs.com/games/warzone.webp",
+      "naturalWidth": 960
+    },
+    {
+      "src": "https://danxo.settinglabs.com/games/fortnite.webp",
+      "naturalWidth": 736
+    },
+    {
+      "src": "https://danxo.settinglabs.com/games/tekken8.webp",
+      "naturalWidth": 960
+    },
+    {
+      "src": "https://danxo.settinglabs.com/games/freefire.webp",
+      "naturalWidth": 512
+    },
+    {
+      "src": "https://danxo.settinglabs.com/games/pubgm.webp",
+      "naturalWidth": 512
+    }
+  ]
+}

@@ -476,6 +476,7 @@ controle visuel du ou des ecrans corriges en production.
 | 3 - copie et finition | ZD-15 a ZD-18 | `2d7ea8a`, `7656acb` | corrige, deploye, verifie en production ; ZD-19 differe (coordonnees actuelles conservees) |
 | 4 - donnees reelles et mobile | ZD-20 a ZD-22 | `318f7c2`, `ab0ad16` | corrige, deploye et verifie en production |
 | 5 - images et polices | ZD-23, ZD-24 | `4079ef5`, `8f836b7` | corrige, deploye et verifie en production |
+| 6 - graphe JavaScript public | ZD-25, ZD-26 | a venir | corrige, verification locale ; deploiement a suivre |
 
 Verification production du Lot 1 (`buildId bf712ad0f2ad`) : `/mode` ne
 promet plus ni prix ni capacite ; `/classements` affiche `NC` pour le compte
@@ -665,6 +666,106 @@ fichiers / 1679 tests Vitest, Playwright 312 passes (0 echec, 0 flaky),
 complete. La premiere execution Playwright a ete interrompue par le
 budget de 40 minutes pendant la derniere spec ; la relance isolee avec un
 budget de 60 minutes a abouti en 47,5 minutes.
+
+---
+
+## 13. Veille DANXO et optimisation JavaScript du 2026-11-26
+
+### Concurrent examine avant le Lot 6
+
+Le profil public de https://danxo.settinglabs.com/ est conserve dans
+`competitor-profiles/danxo.md`, avec sources datees et mesures brutes.
+DANXO insiste sur le gratuit sans pari, huit jeux et le classement par
+ville/pays. Sur la connexion mobile mesuree, son poids etait superieur a
+la baseline ZOYD (346,4 Ko de JS et 770,7 Ko au total, contre 307,5 et
+485,6 Ko). La menace retenue est donc produit/distribution, pas une
+superiorite de bundle. Aucune creation de compte ni mutation n'a ete
+effectuee sur le concurrent.
+
+### ZD-25 - temps reel et chrome prive charges sans session
+
+- **Constat** : `/` et `/auth/login` transferent 307,5 Ko de JS. Le HTML
+  precharge `socketConnectionStore` et les stores prives, bien qu'aucun
+  handshake socket anonyme n'ait lieu. `RootLayout`, `AppLayout`,
+  `sessionReset` et `useServiceWorker` forment quatre racines statiques.
+- **Correctif** : `SessionCollectionsBootstrap` est paresseux et monte
+  seulement authentifie ; `AppLayout` est paresseux dans les routes et les
+  deux gateways ; `sessionResetRegistration` enregistre la purge dans le
+  runtime prive ; `realtimeReset` garde la deconnexion synchrone sans
+  importer Socket.IO ; le client push n'est importe qu'avec un utilisateur
+  et une permission de notification accordee.
+- **Invariant preserve** : sur un changement A -> B dans la meme SPA, le
+  module prive est deja charge et la purge reste synchrone. Un visiteur
+  anonyme n'a aucune donnee metier a purger.
+
+### ZD-26 - Zod classique et pages hors route dans l'entree
+
+- **Constat** : l'entree brute pese 319,7 Ko. Elle contient l'inscription,
+  les pages legales, le chrome prive, Zod classique et les convertisseurs
+  JSON Schema inutilises par les formulaires.
+- **Correctif** : les schemas de login et d'inscription passent a
+  `zod/mini`, avec les memes regles et messages ; inscription, activation,
+  recuperation, 404 et pages legales utilisent `lazyWithRetry`. Seuls la
+  landing et le login restent synchrones.
+- **Test rouge puis vert** : `scripts/audit-public-bundle.mjs` echouait
+  avec Socket.IO precharge, trois modules Zod classiques, les
+  convertisseurs JSON Schema et 292,1 Ko gzip. Apres correction : dix
+  fichiers JS initiaux, 217,1 Ko gzip, 62 modules dans l'entree et aucun
+  module interdit. Le budget ratchet est fixe a 230 Ko et execute dans CI
+  apres `pnpm build --sourcemap`. Le build deploye reste sans sourcemap.
+
+### Mesure locale du Lot 6
+
+Sur le build Vite de production local, viewport 390 x 844, DPR 3 et
+service worker bloque :
+
+| Mesure | Baseline production | Build local Lot 6 | Gain |
+|---|---:|---:|---:|
+| JS sur `/` | 307,5 Ko | 221,1 Ko | 86,4 Ko (-28,1 %) |
+| JS sur `/auth/login` | 307,5 Ko | 221,1 Ko | 86,4 Ko (-28,1 %) |
+| Total `/auth/login` | 485,6 Ko | 399,6 Ko | 86,0 Ko (-17,7 %) |
+| Entree applicative brute | 319,7 Ko | 126,8 Ko | 192,9 Ko (-60,3 %) |
+| Chemin initial gzip | 292,1 Ko | 214,2 Ko | 77,9 Ko (-26,7 %) |
+
+Aucun chunk Socket.IO et aucune requete privee ne sont observes sur les
+deux pages anonymes locales. Trente-trois tests cibles passent : landing,
+login, inscription, recuperation, deep link, 404, classement anonyme et
+authentifie, accessibilite et reduced motion.
+
+Motion (43,8 Ko gzip) reste charge : il est utilise par la landing, le
+login, les transitions, les toasts et les boutons. Sa reduction demande un
+lot separe (`LazyMotion` ou conversion CSS) et n'est pas revendiquee ici.
+
+### Correctifs issus de la revue du diff
+
+Trois problemes ont ete trouves en relisant le diff, puis corriges :
+
+1. **Bootstraps chat/wallet encore au niveau public.** Ils tournaient dans
+   `App.tsx` alors que le gestionnaire de purge n'etait enregistre que par
+   le chunk prive. Un 401 pendant le chargement de ce chunk pouvait laisser
+   le solde ou les messages du compte precedent chez le nouveau compte.
+   Ils sont deplaces dans `SessionCollectionsBootstrap`, donc apres
+   l'enregistrement du gestionnaire de purge.
+2. **Session temps reel partagee entre comptes.** `ensureRealtimeSession`
+   partageait `sessionPromise` sans garde d'identite : sur une bascule A ->
+   B pendant le POST de A, B recevait le token de A. La promesse porte
+   desormais l'identite attendue. Ce comportement etait verrouille par un
+   test qui affirmait « deja correct » ; il a ete reecrit, et un test
+   prouve que le MEME compte continue de partager la promesse en vol.
+   `realtimeClient` enregistre aussi un reset minimal dans `realtimeReset`
+   a son evaluation, car le push peut le charger seul, sans le store.
+3. **Verrou de bundle limite au chunk d'entree.** Un module interdit dans
+   un chunk precharge nomme autrement passait. L'audit fusionne desormais
+   les sourcemaps de tout le chemin initial (482 modules verifies). Seul
+   `rolldown-runtime-*.js`, artefact de chunking sans logique applicative,
+   est sur liste blanche explicite.
+
+### Gates du Lot 6
+
+TypeScript application et serveur, ESLint, 179 fichiers / 1680 tests
+Vitest, build Vite, audit du bundle public et 33 tests Playwright cibles
+sont verts. La suite Playwright complete et la verification production
+sont consignees apres leur execution.
 
 ---
 

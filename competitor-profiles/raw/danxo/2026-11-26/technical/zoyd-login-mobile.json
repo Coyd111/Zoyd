@@ -1,0 +1,250 @@
+{
+  "slug": "zoyd-login-mobile",
+  "url": "https://zoyd.vercel.app/auth/login",
+  "title": "Connexion — ZOYD",
+  "resources": [
+    {
+      "name": "https://zoyd.vercel.app/assets/index-BDsU_xsU.js",
+      "type": "script",
+      "transfer": 93614,
+      "encoded": 93314,
+      "duration": 523.8000000119209
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/rolldown-runtime-XKyaHtl9.js",
+      "type": "other",
+      "transfer": 1026,
+      "encoded": 726,
+      "duration": 485
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/vendor-react-BR14ZzwJ.js",
+      "type": "other",
+      "transfer": 119519,
+      "encoded": 119219,
+      "duration": 478.5
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/vendor-motion-DJCOpLTM.js",
+      "type": "other",
+      "transfer": 46102,
+      "encoded": 45802,
+      "duration": 375.6000000089407
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/vendor-icons-BPEhWuGl.js",
+      "type": "other",
+      "transfer": 9380,
+      "encoded": 9080,
+      "duration": 267.69999998807907
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/vendor-state-CGgOfxg2.js",
+      "type": "other",
+      "transfer": 1684,
+      "encoded": 1384,
+      "duration": 501.80000001192093
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/logger-CkCyayGD.js",
+      "type": "other",
+      "transfer": 896,
+      "encoded": 596,
+      "duration": 159.5
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/motion-C1eU_jU6.js",
+      "type": "other",
+      "transfer": 887,
+      "encoded": 587,
+      "duration": 266.09999999403954
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/vendor-utils-CdK3cBzO.js",
+      "type": "other",
+      "transfer": 9147,
+      "encoded": 8847,
+      "duration": 366.19999998807907
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/SEOHead-BxMAbQ33.js",
+      "type": "other",
+      "transfer": 1170,
+      "encoded": 870,
+      "duration": 273.40000000596046
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/utils-CZCG-Maj.js",
+      "type": "other",
+      "transfer": 879,
+      "encoded": 579,
+      "duration": 482.70000000298023
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/apiClient-BaykoaCB.js",
+      "type": "other",
+      "transfer": 3913,
+      "encoded": 3613,
+      "duration": 166.3999999910593
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/walletStore-DaXDacAb.js",
+      "type": "other",
+      "transfer": 3073,
+      "encoded": 2773,
+      "duration": 274.30000001192093
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/chatStore-DCRynrnM.js",
+      "type": "other",
+      "transfer": 1724,
+      "encoded": 1424,
+      "duration": 522.5
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/leagueStore-C4-n3-Uw.js",
+      "type": "other",
+      "transfer": 1394,
+      "encoded": 1094,
+      "duration": 477.40000000596046
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/friendsStore-DA-UxKB-.js",
+      "type": "other",
+      "transfer": 1825,
+      "encoded": 1525,
+      "duration": 158.40000000596046
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/socketConnectionStore-BGU94f-N.js",
+      "type": "other",
+      "transfer": 18203,
+      "encoded": 17903,
+      "duration": 485.70000000298023
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/index-ChwUimK1.css",
+      "type": "link",
+      "transfer": 18604,
+      "encoded": 18304,
+      "duration": 500.20000000298023
+    },
+    {
+      "name": "https://zoyd.vercel.app/sw-register.js",
+      "type": "script",
+      "transfer": 491,
+      "encoded": 191,
+      "duration": 165.29999999701977
+    },
+    {
+      "name": "https://zoyd.onrender.com/api/stats",
+      "type": "fetch",
+      "transfer": 0,
+      "encoded": 0,
+      "duration": 382.70000000298023
+    },
+    {
+      "name": "https://zoyd.onrender.com/api/auth/me",
+      "type": "fetch",
+      "transfer": 0,
+      "encoded": 0,
+      "duration": 365.70000000298023
+    },
+    {
+      "name": "https://zoyd.vercel.app/logo-480.webp",
+      "type": "img",
+      "transfer": 11668,
+      "encoded": 11368,
+      "duration": 117.90000000596046
+    },
+    {
+      "name": "https://zoyd.vercel.app/fonts/outfit-latin.woff2",
+      "type": "css",
+      "transfer": 29204,
+      "encoded": 28904,
+      "duration": 1179.800000011921
+    },
+    {
+      "name": "https://zoyd.vercel.app/fonts/jbm-latin.woff2",
+      "type": "css",
+      "transfer": 29332,
+      "encoded": 29032,
+      "duration": 1172.5999999940395
+    },
+    {
+      "name": "https://zoyd.vercel.app/fonts/inter-latin.woff2",
+      "type": "css",
+      "transfer": 31360,
+      "encoded": 31060,
+      "duration": 1074.699999988079
+    },
+    {
+      "name": "https://zoyd.vercel.app/fonts/jbm-italic-latin.woff2",
+      "type": "css",
+      "transfer": 31140,
+      "encoded": 30840,
+      "duration": 1187.5999999940395
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/codm/press/ui/portrait-ghost-564.webp",
+      "type": "img",
+      "transfer": 31040,
+      "encoded": 30740,
+      "duration": 426.70000000298023
+    }
+  ],
+  "navigation": {
+    "ttfb": 318.20000000298023,
+    "domContentLoaded": 1211.3999999910593,
+    "load": 1211.8999999910593
+  },
+  "paint": [
+    {
+      "name": "first-paint",
+      "startTime": 1108
+    },
+    {
+      "name": "first-contentful-paint",
+      "startTime": 2900
+    }
+  ],
+  "lcp": [
+    {
+      "startTime": 2900,
+      "size": 17940,
+      "tag": "DIV",
+      "text": "Connexion par Google ou numéro de téléphone : bientôt disponible — email + mot de passe pour l'insta"
+    },
+    {
+      "startTime": 2948,
+      "size": 309657,
+      "tag": "IMG",
+      "text": ""
+    }
+  ],
+  "scripts": [
+    "https://zoyd.vercel.app/assets/index-BDsU_xsU.js",
+    "https://zoyd.vercel.app/sw-register.js"
+  ],
+  "nextJs": false,
+  "manifest": "https://zoyd.vercel.app/manifest.json",
+  "domNodes": 149,
+  "images": [
+    {
+      "src": "https://zoyd.vercel.app/assets/codm/press/ui/duel-operateurs.jpg",
+      "naturalWidth": 0
+    },
+    {
+      "src": "https://zoyd.vercel.app/assets/codm/press/ui/affiche-promo-cod.jpg",
+      "naturalWidth": 0
+    },
+    {
+      "src": "https://zoyd.vercel.app/assets/codm/press/ui/portrait-ghost-564.webp",
+      "naturalWidth": 390
+    },
+    {
+      "src": "https://zoyd.vercel.app/logo-480.webp",
+      "naturalWidth": 160
+    }
+  ]
+}

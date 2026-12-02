@@ -1,0 +1,242 @@
+{
+  "slug": "zoyd-home-mobile",
+  "url": "https://zoyd.vercel.app/",
+  "title": "ZOYD — Wagers sécurisés et arbitrage rémunéré sur CODM",
+  "resources": [
+    {
+      "name": "https://zoyd.vercel.app/assets/index-BDsU_xsU.js",
+      "type": "script",
+      "transfer": 93614,
+      "encoded": 93314,
+      "duration": 278.29999999701977
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/rolldown-runtime-XKyaHtl9.js",
+      "type": "other",
+      "transfer": 1026,
+      "encoded": 726,
+      "duration": 347.29999999701977
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/vendor-react-BR14ZzwJ.js",
+      "type": "other",
+      "transfer": 119519,
+      "encoded": 119219,
+      "duration": 474.5
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/vendor-motion-DJCOpLTM.js",
+      "type": "other",
+      "transfer": 46102,
+      "encoded": 45802,
+      "duration": 344.09999999403954
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/vendor-icons-BPEhWuGl.js",
+      "type": "other",
+      "transfer": 9380,
+      "encoded": 9080,
+      "duration": 439.5
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/vendor-state-CGgOfxg2.js",
+      "type": "other",
+      "transfer": 1684,
+      "encoded": 1384,
+      "duration": 359.5
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/logger-CkCyayGD.js",
+      "type": "other",
+      "transfer": 896,
+      "encoded": 596,
+      "duration": 461.20000000298023
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/motion-C1eU_jU6.js",
+      "type": "other",
+      "transfer": 887,
+      "encoded": 587,
+      "duration": 372.79999999701977
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/vendor-utils-CdK3cBzO.js",
+      "type": "other",
+      "transfer": 9147,
+      "encoded": 8847,
+      "duration": 436.8999999910593
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/SEOHead-BxMAbQ33.js",
+      "type": "other",
+      "transfer": 1170,
+      "encoded": 870,
+      "duration": 470.20000000298023
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/utils-CZCG-Maj.js",
+      "type": "other",
+      "transfer": 879,
+      "encoded": 579,
+      "duration": 437.5
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/apiClient-BaykoaCB.js",
+      "type": "other",
+      "transfer": 3913,
+      "encoded": 3613,
+      "duration": 466.8999999910593
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/walletStore-DaXDacAb.js",
+      "type": "other",
+      "transfer": 3073,
+      "encoded": 2773,
+      "duration": 436.70000000298023
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/chatStore-DCRynrnM.js",
+      "type": "other",
+      "transfer": 1724,
+      "encoded": 1424,
+      "duration": 466.09999999403954
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/leagueStore-C4-n3-Uw.js",
+      "type": "other",
+      "transfer": 1394,
+      "encoded": 1094,
+      "duration": 372
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/friendsStore-DA-UxKB-.js",
+      "type": "other",
+      "transfer": 1825,
+      "encoded": 1525,
+      "duration": 463.70000000298023
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/socketConnectionStore-BGU94f-N.js",
+      "type": "other",
+      "transfer": 18203,
+      "encoded": 17903,
+      "duration": 467
+    },
+    {
+      "name": "https://zoyd.vercel.app/assets/index-ChwUimK1.css",
+      "type": "link",
+      "transfer": 18604,
+      "encoded": 18304,
+      "duration": 464.59999999403954
+    },
+    {
+      "name": "https://zoyd.vercel.app/sw-register.js",
+      "type": "script",
+      "transfer": 491,
+      "encoded": 191,
+      "duration": 372.8999999910593
+    },
+    {
+      "name": "https://zoyd.onrender.com/api/auth/me",
+      "type": "fetch",
+      "transfer": 0,
+      "encoded": 0,
+      "duration": 552.1000000089407
+    },
+    {
+      "name": "https://zoyd.onrender.com/api/stats",
+      "type": "fetch",
+      "transfer": 0,
+      "encoded": 0,
+      "duration": 298.1000000089407
+    },
+    {
+      "name": "https://zoyd.vercel.app/logo-192.png",
+      "type": "img",
+      "transfer": 6285,
+      "encoded": 5985,
+      "duration": 116.40000000596046
+    },
+    {
+      "name": "https://zoyd.vercel.app/logo-480.webp",
+      "type": "img",
+      "transfer": 11668,
+      "encoded": 11368,
+      "duration": 111.5
+    },
+    {
+      "name": "https://zoyd.vercel.app/fonts/outfit-latin.woff2",
+      "type": "css",
+      "transfer": 29204,
+      "encoded": 28904,
+      "duration": 298.79999999701977
+    },
+    {
+      "name": "https://zoyd.vercel.app/fonts/inter-latin.woff2",
+      "type": "css",
+      "transfer": 31360,
+      "encoded": 31060,
+      "duration": 286.20000000298023
+    },
+    {
+      "name": "https://zoyd.vercel.app/fonts/jbm-latin.woff2",
+      "type": "css",
+      "transfer": 29332,
+      "encoded": 29032,
+      "duration": 376.70000000298023
+    },
+    {
+      "name": "https://zoyd.vercel.app/fonts/inter-latin-ext.woff2",
+      "type": "css",
+      "transfer": 67420,
+      "encoded": 67120,
+      "duration": 309.70000000298023
+    }
+  ],
+  "navigation": {
+    "ttfb": 661.3000000119209,
+    "domContentLoaded": 1726.800000011921,
+    "load": 1727.5
+  },
+  "paint": [
+    {
+      "name": "first-paint",
+      "startTime": 1364
+    },
+    {
+      "name": "first-contentful-paint",
+      "startTime": 3168
+    }
+  ],
+  "lcp": [
+    {
+      "startTime": 3168,
+      "size": 1587,
+      "tag": "SPAN",
+      "text": "ZOYD"
+    },
+    {
+      "startTime": 3536,
+      "size": 35334,
+      "tag": "H1",
+      "text": "L'Arène Ultimede CODM enAfrique."
+    }
+  ],
+  "scripts": [
+    "https://zoyd.vercel.app/assets/index-BDsU_xsU.js",
+    "https://zoyd.vercel.app/sw-register.js"
+  ],
+  "nextJs": false,
+  "manifest": "https://zoyd.vercel.app/manifest.json",
+  "domNodes": 351,
+  "images": [
+    {
+      "src": "https://zoyd.vercel.app/logo-192.png",
+      "naturalWidth": 192
+    },
+    {
+      "src": "https://zoyd.vercel.app/logo-480.webp",
+      "naturalWidth": 160
+    }
+  ]
+}

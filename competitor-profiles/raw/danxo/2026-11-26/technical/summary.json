@@ -1,0 +1,171 @@
+[
+  {
+    "page": "danxo-home-mobile",
+    "title": "DANXO · Le classement et les défis des gamers du Bénin",
+    "nextJs": false,
+    "scripts": 2,
+    "domNodes": 872,
+    "jsKo": 364.9,
+    "cssKo": 21.7,
+    "fontsKo": 124.6,
+    "imagesKo": 322.2,
+    "totalKo": 833.9,
+    "ttfbMs": 5068,
+    "domMs": 12203,
+    "lcpMs": 12304,
+    "lcpElement": "P",
+    "hosts": [
+      "danxo.settinglabs.com",
+      "static.cloudflareinsights.com",
+      "scintillating-ferret-708.convex.cloud"
+    ],
+    "topJs": [
+      {
+        "name": "https://danxo.settinglabs.com/assets/index-7j66JI6a.js",
+        "ko": 152.7
+      },
+      {
+        "name": "https://danxo.settinglabs.com/assets/api-DN4CiDDj.js",
+        "ko": 29.2
+      },
+      {
+        "name": "https://danxo.settinglabs.com/assets/matchContext-BBjPSEYu.js",
+        "ko": 22
+      },
+      {
+        "name": "https://danxo.settinglabs.com/assets/getPseudoElementBounds-CrtgohOC.js",
+        "ko": 15.7
+      },
+      {
+        "name": "https://danxo.settinglabs.com/assets/composite-bdL8ib2-.js",
+        "ko": 15.3
+      }
+    ]
+  },
+  {
+    "page": "zoyd-home-mobile",
+    "title": "ZOYD — Wagers sécurisés et arbitrage rémunéré sur CODM",
+    "nextJs": false,
+    "scripts": 2,
+    "domNodes": 351,
+    "jsKo": 307.5,
+    "cssKo": 18.2,
+    "fontsKo": 153.6,
+    "imagesKo": 17.5,
+    "totalKo": 496.9,
+    "ttfbMs": 661,
+    "domMs": 1727,
+    "lcpMs": 3536,
+    "lcpElement": "H1",
+    "hosts": [
+      "zoyd.vercel.app",
+      "zoyd.onrender.com"
+    ],
+    "topJs": [
+      {
+        "name": "https://zoyd.vercel.app/assets/vendor-react-BR14ZzwJ.js",
+        "ko": 116.7
+      },
+      {
+        "name": "https://zoyd.vercel.app/assets/index-BDsU_xsU.js",
+        "ko": 91.4
+      },
+      {
+        "name": "https://zoyd.vercel.app/assets/vendor-motion-DJCOpLTM.js",
+        "ko": 45
+      },
+      {
+        "name": "https://zoyd.vercel.app/assets/socketConnectionStore-BGU94f-N.js",
+        "ko": 17.8
+      },
+      {
+        "name": "https://zoyd.vercel.app/assets/vendor-icons-BPEhWuGl.js",
+        "ko": 9.2
+      }
+    ]
+  },
+  {
+    "page": "danxo-login-mobile",
+    "title": "Connexion · DANXO",
+    "nextJs": false,
+    "scripts": 2,
+    "domNodes": 260,
+    "jsKo": 346.4,
+    "cssKo": 21.7,
+    "fontsKo": 79.8,
+    "imagesKo": 322.2,
+    "totalKo": 770.7,
+    "ttfbMs": 421,
+    "domMs": 1280,
+    "lcpMs": 1068,
+    "lcpElement": "P",
+    "hosts": [
+      "danxo.settinglabs.com",
+      "static.cloudflareinsights.com"
+    ],
+    "topJs": [
+      {
+        "name": "https://danxo.settinglabs.com/assets/index-7j66JI6a.js",
+        "ko": 152.7
+      },
+      {
+        "name": "https://danxo.settinglabs.com/assets/api-DN4CiDDj.js",
+        "ko": 29.2
+      },
+      {
+        "name": "https://danxo.settinglabs.com/assets/matchContext-BBjPSEYu.js",
+        "ko": 22
+      },
+      {
+        "name": "https://danxo.settinglabs.com/assets/getPseudoElementBounds-CrtgohOC.js",
+        "ko": 15.7
+      },
+      {
+        "name": "https://danxo.settinglabs.com/assets/composite-bdL8ib2-.js",
+        "ko": 15.3
+      }
+    ]
+  },
+  {
+    "page": "zoyd-login-mobile",
+    "title": "Connexion — ZOYD",
+    "nextJs": false,
+    "scripts": 2,
+    "domNodes": 149,
+    "jsKo": 307.5,
+    "cssKo": 18.2,
+    "fontsKo": 118.2,
+    "imagesKo": 41.7,
+    "totalKo": 485.6,
+    "ttfbMs": 318,
+    "domMs": 1211,
+    "lcpMs": 2948,
+    "lcpElement": "IMG",
+    "hosts": [
+      "zoyd.vercel.app",
+      "zoyd.onrender.com"
+    ],
+    "topJs": [
+      {
+        "name": "https://zoyd.vercel.app/assets/vendor-react-BR14ZzwJ.js",
+        "ko": 116.7
+      },
+      {
+        "name": "https://zoyd.vercel.app/assets/index-BDsU_xsU.js",
+        "ko": 91.4
+      },
+      {
+        "name": "https://zoyd.vercel.app/assets/vendor-motion-DJCOpLTM.js",
+        "ko": 45
+      },
+      {
+        "name": "https://zoyd.vercel.app/assets/socketConnectionStore-BGU94f-N.js",
+        "ko": 17.8
+      },
+      {
+        "name": "https://zoyd.vercel.app/assets/vendor-icons-BPEhWuGl.js",
+        "ko": 9.2
+      }
+    ]
+  }
+]

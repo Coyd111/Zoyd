@@ -992,10 +992,11 @@ if (req.method === 'POST' && pathname === '/api/admin/2fa/setup') {
         log.error('Attribution du règlement incomplète (admin)', { matchId: adminMatchAward[1] });
       }
       log.info('Action admin : attribution du match', { adminId: session.user.id, adminPseudo: session.user.pseudo, matchId: adminMatchAward[1], winnerTeam: body.winnerTeam });
-      // `settled` n'existait pas ici (oublie lors du refactor du reglement) :
-      // le payload renvoye a l'admin etait donc vide apres une attribution
-      // reussie, et l'UI ne rafraichissait pas le match.
-      respondJson(res, 200, buildMatchActionPayload(outcome.match, session.user.id));
+      // Le payload doit porter le match SETTLE (phase 2), pas l'issue de la
+      // phase 1 : `payoutDistributed` y vaut `true` seulement apres le
+      // versement reel. Renvoyer `outcome.match` afficherait `pending` a
+      // l'admin alors que l'argent est distribue.
+      respondJson(res, 200, buildMatchActionPayload(settled.match, session.user.id));
     });
     } catch (error) {
       respondMappedError(res, error);

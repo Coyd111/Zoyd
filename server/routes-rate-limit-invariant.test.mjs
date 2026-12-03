@@ -15,9 +15,12 @@ import { join, resolve } from 'node:path';
  * n etait pas liste.
  *
  * Ce test lit la SOURCE et verifie la STRUCTURE : toute condition de
- * route (`if (req.method === ... && pathname === ...)`) ouvre un bloc qui
- * doit contenir un `rateLimitGuard`. Une route nouvelle sans quota fait
- * echouer le test, automatiquement.
+ * route (`if (req.method === ... && pathname === ...)`, ou le meme test
+ * porte par une variable `const leagueRefund = pathname.match(...)` ou par
+ * un `pathname.match(...)` inline) ouvre un bloc qui doit contenir un
+ * `rateLimitGuard`. Une route nouvelle sans quota fait echouer le test,
+ * automatiquement. (Les routes regex echappaient au controle : quatre
+ * routes d'argent league n'avaient aucun quota tout en passant le test.)
  *
  * Les exemptions sont EXPLICITES et documentees : une exemption non
  * ecrite est un trou.
@@ -32,6 +35,13 @@ const EXEMPTIONS = {
 };
 
 const RE_ROUTE = /^\s*if\s*\(\s*req\.method\s*===\s*'([A-Z]+)'\s*&&\s*pathname\s*===\s*'([^']+)'\s*\)/;
+// Routes "regex variable" : `const leagueRefund = pathname.match(...)` puis
+// `if (req.method === 'POST' && leagueRefund) {`. L'ancien test ne voyait
+// que les `pathname === '...'` litteraux : les quatre routes league
+// d'argent sont passees sans quota pendant des mois. Toute forme de route
+// doit etre detectee, sinon le test ne prouve rien.
+const RE_ROUTE_EXPR = /^\s*if\s*\(\s*req\.method\s*===\s*'([A-Z]+)'\s*&&\s*(pathname\.(?:match|startsWith|endsWith|includes)\b[^&]*)/;
+const RE_ROUTE_VAR = /^\s*if\s*\(\s*req\.method\s*===\s*'([A-Z]+)'\s*&&\s*([A-Za-z_$][\w$]*)\b/;
 
 const fichiers = readdirSync(DOSSIER).filter((f) => f.endsWith('.mjs'));
 
@@ -42,8 +52,29 @@ const extraireRoutes = () => {
     const lignes = readFileSync(join(DOSSIER, f), 'utf8').split(/\r?\n/);
     const indices = [];
     for (let i = 0; i < lignes.length; i += 1) {
-      const m = RE_ROUTE.exec(lignes[i]);
-      if (m) indices.push({ i, methode: m[1], chemin: m[2] });
+      const ligne = lignes[i];
+      let m = RE_ROUTE.exec(ligne);
+      if (m) {
+        indices.push({ i, methode: m[1], chemin: m[2] });
+        continue;
+      }
+      m = RE_ROUTE_EXPR.exec(ligne);
+      if (m) {
+        indices.push({ i, methode: m[1], chemin: m[2].trim() });
+        continue;
+      }
+      m = RE_ROUTE_VAR.exec(ligne);
+      if (m) {
+        // Resoudre la variable : `const nom = pathname.xxx(...)` dans le meme fichier.
+        const nom = m[2];
+        const decl = new RegExp('^\\s*const\\s+' + nom + '\\s*=\\s*(pathname\\.[^;]+)');
+        let chemin = `(variable ${nom})`;
+        for (const candidate of lignes) {
+          const dm = decl.exec(candidate);
+          if (dm) { chemin = dm[1].trim(); break; }
+        }
+        indices.push({ i, methode: m[1], chemin });
+      }
     }
     for (let k = 0; k < indices.length; k += 1) {
       const { i, methode, chemin } = indices[k];

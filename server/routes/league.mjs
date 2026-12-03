@@ -300,6 +300,7 @@ if (req.method === 'POST' && leagueDayResults) {
   // Ecrire le classement de qualification est la premiere marche de la
   // chaine qui finit par debtor les portefeuilles : la chaine exige le role
   // admin (dans le moteur), elle exige donc aussi la 2FA (audit-2 S2).
+  if (!rateLimitGuard(res, getClientIp(req), 'admin', getPeerAddress(req))) { return true; }
   const session = requireAdmin2fa(req, res);
   if (!session) { return true; }
   try { await withLeagueMutex(async () => {
@@ -325,6 +326,7 @@ if (req.method === 'POST' && leagueAdvanceToFinal) {
   // Designe les finalistes : deuxieme marche de la chaine admin qui verse
   // la cagnotte (audit-2 S2). Le role admin est verifie dans le moteur, la
   // 2FA l'est ici, sur le meme modele que refund/payments.
+  if (!rateLimitGuard(res, getClientIp(req), 'admin', getPeerAddress(req))) { return true; }
   const session = requireAdmin2fa(req, res);
   if (!session) { return true; }
   try { await withLeagueMutex(async () => {
@@ -343,6 +345,7 @@ if (req.method === 'POST' && leagueFinalResults) {
   // verifie dans le moteur, 2FA verifiee ici. Un remboursement ponctuel
   // (refund/:userId) exigeait la 2FA : un versement complet ne peut pas
   // couter moins (audit-2 S2).
+  if (!rateLimitGuard(res, getClientIp(req), 'admin', getPeerAddress(req))) { return true; }
   const session = requireAdmin2fa(req, res);
   if (!session) { return true; }
   try { await withLeagueMutex(async () => {
@@ -431,6 +434,7 @@ if (req.method === 'POST' && leagueRefund) {
   // Elle n'exigeait que le rôle admin, alors que la lecture de la liste des
   // paiements exigeait la 2FA : un compte admin compromis suffisait a
   // vider les portefeuilles. Aligne sur les autres operations financieres.
+  if (!rateLimitGuard(res, getClientIp(req), 'admin', getPeerAddress(req))) { return true; }
   const session = requireAdmin2fa(req, res);
   if (!session) { return true; }
   try { await withLeagueMutex(async () => {

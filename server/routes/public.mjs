@@ -505,6 +505,7 @@ const userProfileMatch = pathname.match(/^\/api\/users\/([^/]+)$/);
 if (req.method === 'GET' && userProfileMatch && pathname !== '/api/users/search') {
   const session = getAuthenticatedAppSession(req);
   if (!session) { respondJson(res, 401, { ok: false, error: 'Session joueur requise.', code: 'AUTH_REQUIRED' }); return true; }
+  if (!rateLimitGuard(res, getClientIp(req), 'default', getPeerAddress(req))) { return true; }
   try {
     const identifier = userProfileMatch[1];
     let targetUser = getPublicUserById(identifier);

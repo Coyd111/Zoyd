@@ -181,6 +181,7 @@ export const bindRealtimeHandlers = (handlers: RealtimeHandlers) => {
   currentSocket.off('state:matches');
   currentSocket.off('state:tournaments');
   currentSocket.off('state:leagues');
+  currentSocket.off('wallet:update');
   currentSocket.off('chat:channel');
   currentSocket.off('chat:message');
   currentSocket.off('chat:read');

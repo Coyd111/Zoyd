@@ -77,6 +77,11 @@ if (req.method === 'POST' && pathname === '/api/realtime/auth/session') {
 }
 
 if (req.method === 'GET' && pathname === '/api/realtime/push/public-key') {
+  // Cle PUBLIQUE, mais pas d'exposition gratuite : le quota couvre le
+  // balayage automatise autant que les appels legitimes (sinon cette
+  // route redevient la seule sans quota du fichier — trouve par le test
+  // d invariant etendu aux routes litterales a quota manquant).
+  if (!rateLimitGuard(res, getClientIp(req), 'default', getPeerAddress(req))) { return true; }
   if (!vapidKeys) {
     respondJson(res, 503, { ok: false, error: 'Notifications push non configurées.', code: 'PUSH_NOT_CONFIGURED' });
   } else {

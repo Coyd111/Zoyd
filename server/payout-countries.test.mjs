@@ -6,6 +6,8 @@ import {
   phoneFormatErrorAll,
   PAYOUT_COUNTRY_CONFIG,
   normalizePayoutCountry,
+  getSupportedPhoneCountry,
+  getPhoneCountryMismatch,
 } from './payout-countries.mjs';
 
 describe('format de telephone : le plan beninois a 10 chiffres', () => {
@@ -152,5 +154,27 @@ describe('message complet tous les formats (A-4, audit-5)', () => {
 
   it('ne reste jamais generique : le message n est pas celui de l inconnu', () => {
     expect(phoneFormatErrorAll()).not.toBe('Numéro de téléphone invalide.');
+  });
+});
+describe('pays du numero coherent avec le pays du compte (AJ-01)', () => {
+  it('identifie le pays du numero', () => {
+    expect(getSupportedPhoneCountry('+2250700000000')).toBe('ci');
+    expect(getSupportedPhoneCountry('+2290165240654')).toBe('bj');
+  });
+
+  it('refuse un numero ivoirien sur un compte beninois', () => {
+    const mismatch = getPhoneCountryMismatch('+2250700000000', 'Benin');
+    expect(mismatch?.phoneIso).toBe('ci');
+    expect(mismatch?.countryIso).toBe('bj');
+    expect(mismatch?.message).toContain('C');
+  });
+
+  it('accepte le meme pays', () => {
+    expect(getPhoneCountryMismatch('+2250700000000', "Cote d'Ivoire")).toBeNull();
+    expect(getPhoneCountryMismatch('+2290165240654', 'Benin')).toBeNull();
+  });
+
+  it('ne bloque pas un pays non supporte : aucun retrait n y est propose', () => {
+    expect(getPhoneCountryMismatch('+2250700000000', 'Cameroon')).toBeNull();
   });
 });

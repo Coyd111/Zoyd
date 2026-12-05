@@ -93,6 +93,7 @@ const TournoisPage: React.FC = () => {
   const archive = useMemo(() => tournaments.filter((tournament) => tournament.status === 'completed' || tournament.status === 'cancelled'), [tournaments]);
 
   const metrics = useMemo(() => computeTournamentMetrics(tournaments), [tournaments]);
+  const recruitingCount = useMemo(() => tournaments.filter((tournament) => tournament.status === 'recruiting').length, [tournaments]);
 
   if (isLoading) {
     return (
@@ -148,7 +149,7 @@ const TournoisPage: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap lg:flex-nowrap gap-6 md:gap-10 border-t lg:border-t-0 lg:border-l border-white/10 pt-6 lg:pt-0 lg:pl-10 py-2 md:py-4 w-full lg:w-auto mt-4 lg:mt-0">
-            <Metric label="Tournois visibles" numeric={metrics.visible} accent="text-white" />
+            <Metric label="À rejoindre" numeric={recruitingCount} accent="text-white" />
             <Metric label="A gagner" numeric={metrics.playerPool} format={(v) => formatZC(v)} accent="text-zoyd-yellow" />
             <Metric label="Places ouvertes" numeric={metrics.openSlots} accent="text-zoyd-blue" />
           </div>

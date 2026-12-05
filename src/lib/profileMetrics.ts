@@ -268,12 +268,28 @@ export const buildCompetitiveSummary = ({
   };
 };
 
+export interface RemotePublicProfile {
+  id: string;
+  pseudo: string;
+  country?: string;
+  controllerType?: string;
+  rankMJ?: string;
+  rankBR?: string;
+  levelCODM?: number;
+  streamerMode?: boolean;
+  streamerPseudo?: string;
+  trustScore?: number;
+  dateJoined?: string;
+  isOnline?: boolean;
+}
+
 export const createPublicProfile = ({
   userId,
   currentUser,
   observedPlayer,
   observedArbiter,
   friendRecord,
+  remoteProfile,
 }: {
   userId: string;
   currentUser?: User | null;
@@ -289,6 +305,7 @@ export const createPublicProfile = ({
     isStreamer: boolean;
     status: string;
   };
+  remoteProfile?: RemotePublicProfile | null;
 }) => {
   if (currentUser?.id === userId) {
     return {
@@ -306,6 +323,25 @@ export const createPublicProfile = ({
       bio: currentUser.bio,
       dateJoined: currentUser.dateJoined,
       isOnline: currentUser.isOnline,
+    };
+  }
+
+  if (remoteProfile?.pseudo) {
+    return {
+      id: remoteProfile.id || userId,
+      pseudo: remoteProfile.pseudo,
+      gameId: undefined,
+      country: remoteProfile.country,
+      controllerType: remoteProfile.controllerType as User['controllerType'] | undefined,
+      rankMJ: remoteProfile.rankMJ || observedPlayer?.rankMJ,
+      rankBR: remoteProfile.rankBR,
+      levelCODM: remoteProfile.levelCODM,
+      streamerMode: remoteProfile.streamerMode || friendRecord?.isStreamer || false,
+      streamerPseudo: remoteProfile.streamerPseudo,
+      trustScore: remoteProfile.trustScore ?? observedPlayer?.trustScore ?? observedArbiter?.trustScore ?? friendRecord?.trustScore ?? 60,
+      bio: undefined,
+      dateJoined: remoteProfile.dateJoined,
+      isOnline: remoteProfile.isOnline ?? (friendRecord?.status === 'online' || friendRecord?.status === 'in_match' || false),
     };
   }
 

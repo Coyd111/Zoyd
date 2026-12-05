@@ -59,7 +59,6 @@ interface PublicStatsSnapshot {
   players: number;
   matchesPlayed: number;
   zcDistributed: number;
-  payoutRate: number;
 }
 
 type PublicTab = 'elo' | 'earnings' | 'wins';
@@ -208,9 +207,6 @@ const PublicClassementsPage: React.FC = () => {
               </span>
               <span>
                 <span className="text-white font-black">{formatZC(state.stats.zcDistributed)}</span> distribués
-              </span>
-              <span>
-                <span className="text-white font-black">{state.stats.payoutRate}%</span> paiements honorés
               </span>
             </div>
           ) : null}

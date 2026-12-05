@@ -154,6 +154,32 @@ export const isAnySupportedPhone = (rawPhone) => {
 };
 
 /**
+ * Pays auquel appartient un numero, parmi les pays ou ZOYD sait payer.
+ * @returns {string|null} iso (bj, ci, sn, tg) ou null
+ */
+export const getSupportedPhoneCountry = (rawPhone) => {
+  if (!rawPhone || typeof rawPhone !== 'string') return null;
+  return Object.keys(PAYOUT_COUNTRY_CONFIG)
+    .find((iso) => parsePhoneForFedaPay(rawPhone, iso).number !== '') || null;
+};
+
+/**
+ * Refuse une combinaison pays/profil et numero qui aboutirait a un compte
+ * impossible a payer. Les pays non supportes restent acceptes (aucun retrait
+ * n'y est propose), mais deux pays supportes differents sont incoherents.
+ */
+export const getPhoneCountryMismatch = (rawPhone, country) => {
+  const phoneIso = getSupportedPhoneCountry(rawPhone);
+  const countryIso = normalizePayoutCountry(country);
+  if (!phoneIso || !countryIso || phoneIso === countryIso) return null;
+  return {
+    phoneIso,
+    countryIso,
+    message: `Le numero correspond a ${PAYOUT_COUNTRY_CONFIG[phoneIso].label}, mais le pays du compte est ${PAYOUT_COUNTRY_CONFIG[countryIso].label}. Aligne le pays du profil ou utilise un numero ${PAYOUT_COUNTRY_CONFIG[countryIso].prefix}.`,
+  };
+};
+
+/**
  * Message d'erreur explicite pour un pays donné : le joueur doit savoir
  * COMBIEN de chiffres sont attendus, sinon il reformate au hasard.
  */

@@ -180,6 +180,27 @@ export const isAnySupportedPhone = (rawPhone: string): boolean => {
   return Object.values(PAYOUT_COUNTRIES).some((country) => isValidPhoneForCountry(value, country));
 };
 
+/** Retourne le pays de retrait auquel appartient un numero, sinon null. */
+export const getSupportedPhoneCountry = (rawPhone: string): PayoutCountry | null => {
+  const value = (rawPhone || '').trim();
+  if (!value) return null;
+  return Object.values(PAYOUT_COUNTRIES).find((country) => isValidPhoneForCountry(value, country)) || null;
+};
+
+export const getPhoneCountryMismatch = (
+  rawPhone: string,
+  countryName: string | undefined,
+): { phoneCountry: PayoutCountry; accountCountry: PayoutCountry; message: string } | null => {
+  const phoneCountry = getSupportedPhoneCountry(rawPhone);
+  const accountCountry = getPayoutCountry(countryName);
+  if (!phoneCountry || !accountCountry || phoneCountry.iso === accountCountry.iso) return null;
+  return {
+    phoneCountry,
+    accountCountry,
+    message: `Le numero correspond a ${phoneCountry.label}, mais le pays du compte est ${accountCountry.label}. Aligne le pays du profil ou utilise un numero ${accountCountry.prefix}.`,
+  };
+};
+
 /** Message d'erreur utilisable tel quel dans un toast. */
 export const phoneFormatError = (country?: PayoutCountry | null): string =>
   country

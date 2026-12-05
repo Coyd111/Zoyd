@@ -32,6 +32,7 @@ const ForgotPasswordPage: React.FC = () => {
   const [isRequesting, setIsRequesting] = useState(false);
   const [isResetting, setIsResetting] = useState(false);
   const [devCode, setDevCode] = useState('');
+  const [requestMessage, setRequestMessage] = useState('');
 
   const handleRequest = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,6 +47,7 @@ const ForgotPasswordPage: React.FC = () => {
       // pouvaient jamais s'ouvrir. La reponse identique est le choix
       // produit : le message affiche ne revele pas l'existence du compte.
       if (response.resetCode) setDevCode(response.resetCode);
+      setRequestMessage(response.message);
       setCodeSent(true);
       toast.success(response.message);
     } catch (error) {
@@ -109,6 +111,15 @@ const ForgotPasswordPage: React.FC = () => {
               ? 'Entre le code reçu puis choisis un nouveau mot de passe.'
               : 'Indique ton pseudo, email ou numéro. Tu recevras un code de vérification.'}
           </p>
+
+          {codeSent && requestMessage ? (
+            <div role="status" className="mb-6 border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-center">
+              <p className="text-sm font-semibold text-emerald-200">{requestMessage}</p>
+              <p className="mt-1 text-[11px] leading-relaxed text-emerald-100/70">
+                Identifiant saisi : <span className="font-mono text-emerald-100">{identifier.trim()}</span>
+              </p>
+            </div>
+          ) : null}
 
           {!codeSent ? (
             <form onSubmit={handleRequest} className="space-y-4">
@@ -195,7 +206,7 @@ const ForgotPasswordPage: React.FC = () => {
                 size="md"
                 animate={false}
                 type="button"
-                onClick={() => { setCodeSent(false); setCode(''); setDevCode(''); }}
+                onClick={() => { setCodeSent(false); setCode(''); setDevCode(''); setRequestMessage(''); }}
                 className="w-full text-sm text-white/70 hover:text-white transition-colors touch-target py-2"
               >
                 Utiliser un autre identifiant

@@ -13,7 +13,7 @@
  * PIEGE : les actions sociales (demande d'ami, blocage, signalement) passent
  * par le store friendsStore, donc par l'API.
  */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useReducedMotion } from 'motion/react';
 import { AlertTriangle, ArrowLeft, MessageCircle, UserPlus, UserX } from 'lucide-react';
@@ -28,6 +28,7 @@ import BootstrapFailedPanel from '../components/BootstrapFailedPanel';
 import ProfileView from '../components/profile/ProfileView';
 import { buildCompetitiveSummary, createPublicProfile, getObservedPlayerSnapshot } from '../../lib/profileMetrics';
 import { sendServerFriendRequest } from '../lib/socialApi';
+import { fetchPublicUser, type PublicUser } from '../lib/usersApi';
 import { toast } from '../lib/toast';
 import { SEOHead } from '../components/SEOHead';
 import { urlIllustration } from '../lib/illustrations';
@@ -45,6 +46,8 @@ const PublicProfilPage = () => {
   // P2-4 (audit UI) : garde double-clic de la demande d'ami. Le hook vit avec
   // les autres (AUCUN hook apres les early returns de la page).
   const [sending, setSending] = useState(false);
+  const [remoteProfile, setRemoteProfile] = useState<PublicUser | null>(null);
+  const [remoteState, setRemoteState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const matches = useMatchStore((s) => s.matches);
   const tournaments = useTournamentStore((s) => s.tournaments);
   const bootstrapReady = useSocketStore((s) => s.bootstrapReady);
@@ -53,6 +56,30 @@ const PublicProfilPage = () => {
   const bootstrapFailed = useSocketStore((s) => s.bootstrapFailed);
   const retryBootstrap = () => { void useSocketStore.getState().bootstrapServerState(currentUser); };
   const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    let cancelled = false;
+    if (!id || (currentUser && currentUser.id === id)) {
+      setRemoteProfile(null);
+      setRemoteState('ready');
+      return () => { cancelled = true; };
+    }
+    // Efface le profil precedent avant de charger la cible courante.
+    setRemoteProfile(null);
+    setRemoteState('loading');
+    fetchPublicUser(id)
+      .then((user) => {
+        if (cancelled) return;
+        setRemoteProfile(user);
+        setRemoteState('ready');
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setRemoteProfile(null);
+        setRemoteState('error');
+      });
+    return () => { cancelled = true; };
+  }, [id, currentUser]);
 
   const friendRecord = friends.find((friend) => friend.id === id);
   const ownProfile = !!currentUser && currentUser.id === id;
@@ -63,7 +90,7 @@ const PublicProfilPage = () => {
   // `createPublicProfile` renverra alors `null` et la page affiche deja son
   // etat « profil public indisponible ». Pour son propre profil, `currentUser`
   // fournit le pseudo et `isMe` suffit.
-  const targetPseudo = ownProfile ? currentUser?.pseudo : friendRecord?.pseudo;
+  const targetPseudo = ownProfile ? currentUser?.pseudo : remoteProfile?.pseudo || friendRecord?.pseudo;
   const target = targetPseudo ? { isOwnProfile: ownProfile, pseudo: targetPseudo } : undefined;
   const observedPlayer = target ? getObservedPlayerSnapshot(target, matches) : undefined;
   const observedArbiter = target
@@ -81,9 +108,10 @@ const PublicProfilPage = () => {
             observedPlayer: observedPlayer ?? undefined,
             observedArbiter: observedArbiter ?? undefined,
             friendRecord: friendRecord ?? undefined,
+            remoteProfile: remoteProfile ?? undefined,
           })
         : null,
-    [currentUser, friendRecord, id, observedArbiter, observedPlayer]
+    [currentUser, friendRecord, id, observedArbiter, observedPlayer, remoteProfile]
   );
 
   const summary = useMemo(() => {
@@ -110,7 +138,7 @@ const PublicProfilPage = () => {
     );
   }
 
-  if (!bootstrapReady) {
+  if (!bootstrapReady || (!ownProfile && remoteState === 'loading' && !publicProfile)) {
     return (
       <div className="min-h-dvh bg-zoyd-black text-white flex items-center justify-center">
         <div className="max-w-[1500px] w-full px-4 py-8 space-y-4">
@@ -131,7 +159,9 @@ const PublicProfilPage = () => {
         <div className="text-center max-w-lg px-6">
           <h2 className="text-2xl font-display font-black uppercase mb-4">Profil public indisponible</h2>
           <p className="text-white/70 mb-6">
-            Ce joueur n&apos;a pas encore assez d&apos;activité sur ZOYD pour afficher un profil public complet.
+            {remoteState === 'error'
+              ? 'Ce profil est introuvable, privé ou temporairement indisponible.'
+              : "Ce joueur n'a pas encore assez d'activité sur ZOYD pour afficher un profil public complet."}
           </p>
           <Button variant="primary" onClick={() => navigate(-1)}>
             <ArrowLeft className="w-4 h-4 mr-2" aria-hidden="true" />

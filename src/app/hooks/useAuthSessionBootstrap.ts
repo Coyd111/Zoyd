@@ -16,7 +16,7 @@
  */
 import { useEffect, useRef } from 'react';
 import { toast } from '../lib/toast';
-import { fetchCurrentUser, type AuthResponse } from '../lib/authApi';
+import { fetchCurrentUserOptional } from '../lib/authApi';
 import { purgeSessionStores } from '../lib/sessionPurge';
 import { useAuthStore } from '../stores/authStore';
 
@@ -38,10 +38,11 @@ export const useAuthSessionBootstrap = () => {
     bootstrappedRef.current = true;
 
     setLoading(true);
-    fetchCurrentUser()
-      .then((payload: AuthResponse) => {
+    fetchCurrentUserOptional()
+      .then((payload) => {
         if (!payload?.user) {
-          logoutAndPurge();
+          // Visiteur anonyme : etat normal, pas une erreur ni une purge.
+          logout();
           return;
         }
         hydrateSession(payload.user, payload.expiresAt);

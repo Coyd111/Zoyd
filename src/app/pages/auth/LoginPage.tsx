@@ -118,14 +118,9 @@ cancelled = true;
       navigate(getPostLoginPath(from), { replace: true });
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Connexion impossible.';
+      // Un seul retour visible : ajouter une notification permanente en plus
+      // du toast doublait le meme message a l'ecran.
       toast.error(errorMessage);
-      useNotificationStore.getState().addNotification({
-        type: 'system',
-        title: 'Échec de connexion',
-        message: errorMessage,
-        priority: 'high',
-        metadata: { showToast: false, dedupeKey: `login-error-${errorMessage}` },
-      });
     } finally {
       setIsLoading(false);
     }

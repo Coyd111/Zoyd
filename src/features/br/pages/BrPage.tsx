@@ -330,7 +330,7 @@ const BrPage: React.FC = () => {
                     className="text-[10px] font-mono border border-white/10 bg-black/30 px-2.5 py-1.5 text-white/70"
                   >
                     {map.label} · {map.maxPlayers} j.
-                    {map.capConfirme === false ? ' (non confirmé)' : ''}
+                    {map.capConfirme === false ? ' (cap non confirmé)' : ''}
                     {map.vehicles ? ' · véhicules' : ' · sans véhicule'}
                   </span>
                 );

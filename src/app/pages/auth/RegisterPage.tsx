@@ -48,7 +48,7 @@ import {
 } from '../../../lib/competition';
 import { registerWithBackend, type RegisterPayload, type AuthResponse } from '../../lib/authApi';
 import { getApiUrl } from '../../lib/apiClient';
-import { isAnySupportedPhone } from '../../../lib/payoutOperators';
+import { getPhoneCountryMismatch, isAnySupportedPhone } from '../../../lib/payoutOperators';
 import ZoydLogo from '../../components/branding/ZoydLogo';
 import { SEOHead } from '../../components/SEOHead';
 import Illustration from '../../components/ui/Illustration';
@@ -139,7 +139,10 @@ const step2Schema = z.extend(registerFormBaseSchema, {
     levelCODMSchema,
     z.number().check(z.gte(1, 'Niveau invalide')),
   )),
-});
+}).check(z.refine((data) => !getPhoneCountryMismatch(data.phone || '', data.country), {
+  message: 'Le pays du compte et le pays du numero ne correspondent pas.',
+  path: ['country'],
+}));
 
 // Les valeurs du formulaire ne sont pas le payload : chaque étape n'en renseigne
 // qu'une partie, `levelCODM` arrive en `string` depuis l'input texte, et
@@ -240,6 +243,11 @@ cancelled = true;
   };
 
   const onStep2Submit = (data: RegisterFormValues) => {
+    const phoneCountryMismatch = getPhoneCountryMismatch(data.phone || getValues('phone') || '', data.country);
+    if (phoneCountryMismatch) {
+      toast.error(phoneCountryMismatch.message);
+      return;
+    }
     if (!selectedDevice) {
       const msg = "Choisis ton appareil principal pour personnaliser ton expérience ZOYD.";
       toast.error(msg);

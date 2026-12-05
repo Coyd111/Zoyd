@@ -80,7 +80,7 @@ import { getCronLeaseHealth } from './cron-lease.mjs';
 import { getCronLeaseAuditHealth, getCronLeaseAuditPurgeHealth } from './cron-lease-audit.mjs';
 // Module feuille : les regles pays/telephone doivent etre accessibles ici sans
 // cycle d'import (payment-engine importe persistence).
-import { isAnySupportedPhone, phoneFormatErrorAll } from './payout-countries.mjs';
+import { getPhoneCountryMismatch, isAnySupportedPhone, phoneFormatErrorAll } from './payout-countries.mjs';
 import { withUserMutex, withChannelMutex } from './mutex.mjs';
 import { sumCommissionTransactions } from './commission-stats.mjs';
 import { computeExpiry, isSanctionActive, severityForReason } from './moderation.mjs';
@@ -1632,6 +1632,10 @@ const insertUser = async ({ password, role = 'player', ...input }) => {
   if (!isAnySupportedPhone(input.phone)) {
     throw makeError('INVALID_PHONE', phoneFormatErrorAll());
   }
+  const phoneCountryMismatch = getPhoneCountryMismatch(input.phone, input.country);
+  if (phoneCountryMismatch) {
+    throw makeError('PHONE_COUNTRY_MISMATCH', phoneCountryMismatch.message);
+  }
   assertStrongPassword(password);
   // Conformité : 18+ et CGU obligatoires (sauf compte admin système).
   if (role !== 'admin' && (input.acceptAdult !== true || input.acceptTerms !== true)) {
@@ -1877,15 +1881,22 @@ export const getPublicStats = () => {
   for (const user of memoryUsers.values()) {
     if (user.role === 'admin' || user.isActive === false) continue;
     players++;
-    zcDistributed += Number(user.stats?.totalEarnings || 0);
+    // `stats.totalEarnings` peut manquer sur les anciennes recompenses
+    // tournoi. Le journal `prize_win` est la trace comptable : on garde le
+    // plus grand des deux, sans jamais additionner les deux (double count).
+    let transactionWinnings = 0;
     const txs = user.wallet?.transactions;
     if (Array.isArray(txs)) {
       for (const tx of txs) {
+        if (tx?.type === 'prize_win' && tx?.status === 'completed' && Number(tx.amount) > 0) {
+          transactionWinnings += Number(tx.amount) || 0;
+        }
         if (tx?.type !== 'withdraw') continue;
         withdrawTotal++;
         if (tx.status === 'completed' && tx.metadata?.payoutStatus !== 'failed') withdrawHonored++;
       }
     }
+    zcDistributed += Math.max(Number(user.stats?.totalEarnings || 0), transactionWinnings);
   }
   let matchesPlayed = 0;
   try {

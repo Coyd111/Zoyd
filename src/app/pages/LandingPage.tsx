@@ -136,13 +136,12 @@ const SHOW_HERO_VIDEO = typeof window !== 'undefined'
 export default function LandingPage() {
   const reduceMotion = useReducedMotion();
   const { stats, failed } = usePublicStats();
-  const statValue = (kind: 'players' | 'matches' | 'zc' | 'rate'): string => {
+  const statValue = (kind: 'players' | 'matches' | 'zc'): string => {
     if (failed) return '—';
     if (!stats) return '…';
     if (kind === 'players') return formatCount(stats.players);
     if (kind === 'matches') return formatCount(stats.matchesPlayed);
-    if (kind === 'zc') return formatCompactZC(stats.zcDistributed);
-    return `${Math.max(0, Math.min(100, Math.round(stats.payoutRate)))}%`;
+    return formatCompactZC(stats.zcDistributed);
   };
 
   return (
@@ -308,11 +307,10 @@ export default function LandingPage() {
 
         <section className="py-16 md:py-20 border-b border-white/5">
           <div className="max-w-[1600px] mx-auto px-6 md:px-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+            <div className="grid grid-cols-3 gap-6 md:gap-12">
               <StatBlock number={statValue('players')} label="Joueurs inscrits" />
               <StatBlock number={statValue('matches')} label="Matchs joués" />
               <StatBlock number={statValue('zc')} label="ZC distribués" />
-              <StatBlock number={statValue('rate')} label="Paiements honorés" />
             </div>
           </div>
         </section>

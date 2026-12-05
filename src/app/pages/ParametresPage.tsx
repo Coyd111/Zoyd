@@ -34,7 +34,7 @@ import { Badge } from '../components/ui/Badge';
 import { updateServerAccount, deleteOwnAccount, fetchAdmin2faStatus, setupAdmin2fa, enableAdmin2fa, verifyAdmin2fa } from '../lib/authApi';
 import { ApiError } from '../lib/apiClient';
 import { CODM_RANGS, CONTROLLER_OPTIONS, COUNTRY_OPTIONS, DEVICE_OPTIONS } from '../../lib/competition';
-import { isAnySupportedPhone } from '../../lib/payoutOperators';
+import { getPhoneCountryMismatch, isAnySupportedPhone } from '../../lib/payoutOperators';
 import { SEOHead } from '../components/SEOHead';
 import Illustration from '../components/ui/Illustration';
 
@@ -198,10 +198,14 @@ const ParametresPage: React.FC = () => {
 
   const handleSave = async () => {
 if (form.phone && !isAnySupportedPhone(form.phone)) {
-      // On n'impose pas un pays — un joueur peut enregistrer un numéro
-      // ivoirien tout en ayant le pays Bénin — mais on écarte les formats
-      // qu'aucun retrait ne pourra jamais payer.
       toast.error('Numéro invalide. Exemple : +229 61 00 00 01, ou le numéro d’un pays de retrait.');
+      return;
+    }
+    const phoneCountryMismatch = getPhoneCountryMismatch(form.phone, form.country);
+    if (phoneCountryMismatch) {
+      // Le serveur applique la meme regle : un numero CI avec le pays Benin
+      // ne doit plus pouvoir passer l'API puis echouer au retrait.
+      toast.error(phoneCountryMismatch.message);
       return;
     }
     setIsSaving(true);

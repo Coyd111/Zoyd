@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildCompetitiveSummary } from './profileMetrics';
+import { buildCompetitiveSummary, createPublicProfile } from './profileMetrics';
 import type { Match } from '../app/stores/matchStore';
 
 /**
@@ -167,5 +167,39 @@ describe('Gains du profil — la part du joueur, pas celle de son equipe', () =>
 
     expect(resume.arbiterStats.arbitratedMatches).toBe(1);
     expect(resume.arbiterStats.totalCommissions).toBe(40);
+  });
+});
+
+describe('Profil public servi par API (AJ-03)', () => {
+  it('un non-ami est affichable sans reconstruire son pseudo depuis le navigateur', () => {
+    const profile = createPublicProfile({
+      userId: 'user-audit02',
+      currentUser: null,
+      remoteProfile: {
+        id: 'user-audit02',
+        pseudo: 'AUDIT02',
+        country: 'Benin',
+        controllerType: 'touch',
+        rankMJ: 'Master',
+        rankBR: 'Veteran',
+        levelCODM: 80,
+        trustScore: 87,
+        dateJoined: '2026-11-01T00:00:00.000Z',
+        isOnline: false,
+      },
+    });
+
+    expect(profile).not.toBeNull();
+    expect(profile?.pseudo).toBe('AUDIT02');
+    expect(profile?.trustScore).toBe(87);
+    expect(profile?.dateJoined).toBe('2026-11-01T00:00:00.000Z');
+  });
+
+  it('un profil distant absent conserve le repli amis/matchs existant', () => {
+    expect(createPublicProfile({
+      userId: 'inconnu',
+      currentUser: null,
+      remoteProfile: null,
+    })).toBeNull();
   });
 });

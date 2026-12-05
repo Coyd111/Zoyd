@@ -69,8 +69,15 @@ export const loginWithBackend = async (identifier: string, password: string): Pr
   return authorizedPost<AuthResponse>('/api/auth/login', { identifier, password });
 };
 
+export type OptionalAuthResponse = Omit<AuthResponse, 'user'> & { user: User | null };
+
 export const fetchCurrentUser = async () => {
   return authorizedGet<AuthResponse>('/api/auth/me');
+};
+
+/** Amorce une session sans produire de 401 pour un visiteur anonyme. */
+export const fetchCurrentUserOptional = async () => {
+  return authorizedGet<OptionalAuthResponse>('/api/auth/me?optional=1');
 };
 
 export const logoutFromBackend = async () => {

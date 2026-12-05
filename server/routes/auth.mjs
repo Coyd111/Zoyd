@@ -44,7 +44,7 @@
  */
 
 import { getClientIp, rateLimitGuard, getPeerAddress } from '../rate-limiter.mjs';
-import { isAnySupportedPhone, phoneFormatErrorAll } from '../payout-countries.mjs';
+import { getPhoneCountryMismatch, isAnySupportedPhone, phoneFormatErrorAll } from '../payout-countries.mjs';
 import {
   ALLOW_DEBUG_CODES,
   getAuthenticatedAppSession,
@@ -472,6 +472,13 @@ if (req.method === 'POST' && pathname === '/api/auth/reset-password') {
   if (req.method === 'GET' && pathname === '/api/auth/me') {
   const session = getAuthenticatedAppSession(req);
   if (!session) {
+    const optional = new URL(req.url, 'http://localhost').searchParams.get('optional') === '1';
+    if (optional) {
+      // Amorce silencieuse pour un visiteur anonyme : 200 sans utilisateur
+      // evite une erreur console alors que l'absence de session est normale.
+      respondJson(res, 200, { ok: true, user: null });
+      return true;
+    }
     respondJson(res, 401, { ok: false, error: 'Session joueur requise.', code: 'AUTH_REQUIRED' });
     return true;
   }
@@ -691,6 +698,15 @@ if (req.method === 'PATCH' && pathname === '/api/auth/me') {
         }
         safeUpdate.email = nextEmail;
       }
+    }
+    const currentUser = getUserById(session.user.id);
+    const phoneCountryMismatch = getPhoneCountryMismatch(
+      safeUpdate.phone ?? currentUser?.phone,
+      safeUpdate.country ?? currentUser?.country,
+    );
+    if (phoneCountryMismatch) {
+      respondJson(res, 400, { ok: false, error: phoneCountryMismatch.message, code: 'PHONE_COUNTRY_MISMATCH' });
+      return true;
     }
     const updatedUser = await withRegistrationMutex(() => updateUserAccount(session.user.id, (user) => {
       // Unicité pseudo/email/phone (sinon collisions auth) — throw DUPLICATE_* → 409.

@@ -28,7 +28,7 @@ import {
   createBrLobby,
   type BrConfig,
   type BrPayout,
-} from '../../../app/lib/brApi';
+} from '../lib/brApi';
 import { formatZC, formatFCFA } from '../../../lib/utils';
 import { toast } from '../../../app/lib/toast';
 import { Button } from '../../../app/components/ui/Button';

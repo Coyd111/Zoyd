@@ -15,7 +15,7 @@
  * pas s'en passer.
  */
 import { authorizedPost, authorizedDelete, authorizedGet } from './apiClient';
-import type { FriendProfileInput, FriendRequest } from '../stores/friendsStore';
+import type { FriendProfileInput, FriendRequest } from '../types/social';
 
 export interface Report {
   id: string;

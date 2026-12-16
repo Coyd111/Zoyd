@@ -37,7 +37,7 @@ import {
   type BrConfig,
   type BrLobby,
   type BrProjectedPayouts,
-} from '../../../app/lib/brApi';
+} from '../lib/brApi';
 import { formatZC, formatFCFA } from '../../../lib/utils';
 import { SEOHead } from '../../../app/components/SEOHead';
 import BrArbiterPanel from '../components/BrArbiterPanel';

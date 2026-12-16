@@ -52,6 +52,7 @@ import { getPhoneCountryMismatch, isAnySupportedPhone } from '../../../lib/payou
 import ZoydLogo from '../../components/branding/ZoydLogo';
 import { SEOHead } from '../../components/SEOHead';
 import Illustration from '../../components/ui/Illustration';
+import { SkipLink } from '../../components/layout/SkipLink';
 import { urlIllustration } from '../../lib/illustrations';
 
 // RHF n'admet qu'un seul type de champs pour tout le formulaire : les deux
@@ -370,6 +371,7 @@ cancelled = true;
         path="/auth/register"
         noindex
       />
+      <SkipLink />
       <div className="fixed inset-0 tactical-grid opacity-10 pointer-events-none" />
 
       <div className="hidden lg:flex lg:w-1/2 relative bg-zoyd-black overflow-hidden">
@@ -407,10 +409,10 @@ cancelled = true;
               <Zap className="w-3.5 h-3.5" />
               Profil joueur ZOYD
             </div>
-            <h2 className="text-6xl font-display font-black text-white italic uppercase leading-[0.9] tracking-tighter">
+            <p className="text-6xl font-display font-black text-white italic uppercase leading-[0.9] tracking-tighter">
               Entre sur <br />
               <span className="text-zoyd-blue underline decoration-zoyd-blue/30 underline-offset-8">la plateforme</span>.
-            </h2>
+            </p>
             <p className="text-white/70 text-lg font-light">
               Crée ton compte, configure ton profil CODM et prépare ton entrée dans l'univers ZOYD.
             </p>
@@ -437,7 +439,7 @@ cancelled = true;
         </div>
       </div>
 
-      <div className="w-full lg:w-1/2 flex items-center justify-center px-5 py-10 sm:p-8 relative safe-bottom">
+      <main id="contenu-principal" tabIndex={-1} className="w-full lg:w-1/2 flex items-center justify-center px-5 py-10 sm:p-8 relative safe-bottom">
         <Illustration
           nom="operateur-lame"
           className="absolute inset-0 w-full h-full object-cover opacity-5 mix-blend-luminosity grayscale pointer-events-none"
@@ -902,7 +904,7 @@ cancelled = true;
             </p>
           </footer>
         </div>
-      </div>
+      </main>
     </div>
   );
 };

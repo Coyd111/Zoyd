@@ -94,4 +94,49 @@ test.describe('Layout compact', () => {
     const active = sidebarOf(page).getByLabel('BR LEAGUE', { exact: true });
     await expect(active).toHaveAttribute('aria-current', 'page');
   });
+
+  test('le nom accessible du solde contient son montant visible pendant toute l\'animation', async ({ page }) => {
+    await openApp(page, pseudo, password);
+    // Le rechargement repart d'un store a zero. Retarder la reponse permet
+    // d'observer le spring 0 -> 500 au lieu de ne mesurer que son etat final.
+    await page.route('**/api/wallet/me*', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1_200));
+      await route.continue();
+    });
+    await page.goto('/mj', { waitUntil: 'domcontentloaded' });
+
+    const solde = page.locator('nav').first().locator('a[href="/wallet"]');
+    await expect(solde).toBeVisible();
+    const defaut = await solde.evaluate(async (lien) => {
+      const normaliser = (texte: string) => texte.replace(/\s+/g, ' ').trim();
+      return new Promise<{ visible: string; accessible: string } | null>((resolve) => {
+        const fin = performance.now() + 8_000;
+        const mesurer = () => {
+          // innerText du lien inclut aussi le prefixe sr-only dans Chromium :
+          // le libelle visible est uniquement le span du montant anime.
+          const montant = lien.querySelector('span:not(.sr-only)') as HTMLElement | null;
+          const visible = normaliser(montant?.innerText || '');
+          // Sans aria-label, le texte sr-only + le montant visible compose le
+          // nom accessible. La garde accepte donc les deux implementations.
+          const accessible = normaliser(lien.getAttribute('aria-label') || lien.textContent || '');
+          if (visible && !accessible.includes(visible)) {
+            resolve({ visible, accessible });
+            return;
+          }
+          if (visible === '500 ZC') {
+            resolve(null);
+            return;
+          }
+          if (performance.now() >= fin) {
+            resolve({ visible: visible || '(vide)', accessible: accessible || '(vide)' });
+            return;
+          }
+          requestAnimationFrame(mesurer);
+        };
+        mesurer();
+      });
+    });
+
+    expect(defaut, 'le montant visible doit toujours faire partie du nom accessible').toBeNull();
+  });
 });

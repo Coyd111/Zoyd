@@ -17,7 +17,7 @@ import React from 'react';
 import { Filter } from 'lucide-react';
 import { formatZC, getRelativeTime } from '../../../lib/utils';
 import { StatusPill, MetaChip, statusToneMap, statusLabelFR } from './AdminTabShared';
-import type { Match } from '../../stores/matchStore';
+import type { Match } from '../../../features/match/stores/matchStore';
 import type { MatchFilter } from './AdminTabShared';
 import { Button } from '../ui/Button';
 

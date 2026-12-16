@@ -38,6 +38,7 @@ import { getTrustColor } from '../stores/trustScoreStore';
 import { formatZC } from '../../lib/utils';
 import { Button } from '../components/ui/Button';
 import Illustration from '../components/ui/Illustration';
+import { SkipLink } from '../components/layout/SkipLink';
 
 interface PublicPlayer {
   // id est deja expose par /api/leaderboard (sanitizeUserPayload) — deja
@@ -162,6 +163,7 @@ const PublicClassementsPage: React.FC = () => {
         description="Le top 50 ELO des joueurs ZOYD, trié par gains et victoires. Aucune session requise."
         path="/classements"
       />
+      <SkipLink />
       <div className="fixed inset-0 tactical-grid opacity-10 pointer-events-none" />
 
       <header className="relative border-b border-white/5 bg-zoyd-black pt-16">
@@ -213,7 +215,7 @@ const PublicClassementsPage: React.FC = () => {
         </div>
       </header>
 
-      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-12 relative z-10">
+      <main id="contenu-principal" tabIndex={-1} className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-12 relative z-10">
         <div className="relative">
           <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-zoyd-black to-transparent z-10" />
           <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-zoyd-black to-transparent z-10" />
@@ -419,7 +421,7 @@ const PublicClassementsPage: React.FC = () => {
             </Link>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 };

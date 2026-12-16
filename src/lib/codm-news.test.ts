@@ -257,7 +257,7 @@ describe('Veille CODM', () => {
   it('les ecrans de jeu ancrent la saison en cours', () => {
     const ecrans = [
       'app/pages/ModeSelectionPage.tsx',
-      'app/pages/mj/HubMJPage.tsx',
+      'features/match/pages/HubMJPage.tsx',
       'features/tournament/pages/TournoisPage.tsx',
     ];
     for (const ecran of ecrans) {

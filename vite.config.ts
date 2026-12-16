@@ -4,18 +4,6 @@ import fs from 'fs'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 
-function figmaAssetResolver() {
-  return {
-    name: 'figma-asset-resolver',
-    resolveId(id: string) {
-      if (id.startsWith('figma:asset/')) {
-        const filename = id.replace('figma:asset/', '')
-        return path.resolve(import.meta.dirname, 'src/assets', filename)
-      }
-    },
-  }
-}
-
 function excludeHeavyPublicDirs(dirs: string[]) {
   return {
     name: 'exclude-heavy-public-dirs',
@@ -60,7 +48,6 @@ export default defineConfig({
     __ZOYD_BUILD_ID__: JSON.stringify(ZOYD_BUILD_ID),
   },
   plugins: [
-    figmaAssetResolver(),
     react(),
     tailwindcss(),
     excludeHeavyPublicDirs(['raw_unity']),
@@ -165,5 +152,4 @@ export default defineConfig({
     },
     chunkSizeWarningLimit: 400,
   },
-  assetsInclude: ['**/*.svg', '**/*.csv'],
 })

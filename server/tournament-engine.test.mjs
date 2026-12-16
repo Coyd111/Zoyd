@@ -28,7 +28,7 @@ vi.mock('./wallet-engine.mjs', () => ({
 }));
 
 import * as tournamentEngine from './tournament-engine.mjs';
-import { getUserById, updateUserAccount } from './persistence.mjs';
+import { getUserById } from './persistence.mjs';
 import {
   lockEntryFee,
   refundLockedEntry,

@@ -64,11 +64,11 @@ const HISTOIRE = new Set(source.HISTORY);
 const FICHIERS_STATUT_MATCH = [
   'server/match-engine.mjs',
   'server/match-status.mjs',
-  'src/app/stores/matchStore.ts',
-  'src/app/lib/matchStatus.ts',
+  'src/features/match/stores/matchStore.ts',
+  'src/features/match/lib/matchStatus.ts',
   'src/app/pages/DashboardPage.tsx',
   'src/app/pages/AdminDashboardPage.tsx',
-  'src/app/components/MatchCard.tsx',
+  'src/features/match/components/MatchCard.tsx',
   'src/features/match/pages/MatchDetailPage.tsx',
   'src/features/match/components/MatchHeader.tsx',
 ];
@@ -134,7 +134,7 @@ describe('Statuts de match — une seule source de verite', () => {
   });
 
   it("le type du front designe exactement les memes statuts que la source unique", () => {
-    const typeFront = lire('src/app/lib/matchStatus.ts');
+    const typeFront = lire('src/features/match/lib/matchStatus.ts');
     const union = typeFront.match(/export type MatchStatus =([\s\S]*?);/);
     expect(union, 'type MatchStatus introuvable').toBeTruthy();
     const duType = new Set([...union[1].matchAll(/'([a-z_]+)'/g)].map((m) => m[1]));
@@ -152,7 +152,7 @@ describe('Statuts de match — une seule source de verite', () => {
     const moduleServeur = lire('server/match-status.mjs');
     expect(moduleServeur, 'le module serveur doit lire le JSON partage').toContain('shared/match-status.json');
 
-    const libFront = lire('src/app/lib/matchStatus.ts');
+    const libFront = lire('src/features/match/lib/matchStatus.ts');
     expect(libFront, 'le front doit importer le JSON partage').toContain('shared/match-status.json');
   });
 
@@ -161,7 +161,7 @@ describe('Statuts de match — une seule source de verite', () => {
     for (const relatif of FICHIERS_STATUT_MATCH) {
       // Le module front des statuts est le point de declencheur : il peut
       // porter des ensembles supplementaires (file de priorite admin).
-      if (relatif === 'src/app/lib/matchStatus.ts') continue;
+      if (relatif === 'src/features/match/lib/matchStatus.ts') continue;
       const fichier = path.join(racine, relatif);
       if (!fs.existsSync(fichier)) continue;
       const texte = lire(fichier);

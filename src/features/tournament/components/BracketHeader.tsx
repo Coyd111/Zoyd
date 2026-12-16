@@ -16,7 +16,7 @@ import React from 'react';
 import { Link } from 'react-router';
 import { ArrowLeft, Clock3, CreditCard, ShieldCheck, Users } from 'lucide-react';
 import { formatZC } from '../../../lib/utils';
-import type { TournamentStatus } from '../../../app/stores/tournamentStore';
+import type { TournamentStatus } from '../stores/tournamentStore';
 
 interface Tournament {
   id: string;

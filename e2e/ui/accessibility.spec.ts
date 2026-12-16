@@ -116,6 +116,48 @@ test.describe('Accessibilite (axe-core, violations serious/critical)', () => {
   }
 });
 
+const STRUCTURE_PAGES = [
+  '/',
+  '/auth/login',
+  '/auth/register',
+  '/auth/forgot',
+  '/auth/activate',
+  '/mode',
+  '/conditions',
+  '/reglement-litiges',
+  '/anti-fraude',
+  '/confidentialite',
+  '/mentions',
+  '/jeu-responsable',
+  '/classements',
+  '/page-inexistante-structure',
+];
+
+test.describe('Structure publique — landmarks et titres', () => {
+  test('chaque page expose un main ciblatable et commence par son h1', async ({ page }) => {
+    test.setTimeout(240_000);
+    const defauts: string[] = [];
+
+    for (const path of STRUCTURE_PAGES) {
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('h1').first(), `h1 visible sur ${path}`).toBeVisible({ timeout: 30_000 });
+      const structure = await page.evaluate(() => ({
+        main: document.querySelectorAll('main#contenu-principal').length,
+        skip: document.querySelectorAll('a[href="#contenu-principal"]').length,
+        premierTitre: document.querySelector('h1, h2, h3, h4, h5, h6')?.tagName || 'absent',
+      }));
+
+      if (structure.main !== 1) defauts.push(`${path} : ${structure.main} main#contenu-principal`);
+      if (structure.premierTitre !== 'H1') defauts.push(`${path} : premier titre ${structure.premierTitre}`);
+      if (path !== '/page-inexistante-structure' && structure.skip !== 1) {
+        defauts.push(`${path} : ${structure.skip} lien d evitement`);
+      }
+    }
+
+    expect(defauts, `defauts de structure :\n${defauts.join('\n')}`).toEqual([]);
+  });
+});
+
 test.describe('Preference systeme de mouvement reduit', () => {
   test('les animations animees en JavaScript respectent prefers-reduced-motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });

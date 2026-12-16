@@ -30,6 +30,18 @@ points d'entrée, et renvoie aux Comments pour le détail.
 
 Relevé du 2026-11-12. Méthode : `split(/\r?\n/).length` par fichier.
 
+**État après strangulation (2026-12-15).** Les tableaux de cette section
+restent l'instantané historique du 2026-11-12 ; les chiffres cités plus bas
+dans les sections d'audit historique ne sont pas rétro-actualisés. Après
+extraction : `server/` compte **84 modules de production** (27 730 lignes)
+et **23 fichiers de routes** (6 422 lignes). `persistence.mjs` est passé de
+5 221 à **268 lignes** (façade de réexports), `routes/admin.mjs` à **304
+lignes** et `routes/wallet.mjs` à **35 lignes** (façades de dispatch). Les
+implémentations vivent dans les sous-modules nommés en §4.1 et §4.2.
+L'outillage de conversion des boutons est archivé sous
+`scripts/archive/button-conversion/` ; `scripts/update-button-ratchet.mjs`
+reste le seul gate actif de cette chaîne.
+
 | Zone | Fichiers | Lignes | Dont tests |
 |---|---|---|---|
 | `server/` | 169 | 48 563 | ~19 500 |
@@ -71,7 +83,7 @@ pretend.
 
 ### 3.1 Le serveur
 
-Point d'entrée unique : **`server/realtime-server.mjs`** (756 lignes).
+Point d'entrée unique : **`server/realtime-server.mjs`** (660 lignes).
 Il monte le serveur HTTP, Socket.IO, les timers de fond et la séquence de
 démarrage, **dans le même processus**.
 
@@ -134,8 +146,8 @@ autorisé aujourd'hui — à vérifier avant d'en inventer un autre.
 
 | Module | Lignes | Rôle | Invariant central |
 |---|---|---|---|
-| `realtime-server.mjs` | 756 | Point d'entrée, pipeline HTTP, socket | Ordre de démarrage ; l'identité socket est **imposée** par la session |
-| `persistence.mjs` | 5 221 | Cache mémoire + écritures Supabase | **Toute écriture d'argent passe par `updateWalletSnapshot`** |
+| `realtime-server.mjs` | 660 | Point d'entrée, pipeline HTTP, socket | Ordre de démarrage ; l'identité socket est **imposée** par la session |
+| `persistence.mjs` | 268 | Façade de réexports ; implémentations dans `persistence-users`, `persistence-bootstrap`, `persistence-stats`, `persistence-export`, `persistence-admin-seed`, `persistence-supabase`, `persistence-auth-flows` | **Toute écriture d'argent passe par `updateWalletSnapshot`** |
 | `state-helpers.mjs` | 670 | Jonction moteurs ↔ persistance ↔ socket, sanitisation | Écriture **par entité** (OCC conditionnel), jamais en bloc |
 | `http-utils.mjs` | 623 | Cookies, CORS, JSON, session, mapping d'erreurs | `respondJson` est la **seule** sortie JSON |
 | `rate-limiter.mjs` | 365 | Quotas par IP et par groupe | `X-Forwarded-For` lu **seulement** si le pair est un proxy de confiance |
@@ -159,11 +171,11 @@ Ordre typique : `session (401)` → `rate limit` → `lecture du corps` →
 
 | Route | Lignes | Domaine |
 |---|---|---|
-| `admin.mjs` | 1 078 | Administration, commissions, modération, sanctions, 2FA |
+| `admin.mjs` | 304 | Façade admin ; lectures, modération, maintenance, matchs, 2FA et baux dans des sous-modules |
 | `auth.mjs` | 841 | Inscription, connexion, profil, sessions |
 | `match.mjs` | 648 | Matchs 1v1–5v5 |
 | `public.mjs` | 614 | Santé, proxy CODM, métriques, classements, recherche |
-| `wallet.mjs` | 545 | Portefeuille : solde, dépôt, retrait |
+| `wallet.mjs` | 35 | Façade wallet ; lectures, dépôt, retrait et vérification FedaPay dans des sous-modules |
 | `league.mjs` | 467 | Ligue BR |
 | `tournament.mjs` | 400 | Tournois |
 | `br.mjs` | 411 | Battle Royale |
@@ -176,7 +188,7 @@ Ordre typique : `session (401)` → `rate limit` → `lecture du corps` →
 
 | Module | Lignes | Rôle | Invariant central |
 |---|---|---|---|
-| `match-engine.mjs` | 2 199 | Matchs 1v1–5v5 | `applyResultSettlement` est la **seule** sortie de la cagnotte ; le pot distribué est le pot **réellement verrouillé**, jamais `prizePool` théorique |
+| `match-engine.mjs` | 2 103 | Matchs 1v1–5v5 | `applyResultSettlement` est la **seule** sortie de la cagnotte ; le pot distribué est le pot **réellement verrouillé**, jamais `prizePool` théorique |
 | `tournament-engine.mjs` | 1 924 | Tournois | `applyTournamentSettlement` ne s'exécute que si `completed` ; les échecs deviennent des **dettes persistées** |
 | `league-engine.mjs` | 1 296 | Ligue BR | `applyLeagueSettlement` est la seule sortie ; podium 60/25/15 |
 | `br-engine.mjs` | 1 301 | Battle Royale | Le statut `settling` est écrit **avant** les versements |
@@ -1385,9 +1397,9 @@ La conversion est REPRODUCTIBLE, elle n est pas faite a la main :
 
 | outil | role |
 |---|---|
-| `scripts/convert-buttons.mjs` | applique une DECLARATION (variant, size, fullWidth) a chaque bouton d un fichier, dans l ordre |
-| `scripts/button-specs/*.json` | la declaration, une par fichier, versionnee et lisible |
-| `scripts/update-button-ratchet.mjs` | regenere le cretoir du verrou d adoption (il est une MESURE, pas une intention) |
+| `scripts/archive/button-conversion/convert-buttons.mjs` | ARCHIVE — appliquait une DECLARATION (variant, size, fullWidth) a chaque bouton d un fichier, dans l ordre |
+| `scripts/archive/button-conversion/button-specs/*.json` | ARCHIVE — la declaration, une par fichier, versionnee et lisible |
+| `scripts/update-button-ratchet.mjs` | ACTIF — regenere le cretoir du verrou d adoption (il est une MESURE, pas une intention) |
 
 Le choix « ce bouton est-il une action en ligne ou un bouton icone ? »
 est donc ecrit, versionne, et relu — pas re-decide a chaque conversion.
@@ -1400,10 +1412,13 @@ reintroduire une balise brute : le plancher du verrou est desormais
 100 %, et il ne peut pas redescendre.
 
 Les 219 boutons ont ete convertis par un OUTIL (la declaration de chaque
-fichier est versionnee dans `scripts/button-specs/`), pas a la main. La
-suite complete est passee verte apres conversion ; la seule regression
-visuelle (le bouton « PLUS » de la barre basse) a ete attrapee par la
-sonde responsive et corrigee.
+fichier est versionnee dans `scripts/archive/button-conversion/button-specs/`),
+pas a la main. L outil et ses specifications sont ARCHIVES depuis la fin de la
+conversion : ils restent consultables, mais seul
+`scripts/update-button-ratchet.mjs` est encore actif comme gate. La suite
+complete est passee verte apres conversion ; la seule regression visuelle (le
+bouton « PLUS » de la barre basse) a ete attrapee par la sonde responsive et
+corrigee.
 
 ---
 ## 7 dix-septieme. Passe 16 - les IMAGES : un catalogue, une source par visuel

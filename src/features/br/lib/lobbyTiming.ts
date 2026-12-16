@@ -12,7 +12,7 @@
  * PIEGE : `Date.parse` renvoie NaN sur une date invalide ; sans garde on
  * afficherait « Dans NaN h ».
  */
-import type { BrLobbyStatus } from '../../../app/lib/brApi';
+import type { BrLobbyStatus } from './brApi';
 
 const STATUS_LABELS: Record<BrLobbyStatus, string | null> = {
   scheduled: null,

@@ -19,8 +19,8 @@
  * sur userId ferait correspondre aucun match a un joueur.
  */
 import type { User, UserStats } from '../app/stores/authStore';
-import { isMatchPayoutSettled, type Match, type MatchPlayer } from '../app/stores/matchStore';
-import type { Tournament, TournamentEntry, TournamentEntryMember } from '../app/stores/tournamentStore';
+import { isMatchPayoutSettled, type Match, type MatchPlayer } from '../features/match/stores/matchStore';
+import type { Tournament, TournamentEntry, TournamentEntryMember } from '../features/tournament/stores/tournamentStore';
 import { getArbiterFee, getWinnerPayoutPerPlayer } from './matchPayout';
 
 export interface TournamentPlacement {

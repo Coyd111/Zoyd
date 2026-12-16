@@ -22,7 +22,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { Trophy, Calendar, Crown, Zap, ChevronRight } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../app/components/ui/Tabs';
-import { useLeagueStore, type LeagueSeason, type LeagueSeasonStatus } from '../../../app/stores/leagueStore';
+import { useLeagueStore, type LeagueSeason, type LeagueSeasonStatus } from '../stores/leagueStore';
 import { useAuthStore } from '../../../app/stores/authStore';
 import {
   fetchServerLeagues,
@@ -30,7 +30,7 @@ import {
   leaveServerLeagueSeason,
   createServerLeagueSeason,
   startServerLeagueQualification,
-} from '../../../app/lib/leagueApi';
+} from '../lib/leagueApi';
 import { toast } from '../../../app/lib/toast';
 import { formatZC } from '../../../lib/utils';
 import { applyServerAccountState } from '../../../app/lib/serverSync';

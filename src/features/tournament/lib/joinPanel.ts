@@ -1,4 +1,4 @@
-import type { TournamentStatus } from '../../../app/stores/tournamentStore';
+import type { TournamentStatus } from '../stores/tournamentStore';
 
 /**
  * Le panneau d'inscription du bracket.

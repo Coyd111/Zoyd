@@ -30,6 +30,7 @@ import { ArrowLeft, Mail, ShieldCheck } from 'lucide-react';
 import { activateAccount, resendActivationCode, changeActivationEmail } from '../../lib/authApi';
 import { SEOHead } from '../../components/SEOHead';
 import Illustration from '../../components/ui/Illustration';
+import { SkipLink } from '../../components/layout/SkipLink';
 const RESEND_COOLDOWN_SECONDS = 60;
 
 const ActivatePage: React.FC = () => {
@@ -111,7 +112,9 @@ const ActivatePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh bg-zoyd-black flex flex-col items-center justify-center p-5 relative font-ui scanline safe-top safe-bottom">
+    <>
+      <SkipLink />
+      <main id="contenu-principal" tabIndex={-1} className="min-h-dvh bg-zoyd-black flex flex-col items-center justify-center p-5 relative font-ui scanline safe-top safe-bottom">
       <SEOHead
         title="Activation — ZOYD"
         description="Active ton compte ZOYD avec le code reçu par email."
@@ -311,7 +314,8 @@ const ActivatePage: React.FC = () => {
           </p>
         </div>
       </div>
-    </div>
+      </main>
+    </>
   );
 };
 

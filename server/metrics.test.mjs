@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { incCounter, setGauge, incGauge, observeHistogram, metricsToPrometheus } from './metrics.mjs';
+import { describe, it, expect } from 'vitest';
+import { incCounter, setGauge, observeHistogram, metricsToPrometheus } from './metrics.mjs';
 
 describe('metrics - counter limits', () => {
   it('should create and increment counter', () => {

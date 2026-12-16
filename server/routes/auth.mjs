@@ -48,8 +48,6 @@ import { getPhoneCountryMismatch, isAnySupportedPhone, phoneFormatErrorAll } fro
 import {
   ALLOW_DEBUG_CODES,
   getAuthenticatedAppSession,
-  paginate,
-  parseQueryParams,
   parseRequestBody,
   readBearerToken,
   respondJson,
@@ -69,9 +67,7 @@ import {
   deleteAuthSession,
   deleteRealtimeSessionsForUser,
   deleteUserAccount,
-  findUsersByPseudo,
   getAuthSession,
-  getPublicUserById,
   getUserById,
   hashPassword,
   isEmailAvailable,
@@ -98,7 +94,6 @@ import { severityForReason } from '../moderation.mjs';
 
 const log = createLogger('auth-routes');
 import { refreshLiveMatchIdentities } from '../state-helpers.mjs';
-import { getServerWallet } from '../wallet-engine.mjs';
 
 /**
  * Validation des champs de profil - PARTAGEE par l inscription et la mise a
@@ -415,9 +410,8 @@ if (req.method === 'POST' && pathname === '/api/auth/forgot-password') {
     // que le compte existe ou non : anti-enumeration, voir le bloc
     // detaille quelques lignes plus bas.
     const result = requestPasswordReset(identifier);
-    let delivery = { delivered: false };
     if (result.found) {
-      delivery = await deliverAuthCode({ to: identifier, code: result.code, purpose: 'password-reset' });
+      await deliverAuthCode({ to: identifier, code: result.code, purpose: 'password-reset' });
     }
     // Reponse IDENTIQUE que le compte existe ou non.
     //
@@ -616,11 +610,6 @@ if (req.method === 'PATCH' && pathname === '/api/auth/me') {
     ];
     const safeUpdate = {};
     const STRING_FIELDS = ['pseudo', 'bio', 'avatar', 'streamerPseudo', 'country', 'phone'];
-    const ENUM_FIELDS = {
-      controllerType: ['touch', 'controller', 'emulator', 'pc', 'other'],
-      device: ['phone', 'tablet', 'pc', 'other'],
-    };
-    const RANK_VALUES = ['Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond', 'Master', 'Legendary', 'Rookie'];
     for (const field of ALLOWED_PROFILE_FIELDS) {
       if (field in body) {
         let value = STRING_FIELDS.includes(field) ? sanitizeText(body[field]) : body[field];

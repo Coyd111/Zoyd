@@ -18,7 +18,7 @@ import { Link } from 'react-router';
 import { ArrowLeft, Radio, Swords } from 'lucide-react';
 import { formatZC } from '../../../lib/utils';
 import { getMapImage } from '../../../lib/competition';
-import type { Match } from '../../../app/stores/matchStore';
+import type { Match } from '../stores/matchStore';
 
 interface MatchHeaderProps {
   match: Match;

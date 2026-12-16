@@ -19,7 +19,7 @@ import Illustration from '../components/ui/Illustration';
 
 const NotFoundPage: React.FC = () => {
   return (
-    <div className="min-h-dvh bg-zoyd-black flex items-center justify-center p-5 relative font-ui scanline safe-top safe-bottom">
+    <main id="contenu-principal" tabIndex={-1} className="min-h-dvh bg-zoyd-black flex items-center justify-center p-5 relative font-ui scanline safe-top safe-bottom">
       <SEOHead
         title="404 — ZOYD"
         description="Page non trouvée."
@@ -56,7 +56,7 @@ const NotFoundPage: React.FC = () => {
           </Link>
         </div>
       </motion.div>
-    </div>
+    </main>
   );
 };
 

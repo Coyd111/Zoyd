@@ -13,7 +13,7 @@
  */
 import React from 'react';
 import { CheckCircle2, Gamepad2, Radio } from 'lucide-react';
-import type { Tournament, TournamentMatch } from '../../../app/stores/tournamentStore';
+import type { Tournament, TournamentMatch } from '../stores/tournamentStore';
 // P5 02/11/2026 (audit-4) : variante bracket du contrat P3 (matchs).
 // Aucune donnee par manche n'existe : le bracket n'affiche que ce texte,
 // decrit par les rules du tournoi (source unique des regles).

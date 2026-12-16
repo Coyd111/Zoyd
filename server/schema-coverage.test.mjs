@@ -35,7 +35,16 @@ const racine = path.resolve(ici, '..');
 const lire = (p) => fs.readFileSync(path.join(racine, p), 'utf8');
 
 const schemaSql = lire('supabase/schema.sql');
-const persistence = lire('server/persistence.mjs');
+// Facade historique et agregats qui portent des lectures Supabase directes.
+// Le manifeste est explicite pour qu'un deplacement ne reduise pas la couverture.
+const persistenceSources = [
+  'server/persistence.mjs',
+  'server/persistence-users.mjs',
+  'server/persistence-bootstrap.mjs',
+  'server/persistence-export.mjs',
+  'server/persistence-sessions.mjs',
+  'server/persistence-state.mjs',
+].map(lire);
 
 /**
  * Colonnes declarees par le schema : CREATE TABLE ... ( ... ) et
@@ -79,14 +88,16 @@ const colonnesUtilisees = () => {
   };
 
   const chaine = /\.from\('(\w+)'\)\s*\n?\s*\.select\('([^']*)'\)/g;
-  for (const m of persistence.matchAll(chaine)) {
-    const [, table, liste] = m;
-    for (const colonne of liste.split(',')) {
-      const nom = colonne.trim().toLowerCase();
-      // '*' n'est pas une colonne ; les expressions PostgREST ne le sont pas
-      // davantage, et on ne sait pas les valider.
-      if (!nom || nom === '*' || nom.includes('(') || nom.includes(':')) continue;
-      ajouter(table, nom);
+  for (const source of persistenceSources) {
+    for (const m of source.matchAll(chaine)) {
+      const [, table, liste] = m;
+      for (const colonne of liste.split(',')) {
+        const nom = colonne.trim().toLowerCase();
+        // '*' n'est pas une colonne ; les expressions PostgREST ne le sont pas
+        // davantage, et on ne sait pas les valider.
+        if (!nom || nom === '*' || nom.includes('(') || nom.includes(':')) continue;
+        ajouter(table, nom);
+      }
     }
   }
 

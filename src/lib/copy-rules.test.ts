@@ -383,7 +383,7 @@ describe('Regles de redaction - les cas ambigus', () => {
   });
 
   it('la part des arbitres s ellide', () => {
-    const tournoi = source('src/app/pages/mj/CreateTournamentPage.tsx');
+    const tournoi = source('src/features/tournament/pages/CreateTournamentPage.tsx');
     expect(tournoi).toContain("label=\"Part d'arbitres\"");
   });
 

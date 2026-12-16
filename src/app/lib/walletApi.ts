@@ -19,7 +19,7 @@
  */
 import { authorizedGet, authorizedPost } from './apiClient';
 
-import type { TransactionStatus, TransactionType } from '../stores/walletStore';
+import type { TransactionStatus, TransactionType } from '../types/wallet';
 
 export interface WalletTransaction {
   id: string;

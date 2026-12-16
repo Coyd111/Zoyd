@@ -609,7 +609,7 @@ describe('br-engine - startBrLobbyOnServer', () => {
   it('demarre avec les presents et marque absents les autres', () => {
     const lobby = lobbyWith(10, 7);
     // 7 presents x 50 = 350 bloques ; les 3 absents sont aussi bloques (penalite)
-    getUserById.mockImplementation((id) => ({
+    getUserById.mockImplementation(() => ({
       wallet: { lockedEntries: { [lobby.id]: { amount: 50 } } },
     }));
     const { lobby: next } = brEngine.startBrLobbyOnServer([lobby], admin, lobby.id);
@@ -1001,7 +1001,7 @@ describe('br-engine - settleBrLobbyOnServer (reglement)', () => {
     const lobby = liveLobby();
     mockLockedEntry(lobby.id);
     lobby.players[0].settled = true;
-    const res = await brEngine.settleBrLobbyOnServer([lobby], admin, lobby.id);
+    await brEngine.settleBrLobbyOnServer([lobby], admin, lobby.id);
     // p0 est deja marque : on ne le repaie pas.
     const p0Calls = releaseWalletWinnings.mock.calls.filter((c) => c[0] === 'p0');
     expect(p0Calls).toHaveLength(0);

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
 
 // `getClientIp` lit `process.env.TRUST_PROXY` au moment de l'appel.
 const originalTrustProxy = process.env.TRUST_PROXY;

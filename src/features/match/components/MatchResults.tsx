@@ -14,7 +14,7 @@
  * l'interface doit le dire plutot que d'afficher un bloc vide.
  */
 import React from 'react';
-import { isMatchPayoutSettled, type Match } from '../../../app/stores/matchStore';
+import { isMatchPayoutSettled, type Match } from '../stores/matchStore';
 import { formatTeamScore } from '../matchDisplay';
 
 const RuleRow = ({ label, value }: { label: string; value: string }) => (

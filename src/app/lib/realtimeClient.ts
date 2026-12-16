@@ -32,9 +32,9 @@ import type { User } from '../stores/authStore';
 import { getApiUrl, getBaseUrl } from './apiUrl';
 import { setRealtimeResetHandler } from './realtimeReset';
 import type { ChatChannelDef, ChatMessage } from '../stores/chatStore';
-import type { Match } from '../stores/matchStore';
-import type { Tournament } from '../stores/tournamentStore';
-import type { LeagueSeason } from '../stores/leagueStore';
+import type { Match } from '../../features/match/stores/matchStore';
+import type { Tournament } from '../../features/tournament/stores/tournamentStore';
+import type { LeagueSeason } from '../../features/league/stores/leagueStore';
 import type { FriendRequestStatus } from '../stores/friendsStore';
 import type { WalletSnapshot } from './walletApi';
 

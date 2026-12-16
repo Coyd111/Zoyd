@@ -66,7 +66,7 @@ export const waitForRender = async (page: Page, timeout = 30_000) => {
  * mi-opacite (choix de design), on mesure quand meme plutot que de
  * bloquer l audit - axe jugera sur le contraste tel quel.
  */
-export const waitForOpacities = async (page: Page, timeout = 15_000) => {
+const waitForOpacities = async (page: Page, timeout = 15_000) => {
   try {
     await page.waitForFunction(
       () => {

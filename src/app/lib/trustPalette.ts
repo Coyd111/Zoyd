@@ -9,8 +9,8 @@
  * l'API publique ne change pas ; les imports directs ICI sont réservés aux
  * acteurs qui n'ont aucune autre raison d'ouvrir le store.
  *
- * INVARIANT : source de verite PARTAGEE — ClassementsPage, PublicClassementsPage
- * et TrustScoreBadge lisent les MEMES seuils ; recopier un seuil local
+ * INVARIANT : source de verite PARTAGEE — ClassementsPage et
+ * PublicClassementsPage lisent les MEMES seuils ; recopier un seuil local
  * casserait la coherence des couleurs entre ecrans (PIEGE deja documente
  * dans EarningsDashboard : les seuils locaux 90/75/50 ont ete retires au
  * profit de getTrustLabel).

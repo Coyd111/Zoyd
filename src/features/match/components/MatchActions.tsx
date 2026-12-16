@@ -40,7 +40,7 @@ import {
 } from 'lucide-react';
 import { formatZC } from '../../../lib/utils';
 import { toast } from '../../../app/lib/toast';
-import type { Match, MatchPlayer, DisputeCategory, Dispute } from '../../../app/stores/matchStore';
+import type { Match, MatchPlayer, DisputeCategory, Dispute } from '../stores/matchStore';
 import type { User } from '../../../app/stores/authStore';
 import { getArbiterFee } from '../../../lib/matchPayout';
 import { Button } from '../../../app/components/ui/Button';

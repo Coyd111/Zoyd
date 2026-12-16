@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // Mock dependencies
 vi.mock('./persistence.mjs', () => ({  // Applique une seule fois par competition : c'est le comportement reel.
@@ -20,7 +20,7 @@ vi.mock('./wallet-engine.mjs', () => ({
 
 import * as matchEngine from './match-engine.mjs';
 import { getUserById } from './persistence.mjs';
-import { lockEntryFee, refundLockedEntry, releaseWalletWinnings, settleMatchLossWallet } from './wallet-engine.mjs';
+import { lockEntryFee, releaseWalletWinnings, settleMatchLossWallet } from './wallet-engine.mjs';
 
 describe('match-engine - XP Progression', () => {
   it('should add XP and stay at same level when below threshold', () => {
@@ -462,7 +462,7 @@ describe('match-engine - getProjectedPayouts (montants affiches)', () => {
   // ces verrouillages, pas lire prizePool (maxPlayers * entryFee). Le front
   // affichait `pot * 0.98` et l'admin confirmait un reglement different du verse.
   const lockEveryone = (matchId, entryFee, lock = true) => {
-    getUserById.mockImplementation((id) => ({
+    getUserById.mockImplementation(() => ({
       wallet: lock ? { lockedEntries: { [matchId]: { amount: entryFee } } } : {},
     }));
   };
@@ -1003,7 +1003,7 @@ describe('match-engine - confirmation obligatoire des deux equipes', () => {
       { deferSettlement: true },
     );
 
-    const expire = (m) => new Date(Date.now() - 1000).toISOString();
+    const expire = () => new Date(Date.now() - 1000).toISOString();
     const lesDeux = [
       { ...submittedA.matches[0], confirmationDeadline: expire() },
       { ...submittedB.matches[0], confirmationDeadline: expire() },

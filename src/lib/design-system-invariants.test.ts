@@ -78,8 +78,7 @@ describe('Design system - invariants', () => {
 
   it('le design system couvre les briques attendues', () => {
     const briques = [
-      'Alert', 'Badge', 'Button', 'Card', 'Form', 'Input', 'Label', 'Modal',
-      'ProgressBar', 'Separator', 'Sheet', 'Skeleton', 'Table', 'Tabs', 'Toggle', 'Tooltip',
+      'Badge', 'Button', 'Card', 'Input', 'Modal', 'ProgressBar', 'Sheet', 'Skeleton', 'Tabs',
     ];
     const ui = source('src/app/components/ui/Button.tsx');
     expect(ui.length).toBeGreaterThan(0);

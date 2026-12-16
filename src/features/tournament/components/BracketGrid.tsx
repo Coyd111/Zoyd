@@ -19,7 +19,7 @@
 import React from 'react';
 import { CheckCircle2, Trophy } from 'lucide-react';
 import { formatZC } from '../../../lib/utils';
-import type { Tournament, TournamentMatch } from '../../../app/stores/tournamentStore';
+import type { Tournament, TournamentMatch } from '../stores/tournamentStore';
 import BracketMatchCard from './BracketMatchCard';
 
 const getRoundLabel = (round: number, totalRounds: number) => {

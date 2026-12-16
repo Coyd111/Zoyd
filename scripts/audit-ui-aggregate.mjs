@@ -31,7 +31,7 @@ const DOSSIER = 'test-results';
 const PREFIXE = 'ui-audit-';
 
 /** Regroupe un defaut dans une classe nommee. */
-const classer = (ecran, categorie, detail) => {
+const classer = (ecran, categorie, _detail) => {
   const classes = new Map();
   const ajouter = (classe, texte) => {
     if (!classes.has(classe)) {

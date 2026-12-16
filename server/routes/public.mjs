@@ -112,7 +112,7 @@ const secretsEqual = (a, b) => {
   return timingSafeEqual(ha, hb);
 };
 
-export const handlePublicRoutes = async ({ req, res, pathname, io }) => {
+export const handlePublicRoutes = async ({ req, res, pathname }) => {
 if (req.method === 'GET' && pathname === '/api/health') {
   // Santé minimisée (audit sécurité 2026-11-08) : la sonde publique
   // ne doit ni coûter un balayage complet ni fuiter l'état financier.

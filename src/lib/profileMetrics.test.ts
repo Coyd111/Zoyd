@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { buildCompetitiveSummary, createPublicProfile } from './profileMetrics';
-import type { Match } from '../app/stores/matchStore';
+import type { Match } from '../features/match/stores/matchStore';
 
 /**
  * Le gain affiche sur un profil PUBLIC doit etre le gain REELLEMENT verse.

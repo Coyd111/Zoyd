@@ -17,9 +17,9 @@
  */
 import { resetRealtimeSession } from './realtimeReset';
 import { useWalletStore } from '../stores/walletStore';
-import { useMatchStore } from '../stores/matchStore';
-import { useTournamentStore } from '../stores/tournamentStore';
-import { useLeagueStore } from '../stores/leagueStore';
+import { useMatchStore } from '../../features/match/stores/matchStore';
+import { useTournamentStore } from '../../features/tournament/stores/tournamentStore';
+import { useLeagueStore } from '../../features/league/stores/leagueStore';
 import { useChatStore } from '../stores/chatStore';
 import { useFriendsStore } from '../stores/friendsStore';
 import { useNotificationStore } from '../stores/notificationStore';

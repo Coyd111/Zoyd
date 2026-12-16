@@ -84,5 +84,7 @@ describe('vercel.json — les routes servies (ZD-13)', () => {
   it('laisse une route inconnue hors des reecritures', () => {
     expect(estServie('/route-inexistante')).toBe(false);
     expect(estServie('/mj-inconnu')).toBe(false);
+    expect(estServie('/auth/inexistant')).toBe(false);
+    expect(estServie('/mj/inexistant')).toBe(false);
   });
 });

@@ -35,7 +35,6 @@ import {
   withdrawFromWallet,
   depositToWallet,
   refundRejectedWithdrawal,
-  MAX_WITHDRAWAL_DAILY_ZC,
 } from './wallet-engine.mjs';
 import { createUserAccount, getUserById, tagWalletTransaction } from './persistence.mjs';
 

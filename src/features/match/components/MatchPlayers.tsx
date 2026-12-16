@@ -17,7 +17,7 @@
 import React from 'react';
 import { Clock3, CreditCard, ShieldCheck, Trophy } from 'lucide-react';
 import { formatZC } from '../../../lib/utils';
-import type { Match, MatchPlayer } from '../../../app/stores/matchStore';
+import type { Match, MatchPlayer } from '../stores/matchStore';
 
 const InfoCard = ({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) => (
   <div className="hud-panel p-5 bg-zoyd-surface/20">

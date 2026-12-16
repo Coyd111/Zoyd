@@ -184,7 +184,7 @@ describe('Retrait : la branche 409 ne doit pas lancer un second transfert', () =
     // Meme piege possible sur la branche `isDuplicate`, qui sort elle aussi par
     // un `return` interne. Elle est traitee par un drapeau dedie, mais le
     // test verrouille le comportement.
-    const { joueur, token } = await nouveauJoueur();
+    const { token } = await nouveauJoueur();
     const cle = 'cle-doublon-1';
 
     await retirer(token, cle);

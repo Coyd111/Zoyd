@@ -18,10 +18,10 @@ import '../../lib/sessionResetRegistration';
 import { useChatSessionBootstrap } from '../../hooks/useChatSessionBootstrap';
 import { useWalletSessionBootstrap } from '../../hooks/useWalletSessionBootstrap';
 import { useAuthStore } from '../../stores/authStore';
-import { fetchAllMatchesFromDb, subscribeToMatches } from '../../lib/matchApi';
-import { useMatchStore } from '../../stores/matchStore';
-import { fetchServerTournaments, subscribeToTournaments } from '../../lib/tournamentApi';
-import { useTournamentStore } from '../../stores/tournamentStore';
+import { fetchAllMatchesFromDb, subscribeToMatches } from '../../../features/match/lib/matchApi';
+import { useMatchStore } from '../../../features/match/stores/matchStore';
+import { fetchServerTournaments, subscribeToTournaments } from '../../../features/tournament/lib/tournamentApi';
+import { useTournamentStore } from '../../../features/tournament/stores/tournamentStore';
 import { useSocketStore } from '../../stores/socketStore';
 
 const SessionCollectionsBootstrap = () => {

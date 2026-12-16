@@ -29,7 +29,7 @@ import {
   joinBrLobby,
   type BrConfig,
   type BrLobby,
-} from '../../../app/lib/brApi';
+} from '../lib/brApi';
 import { formatZC, ZC_TO_FCFA } from '../../../lib/utils';
 import { BrLobbyCreatePanel } from '../components/BrLobbyCreatePanel';
 import { countDown } from '../lib/lobbyTiming';

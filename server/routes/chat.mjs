@@ -63,7 +63,6 @@ import {
   broadcastChatMessage,
   broadcastChatRead,
 } from '../chat-helpers.mjs';
-import { channels } from '../channel-presence.mjs';
 import { getNow } from '../utils.mjs';
 import { createLogger } from '../logger.mjs';
 

@@ -98,7 +98,7 @@ describe('branche applicative de la purge', () => {
   it('resetAllSessionStores ne laisse survivre ni les maps d appelant ni la file de signalements', async () => {
     vi.resetModules();
     const { resetAllSessionStores } = await import('./sessionReset');
-    const { useTournamentStore } = await import('../stores/tournamentStore');
+    const { useTournamentStore } = await import('../../features/tournament/stores/tournamentStore');
     const { useFriendsStore } = await import('../stores/friendsStore');
 
     // État du compte précédent : inscrit + slot d'arbitre + signalements.

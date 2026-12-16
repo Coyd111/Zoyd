@@ -156,6 +156,9 @@ export default defineConfig({
       {
         name: 'live-ui',
         testDir: './e2e/live-ui',
+        // Aucun retry en production : le parcours joueur cree un compte
+        // jetable, et un retry pourrait le rejouer avant son nettoyage.
+        retries: 0,
         use: {
           baseURL: 'https://zoyd.vercel.app',
           browserName: 'chromium',

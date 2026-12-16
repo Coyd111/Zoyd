@@ -99,17 +99,13 @@ test.describe('LIVE — Register Page', () => {
 });
 
 test.describe('LIVE — Protected Routes', () => {
-  // P15 C3 (audit-3) : la regex /\/(auth\/login|route)/ acceptait les DEUX
-  // issues (redirection OU maintien) — tautologique. Croise avec le code :
-  // /wallet et /mj sont sous AppLayout, qui rend <Navigate to="/auth/login"
-  // replace /> pour un anonyme (AppLayout.tsx:49-51). /dashboard n'est PAS
-  // une route (35 entrees, routes.tsx ; doc 08 §3) : le catchall '*'
-  // (routes.tsx:241-243) rend NotFoundPage — c'est ce statut que son test
-  // affirme desormais. Budgets 30 s : le bootstrap /api/auth/me d'un Render
-  // endormi peut consommer tout le timeout du fetch avant de rendre.
-  test('dashboard unknown route shows the 404 page', async ({ page }) => {
-    await page.goto('/dashboard');
-    await expect(page.getByRole('heading', { level: 1, name: '404' })).toBeVisible({ timeout: 30_000 });
+  // /wallet et /mj sont sous AppLayout, qui redirige un anonyme vers le
+  // login. /dashboard n'est pas une route : en navigation directe Vercel sert
+  // public/404.html avec un VRAI statut 404, sans demarrer la SPA.
+  test('dashboard unknown route shows the static 404 page', async ({ page }) => {
+    const response = await page.goto('/dashboard');
+    expect(response?.status()).toBe(404);
+    await expect(page.locator('main').getByRole('heading', { level: 1, name: '404' })).toBeVisible({ timeout: 30_000 });
   });
 
   test('wallet redirects to login', async ({ page }) => {
@@ -132,12 +128,10 @@ test.describe('LIVE — SPA Routing', () => {
     }
   });
 
-  test('unknown route shows the 404 page', async ({ page }) => {
-    await page.goto('/this-does-not-exist-xyz');
-    // P15 C3 (audit-3) : pas de « 404 ou landing » — le comportement reel est
-    // deterministe : le catchall '*' rend NotFoundPage (routes.tsx:241-243,
-    // h1 « 404 »). « body truthy » n'affirmait rien.
-    await expect(page.getByRole('heading', { level: 1, name: '404' })).toBeVisible({ timeout: 30_000 });
+  test('unknown route shows the static 404 page with HTTP 404', async ({ page }) => {
+    const response = await page.goto('/this-does-not-exist-xyz');
+    expect(response?.status()).toBe(404);
+    await expect(page.locator('main').getByRole('heading', { level: 1, name: '404' })).toBeVisible({ timeout: 30_000 });
   });
 });
 

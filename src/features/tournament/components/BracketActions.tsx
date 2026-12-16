@@ -23,7 +23,7 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { formatZC } from '../../../lib/utils';
-import type { TournamentEntry, TournamentSquadAccess, TournamentStatus } from '../../../app/stores/tournamentStore';
+import type { TournamentEntry, TournamentSquadAccess, TournamentStatus } from '../stores/tournamentStore';
 import { Button } from '../../../app/components/ui/Button';
 import { joinPanelTitle } from '../lib/joinPanel';
 

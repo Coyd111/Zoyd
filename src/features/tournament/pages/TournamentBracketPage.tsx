@@ -34,11 +34,11 @@ import {
   setServerTournamentRoomDetails,
   startServerTournament,
   submitServerTournamentResult,
-} from '../../../app/lib/tournamentApi';
+} from '../lib/tournamentApi';
 import { applyServerAccountState } from '../../../app/lib/serverSync';
 import { useAuthStore, type User } from '../../../app/stores/authStore';
 import type { WalletSnapshot } from '../../../app/lib/walletApi';
-import { useTournamentStore } from '../../../app/stores/tournamentStore';
+import { useTournamentStore } from '../stores/tournamentStore';
 import { useWalletStore } from '../../../app/stores/walletStore';
 import { buildFundingPath, getRequiredTopUp } from '../../../lib/walletFunding';
 import { formatZC } from '../../../lib/utils';

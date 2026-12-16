@@ -31,9 +31,6 @@ const BR_PAYOUT = {
   arbiterRate: 0.03,
 };
 
-const MATCH_RULES = { mode: 'battle_royale', map: 'Nuketown', scoreTarget: 10, bestOf: 3 };
-const TOURNAMENT_RULES = { mode: 'S&D', mapPool: ['Raid', 'Standoff'], scoreTarget: 7, bestOf: 1 };
-
 const echec = (quoi: string, res: { status: number; body: unknown }) => {
   throw new Error(`${quoi} -> ${res.status} ${JSON.stringify(res.body)}`);
 };
@@ -50,37 +47,4 @@ export const creerSalonBr = async (acteur: Actor, nom = 'Salon audit UI'): Promi
   });
   if (res.status !== 201) echec('creation du salon BR', res);
   return String(res.body.lobby.id);
-};
-
-/** Un match 1VS1 en recrutement. */
-export const creerMatch = async (acteur: Actor): Promise<string> => {
-  const res = await call(acteur, 'POST', '/api/matches', {
-    format: '1VS1',
-    entryFee: 100,
-    rules: MATCH_RULES,
-    visibility: 'public',
-  });
-  if (res.status !== 201) echec('creation du match', res);
-  return String(res.body.match.id);
-};
-
-/** Un tournoi 2VS2 en recrutement. */
-export const creerTournoi = async (acteur: Actor): Promise<string> => {
-  const res = await call(acteur, 'POST', '/api/tournaments', {
-    name: 'Tournoi audit UI',
-    format: '2VS2',
-    entryFee: 100,
-    maxEntries: 2,
-    rules: TOURNAMENT_RULES,
-    reserveCreatorAsArbiter: true,
-  });
-  if (res.status !== 201) echec('creation du tournoi', res);
-  return String(res.body.tournament.id);
-};
-
-/** Une saison de ligue BR (creation reservee a l admin). */
-export const creerSaisonLigue = async (admin: Actor): Promise<string> => {
-  const res = await call(admin, 'POST', '/api/leagues', {});
-  if (res.status !== 201) echec('creation de la saison', res);
-  return String(res.body.season.id);
 };

@@ -90,17 +90,23 @@ describe('Integrite de l encodage des sources', () => {
     // commentaires d'invariant, et une régression y serait particulièrement
     // coûteuse à diagnostiquer plus tard.
     const cibles = [
-      'server/persistence.mjs',
-      'server/wallet-engine.mjs',
-      'server/routes/wallet.mjs',
-      'supabase/schema.sql',
+      { fichier: 'server/persistence.mjs', accentRequis: false },
+      { fichier: 'server/persistence-users.mjs', accentRequis: true },
+      { fichier: 'server/persistence-bootstrap.mjs', accentRequis: true },
+      { fichier: 'server/wallet-engine.mjs', accentRequis: true },
+      { fichier: 'server/routes/wallet.mjs', accentRequis: false },
+      { fichier: 'server/routes/wallet-withdrawals.mjs', accentRequis: true },
+      { fichier: 'server/routes/wallet-payment-verification.mjs', accentRequis: true },
+      { fichier: 'supabase/schema.sql', accentRequis: true },
     ];
-    for (const fichier of cibles) {
+    for (const { fichier, accentRequis } of cibles) {
       const contenu = readFileSync(fichier, 'utf8');
       expect(SIGNE_MOJIBAKE.test(contenu), `${fichier} est corrompu`).toBe(false);
-      // `é` doit survivre au aller-retour : preuve directe que l'accent est
-      // stocké en UTF-8 et pas en Latin-1 déguisé.
-      expect(contenu.includes('é') || contenu.includes('É'), `${fichier} ne contient aucun accent UTF-8`).toBe(true);
+      // La facade de reexports peut ne contenir aucun commentaire accentue.
+      // Les implementations, elles, doivent prouver que leurs accents survivent.
+      if (accentRequis) {
+        expect(contenu.includes('é') || contenu.includes('É'), `${fichier} ne contient aucun accent UTF-8`).toBe(true);
+      }
     }
   });
 });

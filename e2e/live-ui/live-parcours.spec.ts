@@ -43,6 +43,7 @@ const MOT_DE_PASSE = 'Zt7!qVx2@Lp9#Rw4';
 let pseudo = '';
 let email = '';
 let telephone = '';
+let compteCree = false;
 
 const inscription = async (request: import('@playwright/test').APIRequestContext) => {
   // Un pseudo ET un telephone uniques par execution : le telephone est
@@ -72,13 +73,29 @@ const inscription = async (request: import('@playwright/test').APIRequestContext
     },
   });
   expect(reponse.status(), 'inscription du compte de parcours').toBe(201);
+  compteCree = true;
 };
 
 test.describe('LIVE — Parcours joueur de bout en bout', () => {
   test.use({ reducedMotion: 'reduce' });
 
+  // Nettoyage enfin independant du happy path : une assertion ou une
+  // navigation en echec ne doit pas laisser le compte jetable en production.
+  test.afterEach(async ({ request }) => {
+    if (!compteCree) return;
+    const suppression = await request.delete(`${API}/api/auth/me`, {
+      headers: { Origin: 'https://zoyd.vercel.app' },
+      data: { confirmForfeit: true, currentPassword: MOT_DE_PASSE },
+    });
+    if ([200, 404].includes(suppression.status())) compteCree = false;
+    expect(
+      [200, 404].includes(suppression.status()),
+      `le compte de parcours ${pseudo} est supprime (HTTP ${suppression.status()})`,
+    ).toBe(true);
+  });
+
   test('inscription, connexion, navigation et suppression du compte', async ({ page, request }) => {
-    test.setTimeout(240_000);
+    test.setTimeout(360_000);
 
     // ─── 1. L'inscription ────────────────────────────────────────────────────
     await inscription(request);
@@ -109,14 +126,42 @@ test.describe('LIVE — Parcours joueur de bout en bout', () => {
     expect(session?.httpOnly, 'le cookie de session est inaccessible au script').toBe(true);
 
     // ─── 3. Les ecrans du parcours ──────────────────────────────────────────
+    // Les details utilisent des objets deja presents, jamais crees par le
+    // parcours. Les routes sans objet disponible sont simplement omises.
+    const [matchResponse, tournamentResponse, lobbyResponse, leagueResponse] = await Promise.all([
+      request.get(`${API}/api/matches?limit=1`, { headers: { Origin: 'https://zoyd.vercel.app' } }),
+      request.get(`${API}/api/tournaments?limit=1`, { headers: { Origin: 'https://zoyd.vercel.app' } }),
+      request.get(`${API}/api/br/lobbies`, { headers: { Origin: 'https://zoyd.vercel.app' } }),
+      request.get(`${API}/api/leagues`, { headers: { Origin: 'https://zoyd.vercel.app' } }),
+    ]);
+    const matchBody = matchResponse.ok() ? await matchResponse.json() : {};
+    const tournamentBody = tournamentResponse.ok() ? await tournamentResponse.json() : {};
+    const lobbyBody = lobbyResponse.ok() ? await lobbyResponse.json() : {};
+    const leagueBody = leagueResponse.ok() ? await leagueResponse.json() : {};
+    const match = matchBody.matches?.[0];
+    const tournament = tournamentBody.tournaments?.[0];
+    const lobby = lobbyBody.lobbies?.[0];
+    const season = leagueBody.activeSeason || leagueBody.seasons?.[0] || leagueBody.leagues?.[0];
+
     const etapes: { nom: string; chemin: string; attendu: RegExp }[] = [
       { nom: 'Portefeuille', chemin: '/wallet', attendu: /LE COFFRE-FORT|WALLET/i },
       { nom: 'Hub MJ', chemin: '/mj', attendu: /MJ|MATCH|TOURNOI/i },
       { nom: 'Creation de match', chemin: '/mj/creer', attendu: /FORMAT|1VS1|MATCH/i },
+      { nom: 'Tournois', chemin: '/mj/tournois', attendu: /TOURNOIS|TOURNOI/i },
+      { nom: 'Creation de tournoi', chemin: '/mj/tournois/creer', attendu: /CRÉER UN|TOURNOI/i },
+      { nom: 'Battle Royale', chemin: '/br', attendu: /SALON|JOUEURS/i },
+      { nom: 'BR League', chemin: '/br-league', attendu: /BR|LEAGUE/i },
+      { nom: 'Messages', chemin: '/chat', attendu: /MESSAGES|CHAT/i },
+      { nom: 'Infos CODM', chemin: '/infos', attendu: /INFOS|CODM/i },
+      { nom: 'Gains', chemin: '/earnings', attendu: /FINANCIER|GAINS|CAGNOTTES/i },
       { nom: 'Profil', chemin: '/profil', attendu: /PROFIL|pseudo|AUDIT|PARC/i },
       { nom: 'Parametres', chemin: '/parametres', attendu: /PARAM|PROFIL|NOTIFICATION/i },
       { nom: 'Classements', chemin: '/classements', attendu: /CLASSEMENT|LEADERBOARD|JOUEUR/i },
     ];
+    if (match?.id) etapes.push({ nom: 'Detail du match', chemin: `/mj/match/${match.id}`, attendu: /MATCH|ZC|ARBITRE/i });
+    if (tournament?.id) etapes.push({ nom: 'Detail du tournoi', chemin: `/mj/tournois/${tournament.id}`, attendu: /TOURNOI|BRACKET|CAGNOTTE/i });
+    if (lobby?.id) etapes.push({ nom: 'Detail du salon BR', chemin: `/br/${lobby.id}`, attendu: /SALON|ANNULÉ|ISOLATED/i });
+    if (season?.id) etapes.push({ nom: 'Detail de la saison BR', chemin: `/br-league/${season.id}`, attendu: /SAISON|BR|LEAGUE|QUALIFICATION/i });
 
     for (const etape of etapes) {
       await page.goto(etape.chemin, { waitUntil: 'domcontentloaded', timeout: 90_000 });
@@ -146,16 +191,7 @@ test.describe('LIVE — Parcours joueur de bout en bout', () => {
       expect(corps).toMatch(/150|minimum|MINIMUM|solde|SOLDE/i);
     }
 
-    // ─── 5. Le nettoyage ────────────────────────────────────────────────────
-    // DELETE /api/auth/me exige le mot de passe courant : c est la preuve
-    // de possession, et le solde restant estconfisque (confirmeForfeit).
-    const suppression = await request.delete(`${API}/api/auth/me`, {
-      headers: { Origin: 'https://zoyd.vercel.app' },
-      data: { confirmForfeit: true, currentPassword: MOT_DE_PASSE },
-    });
-    expect(
-      [200, 404].includes(suppression.status()),
-      `le compte de parcours est supprime (HTTP ${suppression.status()})`,
-    ).toBe(true);
+    // La suppression reelle du compte est garantie par afterEach, meme si une
+    // des assertions ci-dessus echoue.
   });
 });

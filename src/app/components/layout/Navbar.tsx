@@ -82,10 +82,14 @@ const Navbar: React.FC = React.memo(() => {
               la hauteur utile dans une barre de 56 px). */}
           <Link
             to="/wallet"
-            aria-label={`Portefeuille — solde ${formatZC(totalBalance)}`}
             className="touch-target flex items-center gap-2 pl-2.5 pr-3 border border-zoyd-yellow/25 bg-zoyd-yellow/5 hover:bg-zoyd-yellow/10 hover:border-zoyd-yellow/40 transition-colors"
           >
-            <Wallet className="w-4 h-4 text-zoyd-yellow" />
+            <Wallet className="w-4 h-4 text-zoyd-yellow" aria-hidden="true" />
+            {/* Le nom accessible derive du meme AnimatedNumber que le texte
+                visible : un aria-label sur totalBalance annoncerait la cible
+                pendant que le spring affiche encore une valeur intermediaire
+                (WCAG 2.5.3, label-content-name-mismatch). */}
+            <span className="sr-only">Portefeuille — solde </span>
             <span className="font-display font-black text-xs text-zoyd-yellow tracking-widest leading-none tabular-nums">
               <AnimatedNumber value={totalBalance} format={(v) => formatZC(v)} />
             </span>

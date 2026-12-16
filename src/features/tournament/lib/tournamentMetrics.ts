@@ -9,7 +9,7 @@
  * PIEGE : un tournoi `live` garde sa cagnotte en jeu mais n'ouvre plus de
  * places — il compte dans `playerPool`, jamais dans `openSlots`.
  */
-import type { Tournament } from '../../../app/stores/tournamentStore';
+import type { Tournament } from '../stores/tournamentStore';
 
 type MetricTournament = {
   status: Tournament['status'];

@@ -27,13 +27,13 @@ import { Shield, Swords, AlertTriangle, TrendingUp, DollarSign, Users, Lock, Sca
 import { toast } from '../lib/toast';
 import { logWarning } from '../lib/logger';
 import { ApiError } from '../lib/apiClient';
-import { adminAwardServerMatch, adminCancelServerMatch, adminResolveServerDispute, downloadMatchHistory } from '../lib/matchApi';
+import { adminAwardServerMatch, adminCancelServerMatch, adminResolveServerDispute, downloadMatchHistory } from '../../features/match/lib/matchApi';
 import { verifyAdmin2fa } from '../lib/authApi';
 import { applyServerAccountState } from '../lib/serverSync';
 import { useAuthStore, type User } from '../stores/authStore';
 import { useFriendsStore } from '../stores/friendsStore';
-import { useMatchStore, type Match } from '../stores/matchStore';
-import { useTournamentStore } from '../stores/tournamentStore';
+import { useMatchStore, type Match } from '../../features/match/stores/matchStore';
+import { useTournamentStore } from '../../features/tournament/stores/tournamentStore';
 import { buildAdminInsights, buildCommunityPlayers } from '../../lib/communityInsights';
 import { formatZC } from '../../lib/utils';
 import type { WalletSnapshot } from '../lib/walletApi';
@@ -49,7 +49,7 @@ import AdminUsersTab from '../components/admin/AdminUsersTab';
 import type { MatchFilter, UserFilter, DisputeFilter } from '../components/admin/AdminTabShared';
 import { Modal } from '../components/ui/Modal';
 import { SEOHead } from '../components/SEOHead';
-import { CLOSED_STATUSES, PRIORITY_STATUSES } from '../lib/matchStatus';
+import { CLOSED_STATUSES, PRIORITY_STATUSES } from '../../features/match/lib/matchStatus';
 import { Button } from '../components/ui/Button';
 import Illustration from '../components/ui/Illustration';
 

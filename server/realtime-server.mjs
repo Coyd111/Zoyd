@@ -35,21 +35,19 @@
  *   `uncaughtException` journalise puis sort en code 1.
  */
 
-import crypto from 'node:crypto';
 import http from 'node:http';
 import { Server as SocketIOServer } from 'socket.io';
 import webpush from 'web-push';
 import { vapidKeys } from './vapid-keys.mjs';
 import { assertSingleProcess } from './single-process-guard.mjs';
 import { createLogger } from './logger.mjs';
-import { metricsToPrometheus, incCounter, startTimer, endTimer, setGauge } from './metrics.mjs';
-import { serializeAuthCookie, ALLOWED_ORIGINS, ALLOW_DEBUG_CODES, getCorsOrigin, respondJson, parseQueryParams, paginate, parseRequestBody, readBearerToken, getAuthenticatedAppSession, getAuthenticatedRealtimeSession, getPathname, normalizePathForMetrics, mapPersistenceError, respondMappedError, resolveRealtimeRole } from './http-utils.mjs';
-import { checkRateLimit, getClientIp, rateLimitGuard, getPeerAddress, checkRateLimitComplet } from './rate-limiter.mjs';
-import { sendPushToUser, deliverNotification, broadcastStateSnapshot, notifyAllAdmins } from './push-notifications.mjs';
-import { channels, channelsBySocket, seenByChannel, typingByChannel, cleanupChannelMaps, getChannelMemberMap, getSeenMap, getTypingMap, publicMember, emitChannelSnapshots, trackSocketChannel, untrackSocketChannel, upsertChannelMember, removeSocketFromChannel, startChannelPresenceCleanupTimer, PRESENCE_ROLES, presenceTeamOf } from './channel-presence.mjs';
-import { buildMatchChatChannel, syncMatchChatChannels, canAccessChatChannel, buildChatBootstrapPayload, broadcastChatChannel, broadcastChatMessage, broadcastChatRead } from './chat-helpers.mjs';
-import { saveMatches, refreshLiveMatchIdentities, getStoredTournaments, saveTournaments, buildMatchActionPayload, sanitizeMatchForBroadcast, sanitizeTournamentForBroadcast, buildTournamentActionPayload, getStoredLeagues, saveLeagues, buildLeagueActionPayload, getStoredBrLobbies, saveBrLobbies, toPublicBrLobby, toPublicBrRanking } from './state-helpers.mjs';
-import { deliverAuthCode } from './code-delivery.mjs';
+import { incCounter, startTimer, setGauge } from './metrics.mjs';
+import { ALLOWED_ORIGINS, respondJson, getPathname, normalizePathForMetrics, resolveRealtimeRole } from './http-utils.mjs';
+import { getClientIp, getPeerAddress, checkRateLimitComplet } from './rate-limiter.mjs';
+import { deliverNotification } from './push-notifications.mjs';
+import { channelsBySocket, getChannelMemberMap, getSeenMap, getTypingMap, emitChannelSnapshots, trackSocketChannel, upsertChannelMember, removeSocketFromChannel, startChannelPresenceCleanupTimer, PRESENCE_ROLES, presenceTeamOf } from './channel-presence.mjs';
+import { syncMatchChatChannels, canAccessChatChannel } from './chat-helpers.mjs';
+import { saveMatches } from './state-helpers.mjs';
 import { handleAdminRoutes } from './routes/admin.mjs';
 import { handleSocialRoutes } from './routes/social.mjs';
 import { handleTournamentRoutes } from './routes/tournament.mjs';
@@ -79,160 +77,30 @@ const ROUTE_MODULES = [
   handleRealtimeRoutes,
   handleWebhookRoutes,
 ];
-import { verifyTotp, toBase32, adminTotpSecrets, requireAdmin, requireAdmin2fa } from './admin-totp.mjs';
+import { adminTotpSecrets } from './admin-totp.mjs';
 
 import {
-  activateUserAccount,
-  authenticateUserAccount,
-  appendChatMessage,
-  countPushSubscriptions,
-  createAuthSession,
-  createRealtimeSession,
-  createUserAccount,
-  deleteAuthSession,
-  deleteRealtimeSessionsForUser,
-  deleteUserAccount,
-  revokeAuthSessionsForUser,
   ensureGlobalChatChannel,
   getAuthSession,
-  getLeaderboard,
   getUserById,
   getOrCreateRealtimeSessionForUser,
-  verifyUserPassword,
-  verifyActivationCode,
-  generateActivationCode,
-  resendActivationCode,
-  changeActivationEmail,
-  requestPasswordReset,
-  resetPasswordWithCode,
-  findUsersByPseudo,
   getChatChannelById,
-  getChatMessagesForChannel,
   getRealtimeSession,
-  getUnreadCountForUser,
   getStateCollection,
-  loadFromSupabase,
   loadFromSupabaseWithRetry,
-  forceReloadFromSupabase,
-  isReloadInProgress,
   isStateTrusted,
   getStateLoadError,
-  getHealthInfo,
   verifyDataIntegrity,
   startMemoryCleanupTimer,
   loadAdminTotpSecrets,
-  markChatChannelRead,
-  removePushSubscription,
-  saveAdminTotpSecret,
-  upsertChatChannel,
-  upsertPushSubscription,
-  updateUserAccount,
-  sanitizeUserPayload,
-  sanitizeText,
-  getFriendsForUser,
-  getFriendRequestsForUser,
-  getBlockedUsers,
-  sendFriendRequest,
-  acceptFriendRequest,
-  declineFriendRequest,
-  removeFriend,
-  blockUser,
-  unblockUser,
-  getUnreadNotificationsForUser,
-  markNotificationAsRead,
-  markAllNotificationsAsRead,
-  hashPassword,
-  updatePasswordHash,
-  sbUpsert,
-  sbFire,
-  getPublicUserById,
-  checkProfileUniqueness,
-  isEmailAvailable,
-  normalizeEmailKey,
-  withRegistrationMutex,
-  assertStrongPassword,
-  tagWalletTransaction,
-  hasActiveWithdrawalKey,
-  trackWithdrawalKey,
-  forgetWithdrawalKey,
   hydrateWithdrawalKeys,
   hydrateWinningsKeys,
-  getPublicStats,
-  getCommissionStats,
-  markAdmin2faVerified,
   onWalletUpdated,
 } from './persistence.mjs';
-import { depositToWallet, getServerWallet, withdrawFromWallet, calcWithdrawNet, MIN_WITHDRAWAL_ZC, WITHDRAWAL_FEE_RATE } from './wallet-engine.mjs';
-import { withMatchMutex, withTournamentMutex, withLeagueMutex, withWalletMutex, withUserMutex, startMutexCleanupTimer } from './mutex.mjs';
+import { withMatchMutex, startMutexCleanupTimer } from './mutex.mjs';
 import { initCronJobs } from './cron.mjs';
-import { getNow, roundAmount } from './utils.mjs';
-import {
-  MATCH_AUTOMATION_INTERVAL_MS,
-  assignArbiterOnServer,
-  cancelMatchOnServer,
-  checkInMatchOnServer,
-  confirmMatchResultOnServer,
-  createMatchOnServer,
-  getPublicMatchesForUser,
-  joinMatchOnServer,
-  launchMatchOnServer,
-  openDisputeOnServer,
-  processMatchAutomationOnServer,
-  runMatchAutomationOnServer,
-  resolveDisputeOnServer,
-  scheduleMatchOnServer,
-  setRoomDetailsOnServer,
-  submitMatchResultOnServer,
-  settlePendingMatchResult,
-  toggleReadyOnServer,
-  addEvidenceToDisputeOnServer,
-  escalateDisputeOnServer,
-} from './match-engine.mjs';
-import { verifyFedaPayTransactionAndCredit, initiateFedaPayPayout, parsePhoneForFedaPay, normalizePayoutCountry, PAYOUT_COUNTRY_CONFIG } from './payment-engine.mjs';
-import {
-  assignTournamentArbiterOnServer,
-  createTournamentOnServer,
-  leaveTournamentOnServer,
-  registerForTournamentOnServer,
-  setTournamentMatchLiveOnServer,
-  setTournamentMatchRoomDetailsOnServer,
-  startTournamentOnServer,
-  submitTournamentMatchResultOnServer,
-} from './tournament-engine.mjs';
-import {
-  createLeagueSeasonOnServer,
-  joinLeagueSeasonOnServer,
-  leaveLeagueSeasonOnServer,
-  startLeagueQualificationOnServer,
-  startLeagueDayOnServer,
-  submitLeagueDayResultsOnServer,
-  advanceToFinalOnServer,
-  submitLeagueFinalResultsOnServer,
-  getLeagueLeaderboard,
-  updateLeagueSettingsOnServer,
-  reassignPlayerOnServer,
-  refundLeaguePlayerOnServer,
-  getLeaguePayments,
-} from './league-engine.mjs';
-import {
-  BR_MAPS,
-  BR_MAP_IDS,
-  BR_MODES,
-  BR_MODE_IDS,
-  BR_RANKING_MODES,
-  BR_RANKING_MODE_IDS,
-  BR_ARBITER_MAX_RATE,
-  BR_PRIZED_PLACES,
-  createBrLobbyOnServer,
-  joinBrLobbyOnServer,
-  leaveBrLobbyOnServer,
-  checkInBrLobbyOnServer,
-  startBrLobbyOnServer,
-  eliminateBrPlayerOnServer,
-  settleBrLobbyOnServer,
-  computeBrRanking,
-  computeBrPayouts,
-} from './br-engine.mjs';
+import { getNow } from './utils.mjs';
+import { MATCH_AUTOMATION_INTERVAL_MS, runMatchAutomationOnServer } from './match-engine.mjs';
 
 const log = createLogger('realtime');
 // PIEGE : `ZOYD_REALTIME_PORT` est prioritise sur `PORT`. `.env.server`
@@ -241,7 +109,7 @@ const log = createLogger('realtime');
 // (`EACCES`) et rien n indiqu que la cause est une reservation de
 // l OS. La variable explicite doit donc gagner sur celle du `.env`.
 const PORT = Number(process.env.ZOYD_REALTIME_PORT || process.env.PORT || 4001);
-const API_KEY_ROTATION_DAYS = Number(process.env.ZOYD_API_KEY_ROTATION_DAYS || 90);
+const _API_KEY_ROTATION_DAYS = Number(process.env.ZOYD_API_KEY_ROTATION_DAYS || 90);
 let matchAutomationIntervalId = null;
 let matchAutomationRunning = false;
 
@@ -419,7 +287,6 @@ io.use(async (socket, next) => {
   // faisait partager UN SEUL compteur à toute la plateforme (10 connexions
   // / min au total), et le 11e visiteur se faisait refuser.
   const ip = getClientIpFromHandshake(socket.handshake);
-  const peer = getPeerAddressFromHandshake(socket.handshake);
   const now = Date.now();
   const entry = socketConnectionCounts.get(ip);
   if (!entry || now - entry.start > SOCKET_CONNECTION_WINDOW) {

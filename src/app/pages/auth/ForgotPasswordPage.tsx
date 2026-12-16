@@ -21,6 +21,7 @@ import { ArrowLeft, KeyRound, ShieldCheck } from 'lucide-react';
 import { requestPasswordReset, resetPasswordWithCode } from '../../lib/authApi';
 import { SEOHead } from '../../components/SEOHead';
 import Illustration from '../../components/ui/Illustration';
+import { SkipLink } from '../../components/layout/SkipLink';
 
 const ForgotPasswordPage: React.FC = () => {
   const navigate = useNavigate();
@@ -77,7 +78,9 @@ const ForgotPasswordPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh bg-zoyd-black flex flex-col items-center justify-center p-5 relative font-ui scanline safe-top safe-bottom">
+    <>
+      <SkipLink />
+      <main id="contenu-principal" tabIndex={-1} className="min-h-dvh bg-zoyd-black flex flex-col items-center justify-center p-5 relative font-ui scanline safe-top safe-bottom">
       <SEOHead
         title="Mot de passe oublié — ZOYD"
         description="Réinitialise ton mot de passe ZOYD avec un code de vérification."
@@ -222,7 +225,8 @@ const ForgotPasswordPage: React.FC = () => {
           ) : null}
         </div>
       </div>
-    </div>
+      </main>
+    </>
   );
 };
 

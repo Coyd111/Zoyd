@@ -18,6 +18,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router';
 import { ArrowLeft } from 'lucide-react';
 import { SEOHead } from '../../components/SEOHead';
+import { SkipLink } from '../../components/layout/SkipLink';
 
 const NAV = [
   { path: '/conditions', label: 'Conditions' },
@@ -49,7 +50,8 @@ export const LegalLayout: React.FC<LegalLayoutProps> = ({ title, description, pa
   return (
     <div className="min-h-dvh bg-zoyd-black font-ui safe-top safe-bottom">
       <SEOHead title={`${title} — ZOYD`} description={description} path={path} />
-      <div className="max-w-3xl mx-auto px-5 py-10 sm:py-14">
+      <SkipLink />
+      <main id="contenu-principal" tabIndex={-1} className="max-w-3xl mx-auto px-5 py-10 sm:py-14">
         <Link to="/" className="inline-flex items-center gap-2 min-h-[44px] text-white/60 hover:text-white text-xs font-mono uppercase tracking-widest mb-8">
           <ArrowLeft className="w-4 h-4" /> Retour accueil
         </Link>
@@ -93,7 +95,7 @@ export const LegalLayout: React.FC<LegalLayoutProps> = ({ title, description, pa
           </p>
           <p className="text-white/70 text-[11px] font-mono mt-2">{ASSISTANCE.hours}</p>
         </footer>
-      </div>
+      </main>
     </div>
   );
 };

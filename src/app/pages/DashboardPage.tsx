@@ -39,15 +39,15 @@ import {
 } from 'lucide-react';
 import { useAuthStore } from '../stores/authStore';
 import { useWalletStore } from '../stores/walletStore';
-import { useMatchStore } from '../stores/matchStore';
-import { useTournamentStore } from '../stores/tournamentStore';
+import { useMatchStore } from '../../features/match/stores/matchStore';
+import { useTournamentStore } from '../../features/tournament/stores/tournamentStore';
 import { useChatStore } from '../stores/chatStore';
 import { useNotificationStore } from '../stores/notificationStore';
 import { useFriendsStore } from '../stores/friendsStore';
 import { formatZC, getRelativeTime } from '../../lib/utils';
 import { SEOHead } from '../components/SEOHead';
 import { Skeleton } from '../components/ui/Skeleton';
-import { ACTIVE_STATUSES } from '../lib/matchStatus';
+import { ACTIVE_STATUSES } from '../../features/match/lib/matchStatus';
 import { Button } from '../components/ui/Button';
 
 const quickActions = [

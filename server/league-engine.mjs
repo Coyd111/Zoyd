@@ -33,7 +33,7 @@
  */
 
 import { createLogger } from './logger.mjs';
-import { getUserById, updateUserAccount, sanitizeText, applyUserSettlementOnce } from './persistence.mjs';
+import { getUserById, sanitizeText, applyUserSettlementOnce } from './persistence.mjs';
 import {
   lockEntryFee,
   refundLockedEntry,
@@ -44,6 +44,9 @@ import {
 import { withWalletMutex } from './mutex.mjs';
 import { roundAmount, getNow, makeError, addXpToProgression } from './utils.mjs';
 import { normalizeProofRefs } from './proof-helpers.mjs';
+import { buildLeaguePayout } from './league-payout.mjs';
+
+export { buildLeaguePayout } from './league-payout.mjs';
 
 const log = createLogger('league-engine');
 
@@ -68,9 +71,6 @@ const LEAGUE_QUALIFY_DAYS = 5;
 export const LEAGUE_PLAYERS_PER_DAY = Math.ceil(LEAGUE_MAX_PLAYERS / LEAGUE_QUALIFY_DAYS);
 const LEAGUE_FINALISTS_COUNT = 40;
 const LEAGUE_FINAL_TABLE_SIZE = 100;
-const LEAGUE_REWARD_FIRST = 0.60;
-const LEAGUE_REWARD_SECOND = 0.25;
-const LEAGUE_REWARD_THIRD = 0.15;
 
 const PLACEMENT_POINTS = (() => {
   const map = {};
@@ -89,41 +89,6 @@ const PLACEMENT_POINTS = (() => {
 const KILL_POINTS_PER_ELIMINATION = 2;
 
 const DAY_KEYS = ['tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
-
-/**
- * Le reglement du podium : 60 / 25 / 15 % du pot.
- *
- * PIEGE : le tiers absorbe le reliquat d arrondi. Les trois parts etaient
- * arrondies INDEPENDAMMENT : leur somme pouvait alors DEPASSER le pot.
- * Mesure : sur 200 000 pots, 18 % etaient sur-distribues de 0,01 ZC — de la
- * monnai creee, dans le code de l argent.
- *
- * Le cas est REEL, pas theorique : le tarif de la ligue est modifiable par
- * l administration (jusqu a 500 ZC, avec des centimes). Un tarif a 12,50 ZC
- * sur 3 inscrits donne un pot de 37,50 ZC, reparti en 22,50 + 9,38 + 5,63
- * = 37,51 ZC : 0,01 ZC de plus que la cagnotte recue.
- *
- * Les trois autres moteurs absorment deja le reliquat, chacun a sa maniere :
- * le premier gagnant (match), le 3e (tournoi), le dernier classe (BR).
- * La ligue etait le seul des quatre a ne pas le faire.
- *
- * @param {number} totalPool - Cagnotte totale
- * @returns {{ gross: number, first: number, second: number, third: number }}
- */
-export const buildLeaguePayout = (totalPool) => {
-  const gross = roundAmount(totalPool);
-  const first = roundAmount(gross * LEAGUE_REWARD_FIRST);
-  const second = roundAmount(gross * LEAGUE_REWARD_SECOND);
-  // Le tiers absorbe le reliquat : la somme des trois parts est alors
-  // EXACTEMENT le pot (aucun ZC cree, aucun ZC detruit).
-  const third = roundAmount(gross - first - second);
-  return {
-    gross,
-    first,
-    second,
-    third,
-  };
-};
 
 const normalizeDaySlot = (slot) => {
   if (!slot || typeof slot !== 'object') return { players: [], matchId: null, results: [], status: 'pending' };
@@ -241,15 +206,6 @@ const requireActorUser = (actor) => {
   const user = getUserById(actor.id);
   if (!user) throw makeError('USER_NOT_FOUND', 'Compte joueur introuvable.');
   return user;
-};
-
-const patchUserForLeagueOutcome = async (userId, updater) => {
-  if (!userId || !getUserById(userId)) return null;
-  return await updateUserAccount(userId, (user) => {
-    const next = updater(structuredClone(user));
-    next.lastSeen = getNow();
-    return next;
-  });
 };
 
 const getNextCycleNumber = (seasons) => {
@@ -1141,7 +1097,7 @@ export const getLeagueLeaderboard = (seasons, seasonId) => {
   // l'identifiant interne d'un compte. Le front n'affiche que pseudo +
   // points — on ne livre que ca.
   return (Array.isArray(season.standings) ? season.standings : []).map(
-    ({ userId, ...publicStanding }) => publicStanding,
+    ({ userId: _userId, ...publicStanding }) => publicStanding,
   );
 };
 

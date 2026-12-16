@@ -64,11 +64,10 @@ export default [
     rules: {
       // eslint:recommended s appliquait aussi aux mjs serveur (extends
       // global de l ancien .eslintrc) : no-undef reste vivant ici, avec
-      // les globals node. Le core no-unused-vars, LUI, etait longtemps
-      // silencieux sous le gate eslint 8 (pas un seul warn serveur sous
-      // max-warnings 0) : parite republicq et explicite.
+      // les globals node. Les variables volontairement ignorees portent le
+      // prefixe `_` ; les erreurs de catch restent couvertes par les tests.
       ...js.configs.recommended.rules,
-      'no-unused-vars': 'off',
+      'no-unused-vars': ['error', { args: 'after-used', argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrors: 'none' }],
       'no-console': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-unused-vars': 'off',
@@ -87,7 +86,7 @@ export default [
     },
     rules: {
       ...js.configs.recommended.rules,
-      'no-unused-vars': 'off',
+      'no-unused-vars': ['error', { args: 'after-used', argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrors: 'none' }],
       'no-console': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-unused-vars': 'off',

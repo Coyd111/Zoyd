@@ -5,9 +5,9 @@ const STATIC_ASSETS = [
   '/manifest.json',
 ];
 
-// Cache des assets non-API (hashed JS/CSS, polices). Renommé pour purger
-// les entrées `/api/` depositées par les versions précédentes : `activate`
-// supprime tous les caches dont le nom diffère de CACHE_NAME.
+// Cache des assets non-API (hashed JS/CSS, polices). Les deux caches courants
+// sont conserves a l'activation : supprimer DYNAMIC_CACHE détruirait les
+// assets hors ligne que ce service worker vient de mettre en cache.
 const DYNAMIC_CACHE = 'zoyd-assets-v3';
 
 // Install : cache shell
@@ -20,12 +20,15 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
-// Activate : clean ALL old caches (forces re-fetch of new hashed assets)
+// Activate : purge seulement les ANCIENS caches ZOYD. Les caches courants et
+// ceux d'une autre application sur la meme origine doivent rester intacts.
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys
+          .filter((key) => key.startsWith('zoyd-') && key !== CACHE_NAME && key !== DYNAMIC_CACHE)
+          .map((key) => caches.delete(key))
       );
     })
   );
@@ -114,7 +117,7 @@ self.addEventListener('fetch', (event) => {
         // Revalidate in background
         fetch(request).then((response) => {
           if (response.status === 200) {
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, response));
+            caches.open(DYNAMIC_CACHE).then((cache) => cache.put(request, response));
           }
         }).catch(() => {});
         return cached;

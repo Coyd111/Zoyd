@@ -33,8 +33,8 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { useAuthStore } from '../stores/authStore';
-import { useMatchStore } from '../stores/matchStore';
-import { useTournamentStore } from '../stores/tournamentStore';
+import { useMatchStore } from '../../features/match/stores/matchStore';
+import { useTournamentStore } from '../../features/tournament/stores/tournamentStore';
 
 const LazyEarningsAreaChart = React.lazy(() =>
   import('./EarningsCharts').then((m) => ({ default: m.EarningsAreaChart }))

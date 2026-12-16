@@ -47,12 +47,12 @@ import {
   setServerRoomDetails,
   submitServerMatchResult,
   toggleServerReady,
-} from '../../../app/lib/matchApi';
+} from '../lib/matchApi';
 import { applyServerAccountState } from '../../../app/lib/serverSync';
 import { ApiError } from '../../../app/lib/apiClient';
 import { useAuthStore, type User } from '../../../app/stores/authStore';
 import type { WalletSnapshot } from '../../../app/lib/walletApi';
-import { useMatchStore, type DisputeCategory, type Match } from '../../../app/stores/matchStore';
+import { useMatchStore, type DisputeCategory, type Match } from '../stores/matchStore';
 import { useChatStore } from '../../../app/stores/chatStore';
 import { useSocketStore, usePresenceStore } from '../../../app/stores/socketStore';
 import { Skeleton } from '../../../app/components/ui/Skeleton';
@@ -74,7 +74,7 @@ import { getArbiterFee, getWinnerPayout } from '../../../lib/matchPayout';
 // l'INVARIANT de MatchHeader (« un match en attente d'arbitre est VIVANT »).
 // La table UNIQUE MATCH_STATUS_COPY (matchStatus.ts) couvre tout le domaine :
 // ajouter un statut sans libelle joueur fait echouer TypeScript.
-import { CLOSED_STATUSES, MATCH_STATUS_COPY } from '../../../app/lib/matchStatus';
+import { CLOSED_STATUSES, MATCH_STATUS_COPY } from '../lib/matchStatus';
 import { Button } from '../../../app/components/ui/Button';
 
 /**

@@ -21,23 +21,12 @@
  */
 import { create } from 'zustand';
 import { depositWalletBalance, fetchWalletSnapshot, type WalletSnapshot, type WithdrawalPolicy, withdrawWalletBalance } from '../lib/walletApi';
+import type { TransactionStatus, TransactionType } from '../types/wallet';
 import { useAuthStore } from './authStore';
 import { useNotificationStore } from './notificationStore';
 import { roundAmount, formatZC } from '../../lib/utils';
 
-export type TransactionType =
-  | 'deposit'
-  | 'withdraw'
-  | 'entry_fee'
-  | 'prize_win'
-  | 'refund'
-  | 'arbitration_fee'
-  | 'bonus'
-  | 'referral'
-  | 'penalty'
-  | 'match_loss';
-
-export type TransactionStatus = 'pending' | 'completed' | 'failed' | 'cancelled' | 'frozen';
+export type { TransactionStatus, TransactionType } from '../types/wallet';
 
 export interface Transaction {
   id: string;

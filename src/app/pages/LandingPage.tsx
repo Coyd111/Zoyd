@@ -38,6 +38,7 @@ import ZoydLogo from '../components/branding/ZoydLogo';
 import { SEOHead } from '../components/SEOHead';
 import { SocialLinks } from '../components/SocialLinks';
 import { Button } from '../components/ui/Button';
+import { SkipLink } from '../components/layout/SkipLink';
 import { urlIllustration } from '../lib/illustrations';
 
 interface PublicStats {
@@ -151,9 +152,10 @@ export default function LandingPage() {
         description="Wagers sécurisés, arbitrage rémunéré, gains Mobile Money. Créez vos matchs compétitifs sur CODM — la plateforme conçue pour l'Afrique."
         path="/"
       />
-      <LandingNav />
+      <SkipLink />
+      <header><LandingNav /></header>
 
-      <main className="relative">
+      <main id="contenu-principal" tabIndex={-1} className="relative">
         <section id="hero" className="relative min-h-dvh overflow-hidden border-b border-white/5">
           <div className="absolute inset-0">
             {SHOW_HERO_VIDEO && (
@@ -548,6 +550,19 @@ export default function LandingPage() {
 
 function LandingNav() {
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const menuButtonRef = React.useRef<HTMLButtonElement>(null);
+
+  React.useEffect(() => {
+    if (!mobileOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      setMobileOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [mobileOpen]);
 
   return (
       <nav className="fixed inset-x-0 top-0 z-50 bg-zoyd-black/72 backdrop-blur-xl safe-top">
@@ -599,9 +614,12 @@ function LandingNav() {
                 variant="ghost"
                 size="sm"
                 animate={false}
+          ref={menuButtonRef}
           onClick={() => setMobileOpen(!mobileOpen)}
           className="lg:hidden touch-target flex items-center justify-center text-white/60 hover:text-white transition-colors"
           aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+          aria-expanded={mobileOpen}
+          aria-controls="navigation-mobile"
         >
           {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </Button>
@@ -609,6 +627,9 @@ function LandingNav() {
 
       {mobileOpen && (
         <motion.div
+          id="navigation-mobile"
+          role="region"
+          aria-label="Navigation mobile"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}

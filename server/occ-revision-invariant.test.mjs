@@ -23,18 +23,26 @@ import { resolve } from 'node:path';
  * une discipline de relecture — un sixieme chemin oublie ne peut pas la casser.
  */
 
-const lirePersistence = () => readFileSync(resolve('server/persistence.mjs'), 'utf8');
+const lirePersistence = () => [
+  'server/persistence.mjs',
+  'server/persistence-users.mjs',
+].map((fichier) => readFileSync(resolve(fichier), 'utf8')).join('\n');
+
+const extraireEcrireUserRow = (source) => {
+  const debut = source.indexOf('const ecrireUserRow = async');
+  const fin = source.indexOf('const rechargerUserRow', debut);
+  if (debut < 0 || fin < 0) throw new Error('point d entree OCC introuvable');
+  return { debut, fin, corps: source.slice(debut, fin) };
+};
 
 describe('OCC — invariant de revision', () => {
   it('aucune ecriture app_users hors du point d entree centralise', () => {
     const source = lirePersistence();
     // On retire le corps du helper : ses deux `sbUpsert` font partie du
     // mecanisme (creation de ligne, et repli si la migration manque).
-    const debutHelper = source.indexOf('const ecrireUserRow = async');
-    const finHelper = source.indexOf('const rechargerUserRow', debutHelper);
-    expect(debutHelper, 'le point d entree centralise doit exister').toBeGreaterThan(-1);
+    const { debut, fin } = extraireEcrireUserRow(source);
 
-    const horsHelper = source.slice(0, debutHelper) + source.slice(finHelper);
+    const horsHelper = source.slice(0, debut) + source.slice(fin);
     const sites = horsHelper
       .split('\n')
       .map((l, i) => [i, l])
@@ -47,9 +55,7 @@ describe('OCC — invariant de revision', () => {
 
   it('le point d entree fait toujours avancer la revision', () => {
     const source = lirePersistence();
-    const debut = source.indexOf('const ecrireUserRow = async');
-    const fin = source.indexOf('const rechargerUserRow', debut);
-    const corps = source.slice(debut, fin);
+    const { corps } = extraireEcrireUserRow(source);
 
     // Chemin nominal : l'increment vit dans l'appelante conditionnelle, qui
     // recoit la revision observee et ecrit l observee + 1.
@@ -64,7 +70,7 @@ describe('OCC — invariant de revision', () => {
 
   it('le repli sans colonne reste inconditionnel ET visible', () => {
     const source = lirePersistence();
-    const corps = source.slice(source.indexOf('const ecrireUserRow = async'), source.indexOf('const rechargerUserRow'));
+    const { corps } = extraireEcrireUserRow(source);
 
     // Migration non appliquee : on ne doit pas casser les mutations. Mais
     // l'absence de garantie doit etre signalee, pas silencieuse.
@@ -78,5 +84,11 @@ describe('OCC — invariant de revision', () => {
   it('la sonde est exportee pour etre pilotable en test', () => {
     // Sans cela, aucun test ne peut simuler la migration absente ou presente.
     expect(lirePersistence()).toContain('export const setOccSupportePourTest');
+  });
+
+  it('controle negatif : une facade seule ne peut pas masquer la perte du point d entree', () => {
+    expect(() => extraireEcrireUserRow(
+      'export { updateUserAccount } from "./persistence-users.mjs";',
+    )).toThrow('point d entree OCC introuvable');
   });
 });

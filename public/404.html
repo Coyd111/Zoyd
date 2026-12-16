@@ -3,22 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="La page demandée est introuvable sur ZOYD.">
   <title>404 — ZOYD</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { background: #0A0A0A; color: #fff; font-family: system-ui, -apple-system, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
-    .c { text-align: center; }
-    .n { font-size: clamp(4rem, 15vw, 10rem); font-weight: 900; color: rgba(255,255,255,0.06); line-height: 1; }
-    .t { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.25); margin: 1.5rem 0; }
-    a { display: inline-block; margin-top: 2rem; padding: 0.75rem 2rem; border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; transition: all 0.2s; }
-    a:hover { color: #fff; border-color: rgba(255,255,255,0.3); }
+    .c { max-width: 34rem; padding: 2rem 1.25rem; text-align: center; }
+    .n { font-size: clamp(4rem, 15vw, 10rem); font-weight: 900; color: #FFE351; line-height: 1; }
+    .t { font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.8); margin: 1.5rem 0 1rem; }
+    .d { color: rgba(255,255,255,0.75); font-size: 0.95rem; line-height: 1.6; }
+    a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 2rem; padding: 0.75rem 2rem; border: 1px solid rgba(255,255,255,0.45); color: #fff; text-decoration: none; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; transition: color 0.2s, border-color 0.2s; }
+    a:hover { color: #FFE351; border-color: #FFE351; }
+    a:focus-visible { outline: 3px solid #FFE351; outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) { a { transition: none; } }
   </style>
 </head>
 <body>
-  <div class="c">
-    <div class="n">404</div>
-    <div class="t">Zone non trouvée</div>
+  <main class="c">
+    <h1 class="n">404</h1>
+    <p class="t">Zone non trouvée</p>
+    <p class="d">Cette page n'existe pas ou a été déplacée.</p>
     <a href="/">Retour à l'accueil</a>
-  </div>
+  </main>
 </body>
 </html>

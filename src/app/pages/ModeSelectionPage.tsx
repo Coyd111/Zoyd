@@ -31,6 +31,7 @@ import { Badge } from '../components/ui/Badge';
 import ZoydLogo from '../components/branding/ZoydLogo';
 import { SEOHead } from '../components/SEOHead';
 import Illustration from '../components/ui/Illustration';
+import { SkipLink } from '../components/layout/SkipLink';
 import { EncartSaisonCodm } from '../components/ui/EncartSaisonCodm';
 import { urlIllustration } from '../lib/illustrations';
 
@@ -64,15 +65,14 @@ const ModeSelectionPage: React.FC = () => {
   };
 
   return (
-    <main className="min-h-dvh bg-zoyd-black text-white font-ui scanline safe-top">
+    <>
+      <SkipLink />
+      <main id="contenu-principal" tabIndex={-1} className="min-h-dvh bg-zoyd-black text-white font-ui scanline safe-top">
       <SEOHead
         title="Mode de jeu — ZOYD"
         description="Choisis entre Multijoueur et Battle Royale."
         path="/mode"
       />
-      <a href="#mode-sélection" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-zoyd-blue focus:text-white">
-        Aller au contenu principal
-      </a>
       <div className="fixed inset-0 tactical-grid opacity-10 pointer-events-none" />
 
       <div id="mode-sélection" className="relative max-w-[1500px] mx-auto px-5 md:px-8 py-8 md:py-14 safe-bottom">
@@ -266,7 +266,8 @@ const ModeSelectionPage: React.FC = () => {
           </div>
         </div>
       </div>
-    </main>
+      </main>
+    </>
   );
 };
 

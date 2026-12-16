@@ -12,7 +12,7 @@
  * PIEGE : une saison sans classement doit afficher un etat vide explicite,
  * pas un tableau a zero ligne qui se lirait comme ' personne n'a joue '.
  */
-import type { LeagueStanding } from '../../../app/stores/leagueStore';
+import type { LeagueStanding } from '../stores/leagueStore';
 
 export const StandingsTable = ({ standings, currentUserId }: { standings: LeagueStanding[]; currentUserId?: string }) => {
   if (!standings.length) {

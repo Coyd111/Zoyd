@@ -16,7 +16,7 @@
  * le memo est inutile.
  */
 import React from 'react';
-import type { TournamentMatch } from '../../../app/stores/tournamentStore';
+import type { TournamentMatch } from '../stores/tournamentStore';
 import { Button } from '../../../app/components/ui/Button';
 
 const matchStatusLabels: Record<TournamentMatch['status'], string> = {

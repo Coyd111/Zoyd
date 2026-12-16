@@ -46,7 +46,6 @@ import {
 import {
   getFriendsForUser,
   getFriendRequestsForUser,
-  getBlockedUsers,
   sendFriendRequest,
   acceptFriendRequest,
   declineFriendRequest,
@@ -58,7 +57,6 @@ import {
   markNotificationAsRead,
   markAllNotificationsAsRead,
   sanitizeText,
-  sbFire,
   sbUpsert,
 } from '../persistence.mjs';
 import { deliverNotification } from '../push-notifications.mjs';

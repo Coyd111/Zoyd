@@ -244,7 +244,7 @@ const cleanupMetrics = () => {
     }
   }
   // Trim histograms that exceed max observations
-  for (const [key, h] of histograms) {
+  for (const h of histograms.values()) {
     if (h.observations.length > MAX_OBSERVATIONS) {
       h.observations = h.observations.slice(-MAX_OBSERVATIONS);
     }

@@ -41,7 +41,7 @@ import { ProgressBar } from '../ui/ProgressBar';
 import EmptyPanel from '../EmptyPanel';
 import type { CompetitiveSummary } from '../../../lib/profileMetrics';
 import { findTargetPlayerInMatch } from '../../../lib/profileMetrics';
-import { isMatchPayoutSettled } from '../../stores/matchStore';
+import { isMatchPayoutSettled } from '../../../features/match/stores/matchStore';
 import { useAuthStore } from '../../stores/authStore';
 import { formatZC } from '../../../lib/utils';
 import { getWinnerPayoutPerPlayer } from '../../../lib/matchPayout';

@@ -15,7 +15,11 @@ import { resolve } from 'node:path';
 // garantie tient donc a ce que getHealthInfo expose reellement.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const readPersistence = () => readFileSync(resolve('server/persistence.mjs'), 'utf8');
+const readPersistence = () => [
+  'server/persistence.mjs',
+  'server/persistence-bootstrap.mjs',
+  'server/persistence-state.mjs',
+].map((fichier) => readFileSync(resolve(fichier), 'utf8')).join('\n');
 
 /**
  * Extrait le CORPS de `getHealthInfo`.

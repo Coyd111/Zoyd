@@ -17,7 +17,7 @@
  */
 import React from 'react';
 import { ArrowRight, Clock3, Radio, Trophy, Users } from 'lucide-react';
-import type { Tournament } from '../../../app/stores/tournamentStore';
+import type { Tournament } from '../stores/tournamentStore';
 import { formatZC, getRelativeTime } from '../../../lib/utils';
 
 interface TournamentCardProps {

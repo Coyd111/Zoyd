@@ -201,7 +201,7 @@ const totalLabel = page.locator('span', { hasText: /^Total/ }).first();
       await expect(page.getByText(new RegExp(label, 'i')).first()).toBeVisible();
     }
     // Un cap non publie ne doit jamais etre affiche comme un fait.
-    await expect(page.getByText(/Verdansk · 100 j\. \(non confirmé\)/)).toBeVisible();
+    await expect(page.getByText(/Verdansk · 100 j\. \(cap non confirmé\)/)).toBeVisible();
     await expect(page.getByText(/Krai et Rebirth Island limitent/i)).toBeVisible();
     await expect(page.getByText(/cap Verdansk \(100\) n'est pas confirmé/i)).toBeVisible();
     // Alcatraz a ete retire du jeu : il ne doit pas etre propose.

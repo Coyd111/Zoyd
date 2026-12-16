@@ -83,6 +83,10 @@ const PAGES_PLAYER = [
  */
 const stable = async (page: Page) => {
   await page.waitForLoadState('load');
+  // Le fallback d'hydratation n'a aucun de ces deux landmarks. Sans cette
+  // attente, les sondes peuvent mesurer « Chargement de la page… » : E lit
+  // alors une BottomNav absente et A peut meme valider un faux vert.
+  await expect(page.locator('main#main-content, main#contenu-principal')).toBeVisible({ timeout: 30_000 });
   await page.waitForTimeout(400);
 };
 
@@ -316,6 +320,10 @@ test.describe('Responsive mobile (sondes geometriques)', () => {
     await openApp(page, pseudoJoueur, MOT_DE_PASSE_JOUEUR);
     await page.goto('/profil');
     await stable(page);
+    await expect(
+      page.locator('nav.md\\:hidden'),
+      'la BottomNav doit etre montee avant de mesurer ses libelles',
+    ).toBeVisible();
 
     // Texte visible de chaque entree de la nav basse.
     const labels = await page.evaluate(() => {

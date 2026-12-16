@@ -31,7 +31,7 @@ import {
   startBrLobby,
   type BrArbiterView,
   type BrLobbyStatus,
-} from '../../../app/lib/brApi';
+} from '../lib/brApi';
 import { formatZC } from '../../../lib/utils';
 import { toast } from '../../../app/lib/toast';
 import { Button } from '../../../app/components/ui/Button';

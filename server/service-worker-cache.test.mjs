@@ -55,10 +55,9 @@ describe('service worker — aucune mise en cache des API', () => {
     expect(source).toContain('DYNAMIC_CACHE');
   });
 
-  it('change de nom de cache pour purger les entrees /api/ deja deposees', () => {
-    // `activate` supprime tout cache dont le nom differe de CACHE_NAME :
-    // sans bump de version, les entrees posees par les versions precedentes
-    // survivraient chez les utilisateurs deja visites.
+  it('garde des noms de caches distincts pour le shell et les assets', () => {
+    // Les deux caches courants sont preserves par `activate` ; les anciennes
+    // versions ZOYD sont purgees sans toucher aux autres applications.
     const source = readServiceWorker();
     expect(source).toContain("const CACHE_NAME = 'zoyd-v6'");
     expect(source).toContain("const DYNAMIC_CACHE = 'zoyd-assets-v3'");

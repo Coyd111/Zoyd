@@ -21,8 +21,8 @@
  */
 import type { User } from '../app/stores/authStore';
 import type { Friend, Report } from '../app/stores/friendsStore';
-import { isMatchPayoutSettled, type Match } from '../app/stores/matchStore';
-import type { Tournament, TournamentEntry } from '../app/stores/tournamentStore';
+import { isMatchPayoutSettled, type Match } from '../features/match/stores/matchStore';
+import type { Tournament, TournamentEntry } from '../features/tournament/stores/tournamentStore';
 import type { Transaction } from '../app/stores/walletStore';
 
 const roundAmount = (value: number) => Math.round(value * 100) / 100;

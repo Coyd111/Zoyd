@@ -15,7 +15,7 @@
  * d'affichage dans un onglet la desynchronise des autres.
  */
 import React from 'react';
-import type { Match } from '../../stores/matchStore';
+import type { Match } from '../../../features/match/stores/matchStore';
 
 export const statusToneMap: Record<string, string> = {
   recruiting: 'text-white/75 border-white/10',

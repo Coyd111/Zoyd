@@ -85,7 +85,6 @@ vi.mock('./supabase.mjs', () => ({
           // et la comparaison est NUMERIQUE (colonne BIGINT).
           const seuil = filtre['acquired_at<'];
           if (seuil !== undefined) {
-            const avant = tableAudit.length;
             const supprimees = [];
             const restantes = [];
             for (const l of tableAudit) {

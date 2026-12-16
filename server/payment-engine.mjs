@@ -31,7 +31,7 @@
  */
 
 import { FedaPay, Transaction, Payout } from 'fedapay';
-import { depositToWallet, debitFromWallet, refundLockedEntry } from './wallet-engine.mjs';
+import { depositToWallet } from './wallet-engine.mjs';
 import { hasTransactionBeenProcessed, claimTransaction, releaseTransaction, makeError } from './persistence.mjs';
 import { createLogger } from './logger.mjs';
 import { roundAmount, ZC_TO_FCFA } from './utils.mjs';

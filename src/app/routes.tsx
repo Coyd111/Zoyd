@@ -68,9 +68,9 @@ const adminLayoutLoader = lazyWithRetry(async () => {
   return { default: () => <AppLayoutComponent requireAdmin /> };
 });
 const modeLoader = lazyWithRetry(() => import('./pages/ModeSelectionPage'));
-const hubLoader = lazyWithRetry(() => import('./pages/mj/HubMJPage'));
-const createMatchLoader = lazyWithRetry(() => import('./pages/mj/CreateMatchPage'));
-const createTournamentLoader = lazyWithRetry(() => import('./pages/mj/CreateTournamentPage'));
+const hubLoader = lazyWithRetry(() => import('../features/match/pages/HubMJPage'));
+const createMatchLoader = lazyWithRetry(() => import('../features/match/pages/CreateMatchPage'));
+const createTournamentLoader = lazyWithRetry(() => import('../features/tournament/pages/CreateTournamentPage'));
 const walletLoader = lazyWithRetry(() => import('./pages/WalletPage'));
 const profilLoader = lazyWithRetry(() => import('./pages/ProfilPage'));
 const classementsLoader = lazyWithRetry(() => import('./pages/ClassementsGateway'));
@@ -88,11 +88,24 @@ const leaksLoader = lazyWithRetry(() => import('./pages/LeaksPage'));
 const adminLoader = lazyWithRetry(() => import('./pages/AdminDashboardPage'));
 const publicProfilLoader = lazyWithRetry(() => import('./pages/PublicProfilPage'));
 
+// Pendant le tout premier import paresseux, React Router a besoin d'un
+// fallback explicite : sans lui la racine reste vide et un warning est emis.
+// Le statut texte rend aussi cette attente perceptible aux lecteurs d'ecran.
+const RouteHydrationFallback: React.FC = () => (
+  <main className="min-h-dvh bg-zoyd-black text-white flex items-center justify-center p-5 font-ui">
+    <div role="status" aria-live="polite" aria-label="Chargement de la page" className="flex items-center gap-3 text-sm text-white/70">
+      <span aria-hidden="true" className="w-5 h-5 border-2 border-white/20 border-t-zoyd-yellow rounded-full animate-spin motion-reduce:animate-none" />
+      <span>Chargement de la page…</span>
+    </div>
+  </main>
+);
+
 export const router = createBrowserRouter([
   {
     path: '/',
     Component: RootLayout,
     errorElement: <RouteErrorBoundary />,
+    hydrateFallbackElement: <RouteHydrationFallback />,
     children: [
       {
         index: true,

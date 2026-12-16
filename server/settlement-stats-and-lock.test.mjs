@@ -36,7 +36,6 @@ import {
   applyUserSettlementOnce,
 } from './persistence.mjs';
 import { depositToWallet, releaseWalletWinnings } from './wallet-engine.mjs';
-import { joinLeagueSeasonOnServer } from './league-engine.mjs';
 
 const PASSWORD = 'MotDePasseSolide2026!';
 const settle = () => new Promise((r) => setTimeout(r, 10));
@@ -61,18 +60,6 @@ const nouveauCompte = async () => {
   await settle();
   return joueur;
 };
-
-const saisonEnInscription = () => ({
-  id: 'LS-VERROU',
-  name: 'Ligue test',
-  cycleNumber: 1,
-  status: 'registering',
-  entryFee: 50,
-  maxPlayers: 100,
-  registeredPlayers: [],
-  schedule: {},
-  payout: { gross: 0, first: 0, second: 0, third: 0 },
-});
 
 beforeEach(() => {
   vi.clearAllMocks();

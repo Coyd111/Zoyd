@@ -116,7 +116,10 @@ describe('C2 - snapshot relu dans le verrou', () => {
   });
 
   it('admin : les mutations matchs relisent dans withMatchMutex', () => {
-    const source = lire('server/routes/admin.mjs');
+    const source = [
+      'server/routes/admin.mjs',
+      'server/routes/admin-match-actions.mjs',
+    ].map(lire).join('\n');
     // award / resolve-dispute / cancel : lecture APRES le verrou.
     for (const route of ['/award', '/resolve-dispute', '/cancel']) {
       const i = source.indexOf(route);

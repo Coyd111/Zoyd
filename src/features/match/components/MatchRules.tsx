@@ -14,7 +14,7 @@
  * s'appliquent.
  */
 import React from 'react';
-import type { Match } from '../../../app/stores/matchStore';
+import type { Match } from '../stores/matchStore';
 import { MJ_PICKS_ALTERNANCE, formatTimeLimit } from '../../../lib/competition';
 import { formatBestOf, formatScoreTarget } from '../matchDisplay';
 

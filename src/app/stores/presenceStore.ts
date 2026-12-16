@@ -20,7 +20,7 @@
  * propre userId.
  */
 import { create } from 'zustand';
-import type { Match } from './matchStore';
+import type { Match } from '../../features/match/stores/matchStore';
 import {
   emitChannelSeen,
   emitPresenceJoin,

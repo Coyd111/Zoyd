@@ -16,7 +16,7 @@
  * change l'affichage de toute la ligue.
  */
 import { Trophy, Play, Clock } from 'lucide-react';
-import type { LeagueSeason } from '../../../app/stores/leagueStore';
+import type { LeagueSeason } from '../stores/leagueStore';
 import { DAY_KEYS, DAY_LABELS, DAY_STATUS_ICONS } from './leagueSeasonConstants';
 import { Button } from '../../../app/components/ui/Button';
 

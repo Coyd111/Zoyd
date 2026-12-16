@@ -60,7 +60,7 @@ vi.mock('./supabase.mjs', () => ({
         },
         update: (patch) => { api._patch = patch; if (name === 'app_users') patchesUsers.push(patch); return api; },
         delete: () => { api._suppression = true; return api; },
-        insert: (payload) => Promise.resolve({ error: null }),
+        insert: () => Promise.resolve({ error: null }),
         eq: (c, v) => {
           f[c] = v;
           if (c === 'revision' && sabotageApresLecture) {

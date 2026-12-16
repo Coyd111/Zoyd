@@ -31,6 +31,7 @@ import { useNotificationStore } from '../../stores/notificationStore';
 import ZoydLogo from '../../components/branding/ZoydLogo';
 import { SEOHead } from '../../components/SEOHead';
 import Illustration from '../../components/ui/Illustration';
+import { SkipLink } from '../../components/layout/SkipLink';
 import { getPostLoginPath } from '../../lib/postLoginRedirect';
 
 const loginSchema = z.object({
@@ -134,6 +135,7 @@ cancelled = true;
         path="/auth/login"
         noindex
       />
+      <SkipLink />
       <div className="fixed inset-0 tactical-grid opacity-10 pointer-events-none" />
 
       <div className="hidden lg:flex lg:w-1/2 relative bg-zoyd-black overflow-hidden">
@@ -225,7 +227,7 @@ cancelled = true;
         </div>
       </div>
 
-      <div className="w-full lg:w-1/2 flex items-center justify-center px-5 py-10 sm:p-8 relative safe-bottom">
+      <main id="contenu-principal" tabIndex={-1} className="w-full lg:w-1/2 flex items-center justify-center px-5 py-10 sm:p-8 relative safe-bottom">
         <Illustration
           nom="portrait-ghost"
           className="absolute inset-0 w-full h-full object-cover opacity-5 mix-blend-luminosity grayscale pointer-events-none"
@@ -339,7 +341,7 @@ cancelled = true;
             </p>
           </footer>
         </motion.div>
-      </div>
+      </main>
     </div>
   );
 };

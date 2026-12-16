@@ -1,4 +1,4 @@
-import type { LeagueDayKey } from '../../../app/stores/leagueStore';
+import type { LeagueDayKey } from '../stores/leagueStore';
 import { Play, CheckCircle, Clock } from 'lucide-react';
 
 export const DAY_KEYS: LeagueDayKey[] = ['tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];

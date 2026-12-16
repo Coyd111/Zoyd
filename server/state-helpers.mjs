@@ -204,7 +204,7 @@ const LIVE_IDENTITY_STATUSES = new Set([
 const sanitizeMatchForBroadcast = (match, viewerId = null, roomHolders = null) => {
   // S4 : les captures restent cote serveur ; `creatorId` est un UUID de
   // compte interne, le createur reste visible via `creatorPseudo`.
-  const { roomPassword, roomName, screenshots, creatorId, ...safe } = match;
+  const { roomPassword, roomName, screenshots: _screenshots, creatorId: _creatorId, ...safe } = match;
 
   const isRoomHolder = Boolean(viewerId) && (
     viewerId === match.arbiter?.userId
@@ -442,12 +442,12 @@ const getStoredLeagues = () => normalizeLeagueCollection(getStateCollection('lea
  * socket. C'etait le defaut avant : `saveBrLobbies` diffusait l'etat brut via
  * `io.emit`, donc la sanitisation HTTP ne protegeait rien.
  */
-const toPublicBrPlayer = ({ userId, killedBy, ...rest }) => rest;
+const toPublicBrPlayer = ({ userId: _userId, killedBy: _killedBy, ...rest }) => rest;
 
 const toPublicBrLobby = (lobby, { isArbiter = false } = {}) => ({
   ...lobby,
   players: (lobby.players || []).map(toPublicBrPlayer),
-  teams: (lobby.teams || []).map(({ members, key, ...rest }) => rest),
+  teams: (lobby.teams || []).map(({ members: _members, key: _key, ...rest }) => rest),
   arbiterId: undefined,
   creatorId: undefined,
   isArbiter,
@@ -528,7 +528,17 @@ const sanitizeLeagueForBroadcast = (season, viewerId = null) => {
 
   const registeredPlayers = (Array.isArray(season.registeredPlayers) ? season.registeredPlayers : [])
     .map((player) => {
-      const { userId, paid, paidAt, locked, amount, cashAmount, bonusAmount, entryFee, ...rest } = player || {};
+      const {
+        userId,
+        paid: _paid,
+        paidAt: _paidAt,
+        locked: _locked,
+        amount: _amount,
+        cashAmount: _cashAmount,
+        bonusAmount: _bonusAmount,
+        entryFee: _entryFee,
+        ...rest
+      } = player || {};
       return { ...rest, isMe: isMeOf(userId) };
     });
 
@@ -589,7 +599,7 @@ const sanitizeLeagueForBroadcast = (season, viewerId = null) => {
     podium,
   };
   if (Array.isArray(clean.members)) {
-    clean.members = clean.members.map(({ playerId, ...rest }) => rest);
+    clean.members = clean.members.map(({ playerId: _playerId, ...rest }) => rest);
   }
   return clean;
 };

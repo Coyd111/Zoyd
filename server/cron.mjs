@@ -47,7 +47,6 @@
 
 import {
   getStateCollection,
-  replaceStateCollection,
   cleanupExpiredActivationCodes,
   cleanupExpiredPasswordResets,
   cleanupMemoryChatReads,

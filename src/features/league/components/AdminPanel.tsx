@@ -16,9 +16,9 @@
  */
 import { useEffect, useState } from 'react';
 import { Settings, DollarSign, RefreshCw, UserMinus } from 'lucide-react';
-import type { LeagueSeason, LeagueDayKey } from '../../../app/stores/leagueStore';
+import type { LeagueSeason, LeagueDayKey } from '../stores/leagueStore';
 import { DAY_KEYS, DAY_LABELS } from './leagueSeasonConstants';
-import { fetchServerLeaguePayments } from '../../../app/lib/leagueApi';
+import { fetchServerLeaguePayments } from '../lib/leagueApi';
 import { formatZC } from '../../../lib/utils';
 import { toast } from '../../../app/lib/toast';
 import { Button } from '../../../app/components/ui/Button';

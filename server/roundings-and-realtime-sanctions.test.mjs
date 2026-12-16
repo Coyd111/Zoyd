@@ -86,16 +86,28 @@ describe('Lecture du correctif applique aux routes', () => {
   });
 });
 
+const corpsSessionTempsReel = (sources) => {
+  for (const source of sources) {
+    const debut = source.indexOf('export const getRealtimeSession');
+    if (debut >= 0) return source.slice(debut, debut + 900);
+  }
+  throw new Error('getRealtimeSession introuvable dans la facade et son implementation');
+};
+
 describe('Sanctions sur les sessions temps reel', () => {
   it('getRealtimeSession teste les sanctions', async () => {
     // Une lecture du code ne remplace pas un comportement. On verifie donc que
     // le garde existe ET que `getBlockingSanction` est appele dans le chemin.
     const { readFileSync } = await import('node:fs');
-    const source = readFileSync('server/persistence.mjs', 'utf8');
-    const corps = source.slice(
-      source.indexOf('export const getRealtimeSession'),
-      source.indexOf('export const getRealtimeSession') + 900
-    );
-    expect(corps).toContain('getBlockingSanction');
+    const sources = ['server/persistence.mjs', 'server/persistence-sessions.mjs']
+      .map((fichier) => readFileSync(fichier, 'utf8'));
+    expect(corpsSessionTempsReel(sources)).toContain('getBlockingSanction');
+  });
+
+  it('controle negatif : la garde ne devient pas muette apres extraction', () => {
+    expect(() => corpsSessionTempsReel([
+      'export { getRealtimeSession } from "./persistence-sessions.mjs";',
+      'export const autreFonction = () => null;',
+    ])).toThrow('getRealtimeSession introuvable');
   });
 });

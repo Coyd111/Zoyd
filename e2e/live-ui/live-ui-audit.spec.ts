@@ -37,7 +37,7 @@ test.beforeAll(async () => {
  */
 
 /** Les ecrans publics, parcourus SANS session. */
-const ECRANS_PUBLICS = [
+const ECRANS_PUBLICS: Array<{ nom: string; chemin: string; statique?: boolean }> = [
   { nom: 'Landing', chemin: '/' },
   { nom: 'Selection de mode', chemin: '/mode' },
   { nom: 'Connexion', chemin: '/auth/login' },
@@ -51,7 +51,7 @@ const ECRANS_PUBLICS = [
   { nom: 'Mentions legales', chemin: '/mentions' },
   { nom: 'Jeu responsable', chemin: '/jeu-responsable' },
   { nom: 'Classements (public)', chemin: '/classements' },
-  { nom: 'Page 404', chemin: '/page-inexistante-aucune-entree' },
+  { nom: 'Page 404', chemin: '/page-inexistante-aucune-entree', statique: true },
 ];
 
 test.use({ reducedMotion: 'reduce' });
@@ -65,15 +65,22 @@ test.describe('LIVE — Audit UI des ecrans publics', () => {
 
       const collecte = brancherSonde(page, { anonyme: true });
 
-      await page.goto(ecran.chemin, { waitUntil: 'domcontentloaded', timeout: 90_000 });
-      await page.waitForFunction(
-        () => {
-          const root = document.querySelector('#root');
-          return Boolean(root && root.childElementCount > 0);
-        },
-        undefined,
-        { timeout: 90_000 },
-      );
+      const response = await page.goto(ecran.chemin, { waitUntil: 'domcontentloaded', timeout: 90_000 });
+      if (ecran.statique) {
+        // Une URL inconnue est servie par public/404.html : pas de #root et
+        // surtout pas de SPA. Verifier le statut empeche une 404 douce.
+        expect(response?.status(), 'la 404 directe doit avoir le statut HTTP 404').toBe(404);
+        await expect(page.locator('main').getByRole('heading', { level: 1, name: '404' })).toBeVisible();
+      } else {
+        await page.waitForFunction(
+          () => {
+            const root = document.querySelector('#root');
+            return Boolean(root && root.childElementCount > 0);
+          },
+          undefined,
+          { timeout: 90_000 },
+        );
+      }
       await page.waitForTimeout(1500);
 
       const { rapport } = await auditerEcran(page, ecran, collecte);

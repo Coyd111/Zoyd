@@ -28,7 +28,7 @@ import { ArrowLeft, Crown, Medal, Zap, AlertTriangle } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../app/components/ui/Tabs';
 import { Button } from '../../../app/components/ui/Button';
 import TwoFactorPrompt from '../../../app/components/admin/TwoFactorPrompt';
-import { useLeagueStore, type LeagueDayKey } from '../../../app/stores/leagueStore';
+import { useLeagueStore, type LeagueDayKey } from '../stores/leagueStore';
 import { useAuthStore } from '../../../app/stores/authStore';
 import { ApiError } from '../../../app/lib/apiClient';
 import { verifyAdmin2fa } from '../../../app/lib/authApi';
@@ -43,7 +43,7 @@ import {
   updateServerLeagueSettings,
   reassignServerLeaguePlayer,
   refundServerLeaguePlayer,
-} from '../../../app/lib/leagueApi';
+} from '../lib/leagueApi';
 import { toast } from '../../../app/lib/toast';
 import { formatZC, getRelativeTime } from '../../../lib/utils';
 import { applyServerAccountState } from '../../../app/lib/serverSync';

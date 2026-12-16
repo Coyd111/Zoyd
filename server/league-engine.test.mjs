@@ -26,7 +26,6 @@ import { lockEntryFee, refundLockedEntry } from './wallet-engine.mjs';
 
 const mockAdmin = { id: 'admin-1', pseudo: 'Admin', role: 'admin', wallet: {} };
 const mockPlayer = { id: 'player-1', pseudo: 'ShadowX', role: 'player', wallet: {} };
-const mockPlayer2 = { id: 'player-2', pseudo: 'Ghost', role: 'player', wallet: {} };
 
 const makeSeason = (overrides = {}) =>
   leagueEngine.normalizeLeagueSeason({

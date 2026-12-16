@@ -36,6 +36,25 @@ test.describe('Landing Page', () => {
     await expect(page.locator('text=Battle Royale').first()).toBeVisible();
   });
 
+  test('le menu mobile expose son etat et se ferme par Echap avec retour du focus', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+
+    const trigger = page.getByRole('button', { name: 'Ouvrir le menu' });
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(trigger).toHaveAttribute('aria-controls', 'navigation-mobile');
+    await trigger.click();
+
+    await expect(page.getByRole('button', { name: 'Fermer le menu' })).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#navigation-mobile')).toBeVisible();
+    await page.keyboard.press('Escape');
+
+    const closedTrigger = page.getByRole('button', { name: 'Ouvrir le menu' });
+    await expect(closedTrigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#navigation-mobile')).toHaveCount(0);
+    await expect(closedTrigger).toBeFocused();
+  });
+
   test('displays the ticker items', async ({ page }) => {
     await page.goto('/');
     // P15 C7 (audit-3) : « body truthy » n'affirmait rien — le marquee

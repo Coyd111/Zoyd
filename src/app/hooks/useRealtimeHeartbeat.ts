@@ -25,9 +25,9 @@
  */
 import { useEffect, useRef } from 'react';
 import { useAuthStore } from '../stores/authStore';
-import { useMatchStore } from '../stores/matchStore';
+import { useMatchStore } from '../../features/match/stores/matchStore';
 import { useSocketStore } from '../stores/socketStore';
-import { useTournamentStore } from '../stores/tournamentStore';
+import { useTournamentStore } from '../../features/tournament/stores/tournamentStore';
 
 export const REALTIME_HEARTBEAT_INTERVAL_MS = 15_000;
 // Meme echelle que useWalletSessionBootstrap : l'offre gratuite Render

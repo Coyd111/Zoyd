@@ -39,7 +39,6 @@ const mesure = async (identifier) => {
   return Number(process.hrtime.bigint() - debut) / 1e6;
 };
 
-const mediane = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
 /**
  * Le MINIMUM, et non la mediane.
  *

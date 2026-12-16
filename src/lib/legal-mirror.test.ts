@@ -30,9 +30,18 @@ import { resolve } from 'node:path';
 
 const serverWallet = readFileSync(resolve('server/wallet-engine.mjs'), 'utf8');
 const serverUtils = readFileSync(resolve('server/utils.mjs'), 'utf8');
-const serverMatch = readFileSync(resolve('server/match-engine.mjs'), 'utf8');
 const serverTournament = readFileSync(resolve('server/tournament-engine.mjs'), 'utf8');
 const frontUtils = readFileSync(resolve('src/lib/utils.ts'), 'utf8');
+
+// La facade et l'implementation sont toutes deux declarees : un deplacement
+// ne doit pas transformer une constante introuvable en donnee implicite.
+const MATCH_SOURCE_MANIFEST = [
+  ['facade', 'server/match-engine.mjs'],
+  ['implementation', 'server/match-helpers.mjs'],
+] as const;
+const serverMatchSources = MATCH_SOURCE_MANIFEST.map(
+  ([nom, chemin]) => [nom, readFileSync(resolve(chemin), 'utf8')] as const,
+);
 
 /**
  * PIEGE : `toLocaleString('fr-FR')` utilise l espace fine insecable
@@ -62,6 +71,14 @@ const constante = (source: string, nom: string): number => {
   const m = new RegExp(`const ${nom}\\s*=\\s*([0-9_]+(?:\\.[0-9]+)?)`).exec(source);
   if (!m) throw new Error(`constante introuvable : ${nom}`);
   return Number(m[1].replace(/_/g, ''));
+};
+
+const tauxArbitreMatch = (sources: Array<readonly [string, string]>): number => {
+  for (const [, source] of sources) {
+    const m = /const ARBITER_FEE_RATE = ([0-9.]+)/.exec(source);
+    if (m) return Number(m[1]);
+  }
+  throw new Error('ARBITER_FEE_RATE introuvable dans la facade et son implementation');
 };
 
 describe('Les CGU doivent dire la meme chose que le serveur', () => {
@@ -113,9 +130,14 @@ describe('Les CGU doivent dire la meme chose que le serveur', () => {
   });
 
   it('la commission d arbitre de match des CGU est celle du moteur', () => {
-    const m = /const ARBITER_FEE_RATE = ([0-9.]+)/.exec(serverMatch);
-    expect(m, 'le taux d arbitrage du match doit etre explicite').not.toBeNull();
-    const pourcent = Math.round(Number(m![1]) * 100);
+    const pourcent = Math.round(tauxArbitreMatch(serverMatchSources) * 100);
     expect(cgu).toContain(`<strong className="text-white">${pourcent} %</strong>`);
+  });
+
+  it('controle negatif : une facade sans la constante ne rend pas le miroir muet', () => {
+    expect(() => tauxArbitreMatch([
+      ['facade', 'export { getLockedPot } from "./match-helpers.mjs";'],
+      ['implementation', 'const AUTRE_CONSTANTE = 0.02;'],
+    ])).toThrow('ARBITER_FEE_RATE introuvable');
   });
 });

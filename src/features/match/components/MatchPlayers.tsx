@@ -92,8 +92,8 @@ interface MatchPlayersProps {
 export const MatchPlayers: React.FC<MatchPlayersProps> = ({ match, teamAlpha, teamBravo, countdown }) => (
   <>
     <div className="grid md:grid-cols-4 gap-4">
-      <InfoCard icon={<CreditCard className="w-5 h-5 text-zoyd-yellow" />} label="Mise" value={formatZC(match.entryFee)} />
-      <InfoCard icon={<Trophy className="w-5 h-5 text-green-400" />} label="Cagnotte" value={formatZC(match.prizePool)} />
+      <InfoCard icon={<CreditCard className="w-5 h-5 text-zoyd-yellow" />} label="Pass" value={formatZC(match.entryFee)} />
+      <InfoCard icon={<Trophy className="w-5 h-5 text-green-400" />} label="Dotation" value={formatZC(match.prizePool)} />
       <InfoCard icon={<ShieldCheck className="w-5 h-5 text-zoyd-blue" />} label="Arbitre" value={match.arbiter ? match.arbiter.pseudo : 'Libre'} />
       <InfoCard icon={<Clock3 className="w-5 h-5 text-white/75" />} label="Horaire" value={match.scheduledAt ? countdown || '00:00:00' : 'A fixer'} />
     </div>

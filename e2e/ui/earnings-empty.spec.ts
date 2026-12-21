@@ -21,12 +21,12 @@ test('un joueur sans gain voit un etat vide et un CTA vers les modes', async ({ 
   await openApp(page, joueur.pseudo, PLAYER_PASSWORD);
   await page.goto('/earnings', { waitUntil: 'domcontentloaded' });
 
-  await expect(page.getByText(/Aucun gain pour l'instant/i)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/Aucune récompense pour l'instant/i)).toBeVisible({ timeout: 30_000 });
   const cta = page.getByRole('link', { name: /Trouver un match/i });
   await expect(cta).toBeVisible();
   await expect(cta).toHaveAttribute('href', '/mode');
 
   // Le conteneur du graphique ne doit pas etre monte : un cadre vide est
   // exactement le defaut signale.
-  await expect(page.locator('[aria-label="Graphique d\'évolution des gains sur 30 jours"]')).toHaveCount(0);
+  await expect(page.locator('[aria-label="Graphique d\'évolution des récompenses sur 30 jours"]')).toHaveCount(0);
 });

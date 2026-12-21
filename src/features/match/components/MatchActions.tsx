@@ -396,7 +396,7 @@ export const MatchActions: React.FC<MatchActionsProps> = React.memo(({
             </Button>
           </div>
           <p className="text-xs text-white/70">
-            Ton pass reste verrouillé jusqu&apos;au lancement : tu peux te retirer (remboursement intégral) avant le coup d&apos;envoi. Une fois le match lancé, la place engage les mises.
+            Ton pass reste verrouillé jusqu&apos;au lancement : tu peux te retirer (remboursement intégral) avant le coup d&apos;envoi. Une fois le match lancé, la place engage les pass.
           </p>
           {match.scheduledAt ? (
             <p className="text-xs text-white/70">
@@ -433,7 +433,7 @@ export const MatchActions: React.FC<MatchActionsProps> = React.memo(({
             {isCancellingSelf ? 'En cours...' : 'ANNULER CE MATCH (REMBOURSEMENT INTÉGRAL)'}
           </Button>
           <p className="mt-2 text-xs text-white/50">
-            Personne n&apos;a encore rejoint ton match : tu peux retirer ton offre et reprendre ta mise tant que le match n&apos;est pas lancé.
+            Personne n&apos;a encore rejoint ton match : tu peux retirer ton offre et reprendre ton pass tant que le match n&apos;est pas lancé.
           </p>
         </div>
       )}
@@ -647,7 +647,7 @@ export const MatchActions: React.FC<MatchActionsProps> = React.memo(({
               </span>
               {openDisputeRecord.prizePoolFrozen && (
                 <span className="text-[10px] font-mono uppercase tracking-widest border border-zoyd-yellow/30 text-zoyd-yellow bg-zoyd-yellow/5 px-2 py-1">
-                  Gains bloqués
+                  Récompenses bloquées
                 </span>
               )}
             </div>
@@ -899,7 +899,7 @@ export const MatchActions: React.FC<MatchActionsProps> = React.memo(({
           </div>
           <p className="text-sm text-white/50">
             {closedRecourseMessage
-              || 'Ce match est cloture : ses gains sont deja regles, le litige n est plus possible.'}
+              || 'Ce match est cloture : ses récompenses sont deja regles, le litige n est plus possible.'}
           </p>
         </div>
       )}

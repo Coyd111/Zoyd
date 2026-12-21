@@ -61,7 +61,7 @@ const ECRANS = [
   { nom: 'Tournois', chemin: '/mj/tournois' },
   { nom: 'Creer un tournoi', chemin: '/mj/tournois/creer' },
   { nom: 'Portefeuille', chemin: '/wallet' },
-  { nom: 'Gains', chemin: '/earnings' },
+  { nom: 'Récompenses', chemin: '/earnings' },
   { nom: 'Chat', chemin: '/chat' },
   { nom: 'Profil', chemin: '/profil' },
   { nom: 'Parametres', chemin: '/parametres' },

@@ -15,7 +15,7 @@
 const TYPE_LABELS: Record<string, string> = {
   deposit: 'Ajout',
   withdraw: 'Retrait',
-  prize_win: 'Gain',
+  prize_win: 'Récompense',
   entry_fee: 'Pass',
   refund: 'Remboursement',
   bonus: 'Bonus',

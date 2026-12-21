@@ -420,7 +420,7 @@ if (!payoutCountry) {
             <h1 className="text-2xl sm:text-3xl md:text-5xl font-display font-black text-white italic uppercase tracking-tighter mb-2">
               LE COFFRE-FORT <span className="text-zoyd-yellow">(WALLET)</span>
             </h1>
-            <p className="text-white/60 max-w-xl">Recharge via Mobile Money, verrouille tes wagers et retire tes gains de manière sécurisée.</p>
+            <p className="text-white/60 max-w-xl">Recharge via Mobile Money, verrouille tes matchs et retire tes récompenses de manière sécurisée.</p>
           </div>
         </div>
 
@@ -496,12 +496,12 @@ if (!payoutCountry) {
             </span>{' '}
             MOBILE MONEY (AJOUTER DES ZC)
           </Button>
-          <Button variant="secondary" size="lg" fullWidth onClick={() => setShowWithdrawModal(true)} aria-label="Retirer mes gains">
+          <Button variant="secondary" size="lg" fullWidth onClick={() => setShowWithdrawModal(true)} aria-label="Retirer mes récompenses">
             <span className="inline-flex items-center gap-2">
               <ArrowUpFromLine className="w-5 h-5 shrink-0" />
               RETIRER
             </span>{' '}
-            MES GAINS
+            MES RÉCOMPENSES
           </Button>
         </div>
 
@@ -512,7 +512,7 @@ if (!payoutCountry) {
           <CardContent>
             <div className="grid md:grid-cols-3 gap-4 text-sm">
               <div className="border border-white/5 p-4 bg-black/40">
-                <div className="text-[10px] font-mono uppercase tracking-widest text-white/70 mb-2">Gains en attente</div>
+                <div className="text-[10px] font-mono uppercase tracking-widest text-white/70 mb-2">Récompenses en attente</div>
                 <div className="text-xl md:text-2xl font-display font-black text-white">{formatZC(pendingWinnings)}</div>
               </div>
               <div className="border border-white/5 p-4 bg-black/40">
@@ -527,7 +527,7 @@ if (!payoutCountry) {
               </div>
             </div>
             <p className="mt-4 text-[11px] font-mono uppercase tracking-widest text-white/70">
-              18+ — Ne mise que ce que tu peux perdre.{' '}
+              18+ — Ne joue jamais avec plus que ce que tu peux perdre.{' '}
               <Link to="/conditions" className="text-zoyd-yellow hover:text-white underline">
                 Frais et conditions
               </Link>
@@ -547,7 +547,7 @@ if (!payoutCountry) {
                 <WalletFilter active={filter === 'all'} onClick={() => setFilter('all')} label="TOUS" />
                 <WalletFilter active={filter === 'deposit'} onClick={() => setFilter('deposit')} label="AJOUTS" />
                 <WalletFilter active={filter === 'withdraw'} onClick={() => setFilter('withdraw')} label="RETRAITS" />
-                <WalletFilter active={filter === 'prize_win'} onClick={() => setFilter('prize_win')} label="GAINS" />
+                <WalletFilter active={filter === 'prize_win'} onClick={() => setFilter('prize_win')} label="RÉCOMPENSES" />
               </div>
             </div>
           </CardHeader>
@@ -797,7 +797,7 @@ if (!payoutCountry) {
               disabled={isWithdrawing}
               aria-label="Confirmer le retrait"
             >
-              {isWithdrawing ? 'Transfert en cours...' : 'Retirer mes gains'}
+              {isWithdrawing ? 'Transfert en cours...' : 'Retirer mes récompenses'}
             </Button>
 
             {/* Masquer l'avertissement ne doit pas le rendre inaccessible :

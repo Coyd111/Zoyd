@@ -51,7 +51,7 @@ import { ACTIVE_STATUSES } from '../../features/match/lib/matchStatus';
 import { Button } from '../components/ui/Button';
 
 const quickActions = [
-  { label: 'MJ Hub', desc: 'Matchs & wagers', icon: Swords, path: '/mj', color: 'text-zoyd-blue' },
+  { label: 'MJ Hub', desc: 'Matchs compétitifs', icon: Swords, path: '/mj', color: 'text-zoyd-blue' },
   { label: 'Tournois', desc: 'Competitions', icon: Trophy, path: '/mj/tournois', color: 'text-zoyd-yellow' },
   // Arbitrage 2026-11-02 : la carte lance le mode OUVERT (salons, /br) ;
   // la ligue, evenement differe, reste dans la navigation laterale.
@@ -192,7 +192,7 @@ const DashboardPage: React.FC = () => {
           <p className="text-white/70 text-base md:text-lg max-w-2xl">
             {user.role === 'admin'
               ? 'Panel admin actif — tu as le contrôle total.'
-              : 'Ton espace de competition. Matchs, gains et progression au même endroit.'}
+              : 'Ton espace de competition. Matchs, récompenses et progression au même endroit.'}
           </p>
         </motion.div>
 

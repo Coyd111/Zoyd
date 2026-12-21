@@ -229,7 +229,7 @@ const BrLobbyDetailPage: React.FC = () => {
           Panneau arbitre : reserve a l'arbitre designe (`isArbiter`, calcule
           par le serveur). C'est le SEUL ecran ou les userId sont visibles,
           et le seul ou l'on puisse lancer la partie, saisir une elimination
-          ou verser la cagnotte.
+          ou verser la dotation.
         */}
         {lobby.isArbiter && lobby.status !== 'cancelled' && (
           <BrArbiterPanel
@@ -249,10 +249,10 @@ const BrLobbyDetailPage: React.FC = () => {
             que l'affichage a partir de ses pourcentages. */}
         <section className="border border-white/10 bg-zoyd-surface/20 p-5 mb-6">
           <h2 className="text-[10px] font-display font-black text-white/70 uppercase tracking-[0.3em] mb-4">
-            Répartition de la cagnotte
+            Répartition de la dotation
           </h2>
           <div className="flex items-baseline justify-between mb-4 pb-3 border-b border-white/10">
-            <span className="text-xs text-white/60">Cagnotte actuelle</span>
+            <span className="text-xs text-white/60">Dotation actuelle</span>
             <span className="font-display font-black text-xl text-green-400">
               {formatZC(split.pot)}
               <span className="text-[10px] font-mono text-white/70 ml-2">~ {formatFCFA(split.pot)}</span>
@@ -297,7 +297,7 @@ const BrLobbyDetailPage: React.FC = () => {
             prélevé à l'inscription et bloqué jusqu'à la fin. Si tu es inscrit
             mais absent au lancement, il n'est{' '}
             <strong className="text-white whitespace-nowrap">pas remboursé</strong> : il reste dans la
-            cagnotte pour les joueurs présents.
+            dotation pour les joueurs présents.
             {me && (
               <span className="block mt-2 text-zoyd-yellow">
                 {me.checkedIn
@@ -438,7 +438,7 @@ const BrLobbyDetailPage: React.FC = () => {
             <p className="text-xs text-white/70 leading-relaxed">
               Le salon est lancé. Rien ne s'affiche en direct : les éliminations
               sont saisies par l'arbitre à la fin de la partie, puis le serveur
-              calcule le classement et répartit la cagnotte.
+              calcule le classement et répartit la dotation.
             </p>
           </section>
         )}

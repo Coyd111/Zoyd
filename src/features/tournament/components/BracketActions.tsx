@@ -204,7 +204,7 @@ const BracketActions: React.FC<BracketActionsProps> = ({
             <p className="text-xs text-white/70">
               TOI SEUL paies ce pass : {formatZC(registrationCost)} verrouillés sur ton compte. Chaque joueur
               qui rejoint paie SON propre pass depuis SON portefeuille : tu ne gères jamais l&apos;argent
-              des autres. Les gains sont divisés et versés directement à chaque membre.
+              des autres. Les récompenses sont divisées et versées directement à chaque membre.
               {squadAccess === 'private' ? ' En squad privée, seuls les pseudos invités peuvent rejoindre.' : ''}
             </p>
           </div>
@@ -311,7 +311,7 @@ const BracketActions: React.FC<BracketActionsProps> = ({
           <p className="text-xs text-white/70">
             Une squad peut se presenter incomplete : d&apos;autres joueurs la rejoignent jusqu&apos;au
             lancement. Une squad toujours incomplete au lancement est retiree, chaque pass est rembourse
-            a son proprietaire. Les gains du podium sont divises en parts egales et verses directement a
+            a son proprietaire. Les récompenses du podium sont divisées en parts égales et versées directement à
             chaque membre.
           </p>
         ) : null}

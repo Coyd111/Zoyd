@@ -90,7 +90,7 @@ describe('Signaux de comprehension', () => {
     // banniere dit ce qu il est et propose deux sorties (signer, ou voir
     // l arene d abord) — le joueur ne reste jamais bloque.
     const layout = source('src/app/layouts/AppLayout.tsx');
-    expect(layout).toMatch(/Serment d.int.grit. . signer avant de miser/);
+    expect(layout).toMatch(/Serment d.int.grit. . signer avant de jouer/);
     expect(layout).toMatch(/Découvrir d'abord/);
     expect(layout).toMatch(/Signer/);
 

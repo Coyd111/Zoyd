@@ -27,7 +27,7 @@ const AntiFraudePage: React.FC = () => (
     <LegalSection n="1" title="Un compte par personne">
       <p>
         Pseudo, email, numéro de téléphone et UID CODM sont uniques sur ZOYD : impossible de créer deux comptes avec
-        les mêmes identifiants. Les multi-comptes détectés sont tous suspendus et leurs gains annulés.
+        les mêmes identifiants.         Les multi-comptes détectés sont tous suspendus et leurs récompenses annulées.
       </p>
     </LegalSection>
 
@@ -42,7 +42,7 @@ const AntiFraudePage: React.FC = () => (
     <LegalSection n="3" title="Contrôles automatiques">
       <ul className="list-disc pl-5 space-y-1">
         <li>Type de contrôle déclaré à l'inscription (tactile, manette, émulateur, PC) et enregistré à chaque match.</li>
-        <li>Vérification des résultats : un gain ne peut être crédité deux fois pour le même match.</li>
+        <li>Vérification des résultats : une récompense ne peut être créditée deux fois pour le même match.</li>
         <li>Vérification des retraits : montant, numéro Mobile Money du pays du profil et plafonds contrôlés avant envoi.</li>
         <li>Limitation anti-abus : tentatives de connexion et demandes répétées bloquées temporairement.</li>
       </ul>
@@ -54,7 +54,7 @@ const AntiFraudePage: React.FC = () => (
         <li>Collusion : s'entendre avec l'adversaire sur le résultat.</li>
         <li>Faux résultats, captures truquées ou volées.</li>
         <li>Jouer sur le compte de quelqu'un d'autre.</li>
-        <li>Exploitation de bugs pour générer des gains.</li>
+        <li>Exploitation de bugs pour générer des récompenses.</li>
       </ul>
     </LegalSection>
 
@@ -63,7 +63,7 @@ const AntiFraudePage: React.FC = () => (
         <strong className="text-white">1. Avertissement</strong> — premier écart mineur (ex. contestation sans preuve).
         <br />
         <strong className="text-white">2. Suspension temporaire</strong> — récidive ou triche avérée : compte bloqué,
-        gains du match annulés.
+        récompenses du match annulées.
         <br />
         <strong className="text-white">3. Exclusion définitive</strong> — multi-comptes, collusion, fraude aux
         paiements : comptes fermés, soldes frauduleux annulés, signalement aux opérateurs de paiement si nécessaire.

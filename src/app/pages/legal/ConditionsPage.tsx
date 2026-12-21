@@ -30,13 +30,13 @@ import { ZC_TO_FCFA } from '../../../lib/utils';
 const ConditionsPage: React.FC = () => (
   <LegalLayout
     title="Conditions d'utilisation"
-    description="Conditions d'utilisation ZOYD : compte, matchs avec mises, dépôts, retraits Mobile Money, litiges et règles de jeu."
+    description="Conditions d'utilisation ZOYD : compte, matchs avec pass, dépôts, retraits Mobile Money, litiges et règles de jeu."
     path="/conditions"
     updatedAt="28 octobre 2026"
   >
     <LegalSection n="1" title="Qui édite ZOYD">
       <p>
-        ZOYD est un service de matchs compétitifs Call of Duty: Mobile avec mises entre joueurs, édité à titre
+        ZOYD est un service de matchs compétitifs Call of Duty: Mobile avec pass entre joueurs, édité à titre
         individuel et basé à {ASSISTANCE.city}. Contact : {ASSISTANCE.email} — WhatsApp {ASSISTANCE.whatsapp}{' '}
         ({ASSISTANCE.hours}).
       </p>
@@ -54,7 +54,7 @@ const ConditionsPage: React.FC = () => (
       </p>
       <p>
         Il est interdit de prêter, louer, vendre ou partager ton compte. Tout multi-compte détecté entraîne la
-        suspension des comptes concernés et l'annulation des gains frauduleux.
+        suspension des comptes concernés et l'annulation des récompenses frauduleuses.
       </p>
     </LegalSection>
 
@@ -70,20 +70,20 @@ const ConditionsPage: React.FC = () => (
       </p>
     </LegalSection>
 
-    <LegalSection n="4" title="Règles des matchs avec mise">
+    <LegalSection n="4" title="Règles des matchs avec pass">
       <p>
-        Pour publier ou rejoindre un match avec mise, ta mise (le « pass ») est bloquée sur ton solde. La cagnotte
+        Pour publier ou rejoindre un match avec pass, ton pass est bloqué sur ton solde. La dotation
         réelle vaut <strong className="text-white">pass × nombre de joueurs inscrits</strong> — seuls les montants
         réellement versés sont redistribués. À la validation du résultat, une commission d'arbitrage de{' '}
-        <strong className="text-white">2 %</strong> est prélevée sur la cagnotte, le reste revient au gagnant.
+        <strong className="text-white">2 %</strong> est prélevée sur la dotation, le reste revient au gagnant.
       </p>
       <p>
         Un résultat ne peut être validé que si le match est complet (tous les joueurs inscrits) et démarré. Un match
         annulé ou clôturé ne peut plus être ni validé ni contesté, et un litige en cours bloque le paiement jusqu'à sa
         résolution.
       </p>
-      <p>Un match annulé avant son démarrage rembourse intégralement les mises bloquées.</p>
-      <p>Toute triche, collusion entre joueurs ou faux résultat entraîne l'exclusion et l'annulation des gains.</p>
+      <p>Un match annulé avant son démarrage rembourse intégralement les pass bloqués.</p>
+      <p>Toute triche, collusion entre joueurs ou faux résultat entraîne l'exclusion et l'annulation des récompenses.</p>
     </LegalSection>
 
     <LegalSection n="4bis" title="Tournois">
@@ -93,7 +93,7 @@ const ConditionsPage: React.FC = () => (
         réparti entre le podium selon les places affichées au moment de l'inscription.
       </p>
       <p>Chaque joueur d'une équipe (capitaine comme coéquipier) verrouille son propre pass à l'inscription ;
-        il est remboursé si le tournoi n'est pas lancé. Les gains sont divisés en parts égales et versés
+        il est remboursé si le tournoi n'est pas lancé. Les récompenses sont divisées en parts égales et versées
         directement à chaque membre. Tous les joueurs doivent être réellement inscrits sur ZOYD.</p>
     </LegalSection>
 
@@ -133,7 +133,7 @@ const ConditionsPage: React.FC = () => (
     <LegalSection n="7" title="Fraude et sanctions">
       <p>
         Multi-comptes, faux résultats, collusion, usurpation d'identité, exploitation de bugs : suspension temporaire
-        ou définitive, annulation des gains liés à la fraude, signalement aux opérateurs de paiement si nécessaire.
+        ou définitive, annulation des récompenses liées à la fraude, signalement aux opérateurs de paiement si nécessaire.
       </p>
     </LegalSection>
 

@@ -609,7 +609,7 @@ if (form.phone && !isAnySupportedPhone(form.phone)) {
                   />
                   <NotificationRow
                     label="Résultats"
-                    desc="Quand un score est confirmé ou qu'un gain arrive sur ton compte."
+                    desc="Quand un score est confirmé ou qu'une récompense arrive sur ton compte."
                     value={notificationToggles.results}
                     onChange={(value) => setNotificationToggles((prev) => ({ ...prev, results: value }))}
                   />

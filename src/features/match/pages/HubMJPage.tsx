@@ -109,7 +109,7 @@ const HubMJPage: React.FC = () => {
     <div className="min-h-dvh bg-zoyd-black text-white scanline font-ui">
       <SEOHead
         title="Hub Multijoueur — ZOYD"
-        description="Trouve ou crée un match wager sur ZOYD."
+        description="Trouve ou crée un match sur ZOYD."
         path="/mj"
       />
       <div className="fixed inset-0 tactical-grid opacity-10 pointer-events-none" />
@@ -139,14 +139,14 @@ const HubMJPage: React.FC = () => {
               L'Arène <br /><span className="text-white/70 underline decoration-zoyd-blue/50 underline-offset-8">ZOYD</span>
             </h1>
             <p className="text-white/70 text-base md:text-xl font-light max-w-xl">
-              Crée un wager, défie des adversaires de ton niveau, ou postule pour arbitrer les matchs en attente.
+              Crée un match, défie des adversaires de ton niveau, ou postule pour arbitrer les matchs en attente.
             </p>
             <EncartSaisonCodm className="mt-6 max-w-xl" />
           </div>
 
           <div className="hidden md:flex gap-10 border-l border-white/10 pl-10 py-4">
             <Metric label="Matchs Actifs" numeric={metrics.active} accent="text-white" />
-            <Metric label="Cagnotte globale" numeric={metrics.livePool} format={(v) => `${formatZC(v)}`} accent="text-zoyd-yellow" />
+            <Metric label="Dotation globale" numeric={metrics.livePool} format={(v) => `${formatZC(v)}`} accent="text-zoyd-yellow" />
             <Metric label="Arbitres Demandés" numeric={metrics.arbitersNeeded} accent="text-zoyd-blue" />
           </div>
         </div>
@@ -276,7 +276,7 @@ className={`px-3 py-3.5 touch-target text-[10px] font-display font-black trackin
                     accessible doit CONTENIR le texte visible (WCAG 2.5.3) :
                     « Creer un nouveau wager » ne contient pas « Creer un
                     wager ». Le texte visible suffit, et il est plus clair. */}
-                <Activity className="w-4 h-4" /> CRÉER UN WAGER
+                <Activity className="w-4 h-4" /> CRÉER UN MATCH
               </Link>
             </div>
           </div>
@@ -333,11 +333,11 @@ className={`px-3 py-3.5 touch-target text-[10px] font-display font-black trackin
               </div>
               <h3 className="text-xl sm:text-3xl font-display font-black text-white italic mb-4 uppercase tracking-tighter">L'arène est calme.</h3>
               <p className="text-white/70 max-w-md font-light mb-12">
-                Sois le premier à imposer le respect. Lance un Wager et attends que tes adversaires relèvent le défi.
+                Sois le premier à imposer le respect. Lance un Match et attends que tes adversaires relèvent le défi.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link to="/mj/creer" className="hud-panel px-6 sm:px-12 py-4 sm:py-5 text-sm font-display font-black tracking-widest uppercase hover:bg-white hover:text-black transition-colors touch-target">
-                  Lancer un Wager
+                  Lancer un Match
                 </Link>
                 <Link to="/wallet" className="border border-white/10 px-6 sm:px-10 py-4 sm:py-5 text-sm font-display font-black tracking-widest uppercase hover:border-zoyd-yellow hover:text-zoyd-yellow transition-colors touch-target">
                   Recharger Wallet

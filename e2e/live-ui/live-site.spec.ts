@@ -27,7 +27,7 @@ test.describe('LIVE — Landing Page', () => {
     await page.waitForLoadState('domcontentloaded', { timeout: 30000 });
     await page.waitForTimeout(3000);
     const body = await page.locator('body').textContent();
-    expect(body).toMatch(/Wagers|Sécurisés|Arbitrage|Wallet/i);
+    expect(body).toMatch(/Matchs|Sécurisés|Arbitrage|Wallet/i);
   });
 
   test('has login link', async ({ page }) => {

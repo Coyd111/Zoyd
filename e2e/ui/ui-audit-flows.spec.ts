@@ -110,8 +110,8 @@ test.describe('Audit UI - parcours a etats', () => {
     // PIEGE (WCAG 2.5.3) : le nom accessible du bouton contient son
     // texte visible (« La Mise (Wager) »). On cible donc sur le texte
     // visible, pas sur l action « passer a l etape suivante ».
-    await page.getByRole('button', { name: /La Mise \(Wager\)/ }).click();
-    await expect(page.getByRole('heading', { name: /La Mise/i })).toBeVisible();
+    await page.getByRole('button', { name: /Le Pass/ }).click();
+    await expect(page.getByRole('heading', { name: /Le Pass/i })).toBeVisible();
     await waitForRender(page);
 
     // ── Etape 3 : la mise et la repartition du prize pool ──────────────────
@@ -121,9 +121,9 @@ test.describe('Audit UI - parcours a etats', () => {
     // « Ton équipe » et le choix Squad Alpha / Squad Bravo n'ont aucun sens.
     await expect(page.getByText('Ton équipe', { exact: true })).toHaveCount(0);
 
-    await page.getByRole('radio', { name: /^Mise de / }).first().click();
+    await page.getByRole('radio', { name: /^Pass de / }).first().click();
     await page.getByRole('button', { name: /Passer au récapitulatif/ }).click();
-    await expect(page.getByRole('heading', { name: /Récapitulatif du Wager/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Récapitulatif du Match/i })).toBeVisible();
     await waitForRender(page);
 
     // ── Etape 4 : le recapitulatif ───────────────────────────────────────

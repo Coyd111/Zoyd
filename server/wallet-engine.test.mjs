@@ -446,7 +446,7 @@ describe('wallet-engine - Release Winnings', () => {
     const updater = vi.mocked(updateWalletSnapshot).mock.calls[0][1];
     const result = updater(mockWallet);
     
-    expect(result.transactions[0].description).toBe('Gain match1');
+    expect(result.transactions[0].description).toBe('Récompense match1');
   });
 
   it('should throw for negative amount', async () => {

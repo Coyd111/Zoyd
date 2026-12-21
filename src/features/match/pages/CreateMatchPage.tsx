@@ -269,7 +269,7 @@ const CreateMatchPage: React.FC = () => {
 
   const onStep3Submit = (_data: Partial<MatchFormData>) => {
     if (!selectedPass || selectedPass <= 0) {
-      toast.error('Choisis une mise valide pour continuer.');
+      toast.error('Choisis un pass valide pour continuer.');
       return;
     }
 
@@ -364,7 +364,7 @@ const CreateMatchPage: React.FC = () => {
 
   return (
     <div className="min-h-dvh bg-zoyd-black text-white font-ui scanline pb-20">
-      <SEOHead title="Créer un match — ZOYD" description="Configure et lance un nouveau match wager." path="/mj/creer" noindex />
+      <SEOHead title="Créer un match — ZOYD" description="Configure et lance un nouveau match." path="/mj/creer" noindex />
       <div className="fixed inset-0 tactical-grid opacity-10 pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-12 relative z-10">
@@ -379,11 +379,11 @@ const CreateMatchPage: React.FC = () => {
                 <span className="font-display font-black">VS</span>
               </div>
               <span className="text-[10px] font-mono font-black text-zoyd-blue uppercase tracking-[0.3em]">
-                Configure ton Wager
+                Configure ton Match
               </span>
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-6xl font-display font-black uppercase tracking-tighter italic">
-              CRÉER UN <span className="text-zoyd-yellow">WAGER</span>
+              CRÉER UN <span className="text-zoyd-yellow">MATCH</span>
             </h1>
           </div>
         </header>
@@ -392,7 +392,7 @@ const CreateMatchPage: React.FC = () => {
           {[
             { step: 1, name: 'Format' },
             { step: 2, name: 'Config' },
-            { step: 3, name: 'Mise' },
+            { step: 3, name: 'Pass' },
             { step: 4, name: 'Recap' },
           ].map(({ step, name }) => (
             <div key={step} className="flex-1 flex flex-col gap-2" aria-current={step === currentStep ? 'step' : undefined}>
@@ -656,7 +656,7 @@ const CreateMatchPage: React.FC = () => {
                           </span>
                         </label>
                         <p className="text-[10px] font-mono text-white/70 uppercase tracking-widest mt-2">
-                          Manche 1 : createur / Manche 2 : adversaire / Departage : accord (convention wager)
+                          Manche 1 : createur / Manche 2 : adversaire / Departage : accord (convention match)
                         </p>
                       </div>
                     )}
@@ -682,8 +682,8 @@ const CreateMatchPage: React.FC = () => {
                     <Button
                 variant="primary"
                 size="md"
-                animate={false} type="submit" aria-label="La Mise (Wager) — passer à l'étape suivante" className="flex-[2] bg-white text-black py-5 font-display font-black italic tracking-widest uppercase hover:bg-zoyd-yellow transition-all flex items-center justify-center gap-4 touch-target">
-                      La Mise (Wager) <ChevronRight className="w-6 h-6" />
+                animate={false} type="submit" aria-label="Le Pass — passer à l'étape suivante" className="flex-[2] bg-white text-black py-5 font-display font-black italic tracking-widest uppercase hover:bg-zoyd-yellow transition-all flex items-center justify-center gap-4 touch-target">
+                      Le Pass <ChevronRight className="w-6 h-6" />
                     </Button>
                   </div>
                 </div>
@@ -695,14 +695,14 @@ const CreateMatchPage: React.FC = () => {
             <motion.div key="step3" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
               <form onSubmit={handleSubmit(onStep3Submit)}>
                 <div className="hud-panel p-6 sm:p-8 md:p-10 bg-zoyd-surface/40">
-                  <h2 className="text-xl sm:text-2xl md:text-3xl font-display font-black text-white mb-10 italic uppercase">La Mise (Prize Pool)</h2>
+                  <h2 className="text-xl sm:text-2xl md:text-3xl font-display font-black text-white mb-10 italic uppercase">Le Pass et la dotation</h2>
 
                   <div className="space-y-12 mb-12">
                     <div>
                       <label className="text-[10px] font-mono font-black text-zoyd-blue tracking-widest uppercase mb-4 block underline">
-                        Mise par joueur
+                        Pass par joueur
                       </label>
-                      <div id="entry-amount-group" role="radiogroup" aria-label="Montant de la mise" className="grid grid-cols-3 md:grid-cols-6 gap-2">
+                      <div id="entry-amount-group" role="radiogroup" aria-label="Montant du pass" className="grid grid-cols-3 md:grid-cols-6 gap-2">
                         {ENTRY_OPTIONS.map((amount) => (
                           <Button
                 variant="secondary"
@@ -712,7 +712,7 @@ const CreateMatchPage: React.FC = () => {
                             type="button"
                             role="radio"
                             aria-checked={selectedPass === amount}
-                            aria-label={`Mise de ${amount} ZC`}
+                            aria-label={`Pass de ${amount} ZC`}
                             onClick={() => setValue('passAmount', amount)}
                             className={`p-3 border font-display font-black italic text-sm transition-all ${selectedPass === amount ? 'border-zoyd-blue bg-zoyd-blue/10 text-zoyd-blue' : 'border-white/5 hover:border-zoyd-blue text-zoyd-blue'}`}
                           >
@@ -720,16 +720,16 @@ const CreateMatchPage: React.FC = () => {
                           </Button>
                         ))}
                       </div>
-                      <input id="passAmount" {...register('passAmount')} type="number" inputMode="numeric" step="0.5" placeholder="Montant personnalisé" aria-label="Montant de la mise personnalisé" className="mt-4 w-full bg-black border border-white/5 p-4 text-[10px] font-mono font-black tracking-widest uppercase focus:border-zoyd-yellow transition-all" />
+                      <input id="passAmount" {...register('passAmount')} type="number" inputMode="numeric" step="0.5" placeholder="Montant personnalisé" aria-label="Montant du pass personnalisé" className="mt-4 w-full bg-black border border-white/5 p-4 text-[10px] font-mono font-black tracking-widest uppercase focus:border-zoyd-yellow transition-all" />
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-8 items-start">
                       <div className="p-6 border border-white/5 bg-black/60 relative overflow-hidden">
                         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,227,81,0.08),transparent_70%)] pointer-events-none" />
-                        <h3 className="text-[10px] font-mono font-black text-zoyd-muted uppercase tracking-[0.2em] mb-4 relative z-10">Répartition du Prize Pool</h3>
+                        <h3 className="text-[10px] font-mono font-black text-zoyd-muted uppercase tracking-[0.2em] mb-4 relative z-10">Répartition de la dotation</h3>
                         <div className="space-y-4 relative z-10">
                           <div className="flex justify-between border-b border-white/10 pb-4">
-                            <span className="text-xs font-display font-black text-white/70 italic">Pot Total (Cagnotte)</span>
+                            <span className="text-xs font-display font-black text-white/70 italic">Dotation totale</span>
                             <span className="font-display font-black text-2xl text-zoyd-yellow">{livePot.toLocaleString()} ZC <span className="text-sm text-white/60">({livePot.toLocaleString()} × {ZC_TO_FCFA} FCFA = {formatFCFA(livePot)})</span></span>
                           </div>
                           <div className="flex justify-between">
@@ -858,7 +858,7 @@ const CreateMatchPage: React.FC = () => {
                     <ShieldCheck className="w-4 h-4" /> {publishCta.badge}
                   </div>
                   <h2 className="text-xl sm:text-4xl md:text-5xl font-display font-black text-white italic uppercase tracking-tighter">
-                    Récapitulatif du Wager
+                    Récapitulatif du Match
                   </h2>
                 </div>
 
@@ -937,7 +937,7 @@ const CreateMatchPage: React.FC = () => {
                 <dd className="font-display font-black text-zoyd-yellow">{isArbiterCreator ? 'ARBITRE' : `${selectedPass.toFixed(1)} ZC`}</dd>
               </div>
               <div className="flex items-center justify-between px-4 py-3">
-                <dt className="text-white/75">Cagnotte totale ({playerSlots} joueurs, réelle {realPot.toFixed(1)} ZC pour l'instant)</dt>
+                <dt className="text-white/75">Dotation totale ({playerSlots} joueurs, réelle {realPot.toFixed(1)} ZC pour l'instant)</dt>
                 <dd className="font-display font-black text-white">{livePot.toFixed(1)} ZC <span className="text-xs text-white/50">({formatFCFA(livePot)})</span></dd>
               </div>
               <div className="flex items-center justify-between px-4 py-3">

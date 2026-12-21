@@ -486,7 +486,7 @@ const applyResultSettlement = async (match, result) => {
           paidWinners.add(player.userId);
           await releaseWalletWinnings(
             player.userId, amount, match.id, 'prize_win',
-            `Gain du match ${match.rules?.mode || match.format} / ${match.rules?.map || 'Libre'}`
+            `Récompense du match ${match.rules?.mode || match.format} / ${match.rules?.map || 'Libre'}`
           );
           // A9 : la part REELLEMENT versee est notee sur le match, apres que
           // le versement a abouti (un echec ici ne note rien). Ecriture
@@ -1441,7 +1441,7 @@ export const resolveDisputeOnServer = async (matches, actor, matchId, resolution
     throw makeError('INVALID_RESULTS', 'Action de résolution invalide (settle ou refund).');
   }
   if ((action === 'settle' || action === 'refund') && match.result?.payoutDistributed === true) {
-    throw makeError('MATCH_CLOSED', 'Gains déjà distribués : rectification manuelle nécessaire.');
+    throw makeError('MATCH_CLOSED', 'Récompenses déjà distribuées : rectification manuelle nécessaire.');
   }
 
   if (action === 'settle' && match.result) {
@@ -1685,7 +1685,7 @@ export const cancelMatchOnServer = async (matches, actor, matchId, reason = 'Mat
   // Anti-double-remboursement : un match déjà soldé (résultat + gains distribués
   // ou statut terminal) ne peut plus être annulé — les mises sont déjà parties.
   if (match.result?.payoutDistributed || CLOSED_STATUSES.includes(match.status)) {
-    throw makeError('MATCH_CLOSED', 'Match déjà clôturé : annulation impossible, gains déjà distribués.');
+    throw makeError('MATCH_CLOSED', 'Match déjà clôturé : annulation impossible, récompenses déjà distribuées.');
   }
 
   // Aucun remboursement partiel ne se tait : si un seul ecrivain echoue

@@ -126,7 +126,7 @@ const EarningsDashboard: React.FC = () => {
     return (
       <div className="min-h-dvh bg-zoyd-black text-white flex items-center justify-center pt-safe-top">
         <div className="text-center">
-          <h2 className="text-2xl font-display font-black uppercase italic">Vue des gains indisponible</h2>
+          <h2 className="text-2xl font-display font-black uppercase italic">Vue des récompenses indisponible</h2>
           <p className="mt-3 text-white/70">Connecte-toi pour retrouver ce que tes matchs et tournois t'ont rapporté.</p>
         </div>
       </div>
@@ -142,7 +142,7 @@ const EarningsDashboard: React.FC = () => {
       color: 'text-zoyd-yellow',
     },
     {
-      label: 'Cagnotte (Joueur)',
+      label: 'Dotation (Joueur)',
       value: formatZC(summary.stats.totalEarnings),
       subValue: '',
       icon: Trophy,
@@ -166,7 +166,7 @@ const EarningsDashboard: React.FC = () => {
 
   return (
     <div className="min-h-dvh bg-zoyd-black p-4 md:p-8 font-ui scanline relative overflow-hidden pt-safe-top">
-      <SEOHead title="Gains — ZOYD" description="Consulte tes gains et performances sur ZOYD." path="/earnings" noindex />
+      <SEOHead title="Récompenses — ZOYD" description="Consulte tes récompenses et performances sur ZOYD." path="/earnings" noindex />
       <div className="fixed inset-0 tactical-grid opacity-10 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
@@ -189,7 +189,7 @@ const EarningsDashboard: React.FC = () => {
                   TABLEAU DE BORD FINANCIER
                 </h1>
                 <p className="text-white/70 font-mono text-[10px] uppercase tracking-widest">
-                  Suivi de tes Cagnottes et de tes Commissions d'arbitrage
+                  Suivi de tes Dotations et de tes Commissions d'arbitrage
                 </p>
               </div>
             </div>
@@ -238,7 +238,7 @@ const EarningsDashboard: React.FC = () => {
                     Ton évolution sur 30 jours
                   </CardTitle>
                   <p className="text-[10px] font-mono text-white/70 uppercase tracking-widest mt-1">
-                    Gains, remboursements et mises déjà passées par ton compte
+                    Récompenses, remboursements et pass déjà engagés par ton compte
                   </p>
                 </div>
                 <div className="px-3 py-1 bg-white/5 text-white text-[10px] font-mono font-black uppercase">
@@ -248,7 +248,7 @@ const EarningsDashboard: React.FC = () => {
             </CardHeader>
             <CardContent>
               {hasTrendActivity ? (
-                <div className="h-[350px] w-full mt-4" role="img" aria-label="Graphique d'évolution des gains sur 30 jours">
+                <div className="h-[350px] w-full mt-4" role="img" aria-label="Graphique d'évolution des récompenses sur 30 jours">
                   <ChartErrorBoundary>
                     <Suspense fallback={<ChartFallback />}>
                       <LazyEarningsAreaChart data={walletInsights.trend} />
@@ -261,7 +261,7 @@ const EarningsDashboard: React.FC = () => {
                     <TrendingUp className="w-6 h-6 text-white/40" aria-hidden="true" />
                   </div>
                   <p className="text-white font-display font-black italic uppercase tracking-tight">
-                    Aucun gain pour l'instant
+                    Aucune récompense pour l'instant
                   </p>
                   <p className="mt-2 text-xs text-white/70">
                     Termine un match ou un tournoi pour voir ta courbe évoluer.

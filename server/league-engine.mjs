@@ -878,7 +878,7 @@ export const retryPendingLeaguePayouts = async (leagues) => {
             roundAmount(item.amount),
             season.id,
             'prize_win',
-            `Gain ligue cycle ${season.cycleNumber} (${item.place}e place)`
+            `Récompense ligue cycle ${season.cycleNumber} (${item.place}e place)`
           );
         });
         retried += 1;

@@ -230,7 +230,7 @@ test('le detail affiche la repartition de cagnotte', async ({ page }) => {
     await openApp(page, player.pseudo, password);
     await gotoDetail(page, created.body.lobby.id);
 
-    await expect(page.getByRole('heading', { name: /Répartition de la cagnotte/i })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('heading', { name: /Répartition de la dotation/i })).toBeVisible({ timeout: 15_000 });
     for (const place of ['1e place', '2e place', '3e place', '4e place', '5e place']) {
       await expect(page.getByText(place)).toBeVisible();
     }

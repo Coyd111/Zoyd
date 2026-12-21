@@ -285,7 +285,7 @@ export default function ProfileView({
             <div>
               <h3 className="text-sm font-mono uppercase tracking-widest text-zoyd-blue mb-3">Carrière Joueur</h3>
               <div className="grid sm:grid-cols-2 gap-4">
-                <StatCard icon={<Trophy className="w-5 h-5 text-zoyd-yellow" />} label="Cagnotte gagnée" value={formatZC(summary.stats.totalEarnings)} />
+                <StatCard icon={<Trophy className="w-5 h-5 text-zoyd-yellow" />} label="Récompense gagnée" value={formatZC(summary.stats.totalEarnings)} />
                 <StatCard icon={<Swords className="w-5 h-5 text-zoyd-blue" />} label="Matchs joués" value={summary.stats.totalMatches.toString()} />
                 <StatCard icon={<Target className="w-5 h-5 text-green-400" />} label="Taux de victoire" value={`${summary.stats.winRate}%`} />
                 <StatCard icon={<Award className="w-5 h-5 text-purple-400" />} label="Tournois" value={`${summary.stats.tournamentsWon} / ${summary.stats.tournamentsPlayed}`} />

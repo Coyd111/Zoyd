@@ -716,7 +716,7 @@ const CreateTournamentPage: React.FC = () => {
                 <ProjectionRow label="Joueurs au complet" value={`${projections.totalPlayers}`} />
                 <ProjectionRow label="Arbitres nécessaires" value={`${projections.arbitersNeeded}`} />
                 <ProjectionRow label={teamSize > 1 ? 'Pass par joueur' : 'Coût pour un joueur'} value={formatZC(projections.passCost)} />
-                <ProjectionRow label="Cagnotte totale" value={formatZC(projections.grossPool)} accent="text-zoyd-yellow" />
+                <ProjectionRow label="Dotation totale" value={formatZC(projections.grossPool)} accent="text-zoyd-yellow" />
                 <ProjectionRow label="A gagner" value={formatZC(projections.playerPool)} />
                 <ProjectionRow label="Part d'arbitres" value={formatZC(projections.arbiterPool)} />
                 <ProjectionRow label="Top 1" value={formatZC(projections.first)} accent="text-zoyd-yellow" />

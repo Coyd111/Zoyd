@@ -25,7 +25,7 @@ const ConfidentialitePage: React.FC = () => (
     <LegalSection n="1" title="Ce que nous gardons">
       <p>
         Pour faire fonctionner ton compte, nous conservons : pseudo, email, numéro de téléphone, pays, UID CODM et
-        niveau/rangs de jeu, type d'appareil, historique des matchs joués et des transactions (dépôts, mises, gains,
+        niveau/rangs de jeu, type d'appareil, historique des matchs joués et des transactions (dépôts, pass, récompenses,
         retraits).
       </p>
     </LegalSection>
@@ -34,7 +34,7 @@ const ConfidentialitePage: React.FC = () => (
       <p>Ces données servent uniquement à :</p>
       <ul className="list-disc pl-5 space-y-1">
         <li>créer et sécuriser ton compte ;</li>
-        <li>créditer tes gains et exécuter tes retraits Mobile Money ;</li>
+        <li>créditer tes récompenses et exécuter tes retraits Mobile Money ;</li>
         <li>t'envoyer les codes de sécurité et te contacter en cas de problème ;</li>
         <li>détecter la fraude et les multi-comptes.</li>
       </ul>

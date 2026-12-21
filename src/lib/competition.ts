@@ -223,7 +223,7 @@ export const MJ_BEST_OF_PRESETS = [1, 3, 5] as const;
 
 /** Texte affiche sous l'input "Best of" des deux formulaires MJ. */
 export const MJ_BEST_OF_SCENE =
-  'Scene wager (DuelX) : BO1, BO3 ou BO5. Un preset remplit le champ, une autre valeur reste libre.';
+  'Scene match (DuelX) : BO1, BO3 ou BO5. Un preset remplit le champ, une autre valeur reste libre.';
 
 /**
  * P5 02/11/2026 (audit-4) : meme convention d'alternance promue aux

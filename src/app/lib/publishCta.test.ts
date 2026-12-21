@@ -18,7 +18,7 @@ describe('getPublishCtaState', () => {
 
   it('garde le libelle de mise quand le solde suffit', () => {
     expect(getPublishCtaState({ isArbiterCreator: false, requiredTopUp: 0 })).toEqual({
-      label: 'Verrouiller la mise et publier',
+      label: 'Verrouiller le pass et publier',
       badge: 'Prêt à publier',
     });
   });

@@ -409,7 +409,7 @@ describe('Regles de redaction - les cas ambigus', () => {
     expect(page).not.toContain('Details');
 
     const detail = source('src/features/br/pages/BrLobbyDetailPage.tsx');
-    expect(detail).toContain('Répartition de la cagnotte');
+    expect(detail).toContain('Répartition de la dotation');
     expect(detail).toContain('prélevé');
     expect(detail).toContain('pas remboursé');
     expect(detail).toContain('Désinscription impossible.');
@@ -420,7 +420,7 @@ describe('Regles de redaction - les cas ambigus', () => {
     expect(panneau).toContain('Variante en jeu');
     expect(panneau).not.toContain('Variant in-game');
     expect(panneau).toContain('Début (24 h à 48 h)');
-    expect(panneau).toContain('Répartition de la cagnotte');
+    expect(panneau).toContain('Répartition de la dotation');
     expect(panneau).toContain('véhicules');
     expect(panneau).toContain('sans véhicule');
     expect(panneau).toContain('caractères minimum');
@@ -430,19 +430,19 @@ describe('Regles de redaction - les cas ambigus', () => {
     const arbitre = source('src/features/br/components/BrArbiterPanel.tsx');
     expect(arbitre).toContain('Présents');
     expect(arbitre).toContain('Éliminés');
-    expect(arbitre).toContain('Cagnotte réellement bloquée');
+    expect(arbitre).toContain('Dotation réellement bloquée');
     expect(arbitre).toContain('Fenêtre de lancement ouverte');
-    expect(arbitre).toContain('Clôturer et verser la cagnotte');
+    expect(arbitre).toContain('Clôturer et verser la dotation');
   });
 
   it('les details de match et de tournoi portent leurs accents', () => {
     const resultats = source('src/features/match/components/MatchResults.tsx');
     expect(resultats).toContain('Score confirmé');
-    expect(resultats).toContain('Gains distribués');
+    expect(resultats).toContain('Récompenses distribuées');
     expect(resultats).not.toContain('Score confirme');
 
     const detail = source('src/features/match/pages/MatchDetailPage.tsx');
-    expect(detail).toContain('gains sont réglés');
+    expect(detail).toContain('récompenses sont réglées');
     expect(detail).toContain('réexaminer le résultat');
 
     const joueurs = source('src/features/match/components/MatchPlayers.tsx');

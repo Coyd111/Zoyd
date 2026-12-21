@@ -460,7 +460,7 @@ export const applyTournamentSettlement = async (tournament) => {
         try {
           await withWalletMutex(entry.captainId, async () => {
             if (placePayout > 0) {
-              await releaseWalletWinnings(entry.captainId, placePayout, tournament.id, 'prize_win', `Gain tournoi ${tournament.name}`);
+              await releaseWalletWinnings(entry.captainId, placePayout, tournament.id, 'prize_win', `Récompense tournoi ${tournament.name}`);
             } else {
               await settleMatchLossWallet(entry.captainId, tournament.id, `Pass consomme apres ${tournament.name}`);
             }
@@ -503,7 +503,7 @@ export const applyTournamentSettlement = async (tournament) => {
         try {
           await withWalletMutex(member.userId, async () => {
             if (placePayout > 0) {
-              await releaseWalletWinnings(member.userId, member.share, tournament.id, 'prize_win', `Gain tournoi ${tournament.name}`);
+              await releaseWalletWinnings(member.userId, member.share, tournament.id, 'prize_win', `Récompense tournoi ${tournament.name}`);
             } else {
               await settleMatchLossWallet(member.userId, tournament.id, `Pass consomme apres ${tournament.name}`);
             }
@@ -1105,7 +1105,7 @@ export const retryPendingTournamentPayouts = async (tournaments) => {
               roundAmount(item.amount),
               tournament.id,
               'prize_win',
-              `Gain tournoi ${tournament.name}`
+              `Récompense tournoi ${tournament.name}`
             );
           });
         }

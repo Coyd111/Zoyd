@@ -66,7 +66,7 @@ interface RankingRow {
 
 const tabs: { id: RankingTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'elo', label: 'TOP ELO', icon: Trophy },
-  { id: 'earnings', label: 'TOP GAINS', icon: Trophy },
+  { id: 'earnings', label: 'TOP RÉCOMPENSES', icon: Trophy },
   { id: 'winrate', label: 'VICTOIRES', icon: Target },
   { id: 'activity', label: 'ACTIVITÉ', icon: TrendingUp },
   { id: 'teams', label: 'ÉQUIPES', icon: Users },
@@ -305,7 +305,7 @@ const EXPLICATION_COLONNES: Record<string, string> = {
   EQUIPE: 'L\u00e9quipe',
   PAYS: 'Le pays du joueur',
   ZONE: 'La zone g\u00e9ographique',
-  GAINS: 'Ce que le joueur a gagn\u00e9 sur ZOYD',
+  RÉCOMPENSES: 'Ce que le joueur a gagné sur ZOYD',
   ELO: 'Le classement interne du joueur (1200 au d\u00e9part)',
   V: 'Nombre de victoires',
   'WR%': 'Taux de victoire',
@@ -316,7 +316,7 @@ const EXPLICATION_COLONNES: Record<string, string> = {
   VOLUME: 'Nombre de joueurs dans la zone',
   SETUP: '\u00c9quipement et rang du joueur',
   'TOP ELO': 'Classement par ELO',
-  'TOP GAINS': 'Classement par gains',
+  'TOP RÉCOMPENSES': 'Classement par récompenses',
 };
 
   const entries = rowsByActiveTab;
@@ -479,7 +479,7 @@ const EXPLICATION_COLONNES: Record<string, string> = {
               <div className="col-span-1 text-right" title={EXPLICATION_COLONNES[activeColumns.rate]}>
                 {activeColumns.rate}
               </div>
-              <div className="col-span-2 text-right" title={EXPLICATION_COLONNES.GAINS}>GAINS</div>
+              <div className="col-span-2 text-right" title={EXPLICATION_COLONNES['RÉCOMPENSES']}>RÉCOMPENSES</div>
               <div className="col-span-1 text-right" title={EXPLICATION_COLONNES[activeColumns.trust]}>
                 {activeColumns.trust}
               </div>

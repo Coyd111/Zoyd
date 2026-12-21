@@ -22,13 +22,13 @@ import { LegalLayout, LegalSection, ASSISTANCE } from './LegalLayout';
 const JeuResponsablePage: React.FC = () => (
   <LegalLayout
     title="Jeu responsable"
-    description="Jeu responsable sur ZOYD : interdit aux mineurs, conseils et outils pour garder le contrôle de tes mises."
+    description="Jeu responsable sur ZOYD : interdit aux mineurs, conseils et outils pour garder le contrôle de tes pass."
     path="/jeu-responsable"
     updatedAt="28 octobre 2026"
   >
     <div className="border border-zoyd-yellow/40 bg-zoyd-yellow/5 px-5 py-4">
       <p className="font-display font-black text-white uppercase italic">
-        Interdit aux moins de 18 ans. Jouer avec de l'argent peut faire perdre. Ne mise jamais ce que tu ne peux pas
+        Interdit aux moins de 18 ans. Jouer avec de l'argent peut faire perdre. Ne joue jamais avec plus que ce que tu ne peux pas
         perdre.
       </p>
     </div>
@@ -57,7 +57,7 @@ const JeuResponsablePage: React.FC = () => (
 
     <LegalSection n="3" title="Signes d'alerte">
       <p>
-        Tu rejoues pour récupérer tes pertes ? Tu caches tes mises à ton entourage ? Tu mises de l'argent prévu pour
+        Tu rejoues pour récupérer tes pertes ? Tu caches tes pass à ton entourage ? Tu dépenses de l'argent prévu pour
         autre chose ? Fais une pause et parle-en à l'assistance — sans jugement, on t'aide à mettre ton compte en
         pause.
       </p>

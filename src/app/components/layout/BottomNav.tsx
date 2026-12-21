@@ -47,7 +47,7 @@ const moreNavItems = [
   { icon: Zap, label: 'BR SALON', path: '/br' },
   { icon: ShieldCheck, label: 'BR LEAGUE', path: '/br-league' },
   { icon: BarChart3, label: 'CLASSEMENTS', path: '/classements' },
-  { icon: TrendingUp, label: 'GAINS', path: '/earnings' },
+  { icon: TrendingUp, label: 'RÉCOMPENSES', path: '/earnings' },
   { icon: Newspaper, label: 'INFOS', path: '/infos' },
 ];
 

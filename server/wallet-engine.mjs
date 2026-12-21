@@ -602,7 +602,7 @@ export const settleMatchLossWallet = async (userId, matchId, description) =>
 export const releaseWalletWinnings = async (userId, amount, matchId, type = 'prize_win', description, options = {}) => {
   const safeAmount = roundAmount(amount);
   if (safeAmount < 0) {
-    throw makeError('INVALID_AMOUNT', 'Le montant des gains ne peut pas être negatif.');
+    throw makeError('INVALID_AMOUNT', 'Le montant des récompenses ne peut pas être negatif.');
   }
   // Cle d'idempotence.
   //
@@ -676,7 +676,7 @@ export const releaseWalletWinnings = async (userId, amount, matchId, type = 'pri
         {
           type,
           amount: safeAmount,
-          description: description || (type === 'arbitration_fee' ? `Commission arbitre ${matchId}` : `Gain ${matchId}`),
+          description: description || (type === 'arbitration_fee' ? `Commission arbitre ${matchId}` : `Récompense ${matchId}`),
           status: 'completed',
           matchId,
           // La cle est stockee AVEC la transaction : c'est elle qui permet a

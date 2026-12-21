@@ -94,7 +94,7 @@ test.describe('/classements - version anonyme', () => {
     await expect(page).toHaveURL(/\/classements$/);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByRole('tab', { name: 'TOP ELO' })).toBeVisible();
-    await expect(page.getByRole('tab', { name: 'GAINS — TOP 50 ELO' })).toBeVisible();
+    await expect(page.getByRole('tab', { name: 'RÉCOMPENSES — TOP 50 ELO' })).toBeVisible();
     await expect(page.getByRole('tab', { name: 'VICTOIRES — TOP 50 ELO' })).toBeVisible();
     // P2-5 : la note d honnetete sous la tablist est rendue.
     await expect(page.getByText(/top 50 ELO servi par le serveur/)).toBeVisible();
@@ -122,8 +122,8 @@ test.describe('/classements - version anonyme', () => {
 
     // GAINS — TOP 50 ELO : le tri passe par totalEarnings — SNIPER_DK (9800)
     // passe 1er (re-trie du plateau top-50 ELO, cf. note P2-5).
-    await page.getByRole('tab', { name: 'GAINS — TOP 50 ELO' }).click();
-    await expect(page.getByRole('tab', { name: 'GAINS — TOP 50 ELO' })).toHaveAttribute('aria-selected', 'true');
+    await page.getByRole('tab', { name: 'RÉCOMPENSES — TOP 50 ELO' }).click();
+    await expect(page.getByRole('tab', { name: 'RÉCOMPENSES — TOP 50 ELO' })).toHaveAttribute('aria-selected', 'true');
     await expect(page.getByTestId('classements-public-pseudo').first()).toContainText('SNIPER_DK');
 
     // VICTOIRES — TOP 50 ELO : MOD_ALPHA (22 victoires) passe 1er apres

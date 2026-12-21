@@ -24,7 +24,7 @@ const MentionsPage: React.FC = () => (
   >
     <LegalSection n="1" title="Éditeur du service">
       <p>
-        ZOYD — plateforme de matchs compétitifs Call of Duty: Mobile avec mises entre joueurs — est édité à titre
+        ZOYD — plateforme de matchs compétitifs Call of Duty: Mobile avec pass entre joueurs — est édité à titre
         individuel.
         <br />
         Basé à : <strong className="text-white">{ASSISTANCE.city}</strong>

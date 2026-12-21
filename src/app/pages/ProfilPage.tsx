@@ -91,7 +91,7 @@ const ProfilPage = () => {
       showProgression
       matchesLink={{ to: '/mj', label: 'Hub MJ' }}
       tournamentsLink={{ to: '/mj/tournois', label: 'Voir les tournois' }}
-      trustDescription="Un bon Trust Score te permet d'acceder aux wagers High Rollers et de postuler comme Arbitre rémunéré sur ZOYD."
+      trustDescription="Un bon Trust Score te permet d'acceder aux matchs High Rollers et de postuler comme Arbitre rémunéré sur ZOYD."
       headerActions={
         <div className="flex flex-col gap-3">
           <Link to="/parametres" className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-white/70 hover:text-white touch-target">

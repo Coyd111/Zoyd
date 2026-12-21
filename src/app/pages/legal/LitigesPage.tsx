@@ -19,14 +19,14 @@ import { LegalLayout, LegalSection, ASSISTANCE } from './LegalLayout';
 const LitigesPage: React.FC = () => (
   <LegalLayout
     title="Règlement des litiges"
-    description="Comment contester un résultat sur ZOYD : preuves exigées, gel de la cagnotte, arbitrage et décision finale."
+    description="Comment contester un résultat sur ZOYD : preuves exigées, gel de la dotation, arbitrage et décision finale."
     path="/reglement-litiges"
     updatedAt="22 septembre 2026"
   >
     <LegalSection n="1" title="Quand contester">
       <p>
-        Tu peux contester un match tant qu'il n'est pas clôturé (le score doit avoir été enregistré et les gains
-        distribués). En pratique, conteste dans les <strong className="text-white">30 minutes</strong> suivant la fin du
+        Tu peux contester un match tant qu'il n'est pas clôturé (le score doit avoir été enregistré et les récompenses
+        distribuées). En pratique, conteste dans les <strong className="text-white">30 minutes</strong> suivant la fin du
         match : passé ce délai, le règlement est exécuté automatiquement et la contestation n'est plus possible.
       </p>
       <p>
@@ -47,7 +47,7 @@ const LitigesPage: React.FC = () => (
         </li>
       </ul>
       <p>
-        Dès l'ouverture, la <strong className="text-white">cagnotte est gelée</strong> : aucun gain n'est distribué et
+        Dès l'ouverture, la <strong className="text-white">dotation est gelée</strong> : aucune récompense n'est distribuée et
         aucun autre résultat ne peut être validé tant que le litige est ouvert. Un seul litige actif à la fois par
         match.
       </p>
@@ -60,14 +60,14 @@ const LitigesPage: React.FC = () => (
         <strong className="text-white">niveau 2 — l'administration ZOYD</strong>.
       </p>
       <p>
-        Tant qu'un litige est ouvert, <strong className="text-white">aucun gain n'est versé</strong> : le règlement est
-        bloqué, y compris par l'arbitre. La décision rendue (gain attribué, match rejoué ou mises remboursées) est{' '}
-        <strong className="text-white">finale</strong> et débloque la cagnotte.
+        Tant qu'un litige est ouvert, <strong className="text-white">aucune récompense n'est versée</strong> : le règlement est
+        bloqué, y compris par l'arbitre. La décision rendue (récompense attribuée, match rejoué ou pass remboursés) est{' '}
+        <strong className="text-white">finale</strong> et débloque la dotation.
       </p>
       <p>
         Commission d'arbitrage : <strong className="text-white">2 %</strong> sur les matchs,{' '}
         <strong className="text-white">5 %</strong> (finale 8 places ou moins) ou{' '}
-        <strong className="text-white">10 %</strong> (au-delà) sur les tournois, prélevée sur la cagnotte réellement
+        <strong className="text-white">10 %</strong> (au-delà) sur les tournois, prélevée sur la dotation réellement
         distribuée.
       </p>
     </LegalSection>

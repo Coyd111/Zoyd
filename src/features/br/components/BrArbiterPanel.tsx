@@ -193,10 +193,10 @@ const BrArbiterPanel: React.FC<BrArbiterPanelProps> = ({ lobbyId, status, onChan
     const aliveNow = alivePlayers.length;
     const remaining = Math.max(0, aliveNow - 1);
     const confirmed = window.confirm(
-      `Clôturer et verser la cagnotte ?\n\n`
+      `Clôturer et verser la dotation ?\n\n`
       + `${aliveNow} joueur(s) encore en vie : ${remaining} élimination(s) restante(s) `
       + `seront classées d'office à la dernière place.\n\n`
-      + `Les gains sont versés immédiatement et définitivement. Cette action est irréversible.`,
+      + `Les récompenses sont versées immédiatement et définitivement. Cette action est irréversible.`,
     );
     if (!confirmed) return;
 
@@ -206,7 +206,7 @@ const BrArbiterPanel: React.FC<BrArbiterPanelProps> = ({ lobbyId, status, onChan
       await runFinish();
       setTwofaOpen(false);
       setTotpCode('');
-      toast.success('Session réglée : la cagnotte est versée.');
+      toast.success('Session réglée : la dotation est versée.');
     } catch (error) {
       if (error instanceof ApiError && error.code === '2FA_REQUIRED') {
         setTwofaOpen(true);
@@ -232,7 +232,7 @@ const BrArbiterPanel: React.FC<BrArbiterPanelProps> = ({ lobbyId, status, onChan
       await runFinish();
       setTwofaOpen(false);
       setTotpCode('');
-      toast.success('Session réglée : la cagnotte est versée.');
+      toast.success('Session réglée : la dotation est versée.');
     } catch (error) {
       setTwofaError(error instanceof Error ? error.message : 'Vérification impossible.');
     } finally {
@@ -269,7 +269,7 @@ const BrArbiterPanel: React.FC<BrArbiterPanelProps> = ({ lobbyId, status, onChan
           </dl>
 
           <p className="text-[10px] font-mono text-white/50 mb-5">
-            Cagnotte réellement bloquée : {formatZC(summary.pot)}
+            Dotation réellement bloquée : {formatZC(summary.pot)}
           </p>
 
           {status === 'scheduled' && (
@@ -423,7 +423,7 @@ const BrArbiterPanel: React.FC<BrArbiterPanelProps> = ({ lobbyId, status, onChan
                     className="w-full flex items-center justify-center gap-2 bg-green-400 text-black px-5 py-3.5 font-display font-black text-xs uppercase italic tracking-[0.2em] hover:bg-white transition-colors disabled:opacity-40 touch-target"
                   >
                     <Trophy className="w-4 h-4" aria-hidden="true" />
-                    {acting ? 'En cours...' : 'Clôturer et verser la cagnotte'}
+                    {acting ? 'En cours...' : 'Clôturer et verser la dotation'}
                   </Button>
                 ) : (
                   <form onSubmit={handleTwofaSubmit}>
@@ -482,8 +482,8 @@ const BrArbiterPanel: React.FC<BrArbiterPanelProps> = ({ lobbyId, status, onChan
           {status === 'settling' && (
             <p className="text-xs text-white/70 flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-zoyd-yellow" aria-hidden="true" />
-              Règlement en cours. Ne relance pas la clôture : les gains seraient
-              versés deux fois.
+              Règlement en cours. Ne relance pas la clôture :               les récompenses seraient
+                            versées deux fois.
             </p>
           )}
         </>

@@ -101,7 +101,7 @@ const BrLobbyCard: React.FC<{
       </Link>
 
       <div className="flex items-center justify-between text-[10px] font-mono mb-3">
-        <span className="text-white/60">Cagnotte actuelle</span>
+        <span className="text-white/60">Dotation actuelle</span>
         <span className="text-zoyd-yellow font-bold">{formatZC(lobby.pot)}</span>
       </div>
 
@@ -113,7 +113,7 @@ const BrLobbyCard: React.FC<{
       <p className="text-[10px] text-white/60 border-l-2 border-zoyd-yellow/40 pl-2 mb-4 leading-relaxed">
         Ton pass est prélevé à l'inscription. <strong className="text-white">Pas de remboursement</strong>{' '}
         si tu ne te présentes pas le jour du lancement : ta part finance la
-        cagnotte des joueurs présents.
+        dotation des joueurs présents.
       </p>
 
       <div className="flex items-center gap-2 mt-auto">
@@ -244,7 +244,7 @@ const BrPage: React.FC = () => {
             <p>
               Tu payes ton pass à l'inscription, et il est bloqué sur ton solde
               jusqu'à la fin. Si tu ne te présentes pas au lancement, ton pass
-              reste dans la cagnotte : il finance la prime des joueurs qui, eux,
+              reste dans la dotation : il finance la prime des joueurs qui, eux,
               sont venus. Seule une désinscription <em>avant</em> l'heure de départ
               rembourse intégralement.
             </p>
@@ -267,7 +267,7 @@ const BrPage: React.FC = () => {
             </div>
           </div>
           <div className="border border-white/10 bg-zoyd-surface/30 px-4 py-3">
-            <div className="text-[10px] font-mono text-white/60 uppercase tracking-wider mb-1">Cagnotte en jeu</div>
+            <div className="text-[10px] font-mono text-white/60 uppercase tracking-wider mb-1">Dotation en jeu</div>
             <div className="text-lg md:text-2xl font-black tabular-nums text-green-400">
               <AnimatedNumber value={lobbies.reduce((sum, l) => sum + (l.pot || 0), 0)} format={(v) => formatZC(v)} />
             </div>
@@ -359,7 +359,7 @@ const BrPage: React.FC = () => {
         )}
 
         <p className="text-[10px] font-mono text-white/70 mt-6">
-            Les gains sont libelles en ZC (1 ZC = {ZC_TO_FCFA} FCFA). Les commissions et
+            Les récompenses sont libellées en ZC (1 ZC = {ZC_TO_FCFA} FCFA). Les commissions et
             le classement de chaque salon sont fixes par l'organisateur et valides
             par le serveur.
         </p>

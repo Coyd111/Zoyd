@@ -65,7 +65,7 @@ export const MatchResults: React.FC<MatchResultsProps> = ({ match, forfeitLabel 
               : 'text-zoyd-yellow border-zoyd-yellow/30 bg-zoyd-yellow/5'
           }`}
         >
-          {payoutSettled ? 'Gains distribués' : 'Versement en attente'}
+          {payoutSettled ? 'Récompenses distribuées' : 'Versement en attente'}
         </div>
       </div>
       <div className="grid md:grid-cols-3 gap-4">
@@ -75,7 +75,7 @@ export const MatchResults: React.FC<MatchResultsProps> = ({ match, forfeitLabel 
       </div>
       {forfeitLabel ? (
         <div className="mt-4 border border-zoyd-yellow/20 bg-zoyd-yellow/5 px-4 py-3 text-sm text-white/70">
-          {forfeitLabel}. {payoutSettled ? 'Le gain a été distribué automatiquement.' : 'Le gain sera distribué une fois le résultat confirmé.'}
+          {forfeitLabel}. {payoutSettled ? 'La récompense a été distribuée automatiquement.' : 'La récompense sera distribuée une fois le résultat confirmé.'}
         </div>
       ) : null}
       {resultProofSummary ? (

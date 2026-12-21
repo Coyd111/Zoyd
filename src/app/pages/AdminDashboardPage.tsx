@@ -458,7 +458,7 @@ const AdminDashboardPage: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-12">
           <StatCard icon={<Swords className="w-5 h-5 text-zoyd-blue" aria-hidden="true" />} label="MATCHS OUVERTS" value={adminInsights.operationalMatches.length.toString()} />
           <StatCard icon={<AlertTriangle className="w-5 h-5 text-red-400" aria-hidden="true" />} label="LITIGES OUVERTS" value={adminInsights.openDisputes.length.toString()} />
-          <StatCard icon={<DollarSign className="w-5 h-5 text-zoyd-yellow" aria-hidden="true" />} label="PRIZEPOOLS" value={formatZC(adminInsights.totalPrizePool)} />
+          <StatCard icon={<DollarSign className="w-5 h-5 text-zoyd-yellow" aria-hidden="true" />} label="DOTATIONS" value={formatZC(adminInsights.totalPrizePool)} />
           {/* Revenu ZOYD = la commission de retrait (2 %). Les parts d'arbitre
               sont une sortie de cagnotte, affichees a part pour ne pas les
               compter comme des recettes. */}
@@ -472,7 +472,7 @@ const AdminDashboardPage: React.FC = () => {
             icon={<Scale className="w-5 h-5 text-white/60" aria-hidden="true" />}
             label="SORTIES ARBITRÉS"
             value={commissionsUnavailable ? 'N/D' : formatZC(commissions.arbiterPayouts)}
-            hint={commissionsUnavailable ? 'Lecture impossible (2FA expirée ou réseau) — vérifie la 2FA pour recharger' : 'Part de cagnotte versée aux arbitres (sortie, pas revenu)'}
+            hint={commissionsUnavailable ? 'Lecture impossible (2FA expirée ou réseau) — vérifie la 2FA pour recharger' : 'Part de dotation versée aux arbitres (sortie, pas revenu)'}
           />
           {commissionsUnavailable && (
             <Button

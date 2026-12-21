@@ -74,7 +74,7 @@ const visibleCount = 50; // = la requete : la vitrine d'un premier ecran, pas l'
 // hors front : re-baptiser est l'arbitrage front retenu ici.
 const tabs: { id: PublicTab; label: string; icon: React.ComponentType<{ className?: string }>; metric: string }[] = [
   { id: 'elo', label: 'TOP ELO', icon: Trophy, metric: 'ELO' },
-  { id: 'earnings', label: 'GAINS — TOP 50 ELO', icon: TrendingUp, metric: 'GAINS' },
+  { id: 'earnings', label: 'RÉCOMPENSES — TOP 50 ELO', icon: TrendingUp, metric: 'RÉCOMPENSES' },
   { id: 'wins', label: 'VICTOIRES — TOP 50 ELO', icon: Target, metric: 'V' },
 ];
 
@@ -160,7 +160,7 @@ const PublicClassementsPage: React.FC = () => {
     <div className="min-h-dvh bg-zoyd-black text-white font-ui scanline">
       <SEOHead
         title="Classements publics — ZOYD"
-        description="Le top 50 ELO des joueurs ZOYD, trié par gains et victoires. Aucune session requise."
+        description="Le top 50 ELO des joueurs ZOYD, trié par récompenses et victoires. Aucune session requise."
         path="/classements"
       />
       <SkipLink />
@@ -197,7 +197,7 @@ const PublicClassementsPage: React.FC = () => {
           <p className="mt-5 max-w-3xl text-sm text-white/70">
             Le top 50 joueurs par ELO, servi par le serveur et rafraîchi à
             chaque visite : chaque onglet re-trie ces 50 joueurs sur sa métrique.
-            Connecte-toi pour voir TON rang, tes amis et tes gains détaillés.
+            Connecte-toi pour voir TON rang, tes amis et tes récompenses détaillées.
           </p>
           {state.status === 'ready' && state.stats ? (
             <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-[10px] font-mono uppercase tracking-widest text-white/70">
@@ -303,7 +303,7 @@ const PublicClassementsPage: React.FC = () => {
               <div className="col-span-1 text-center">PAYS</div>
               <div className="col-span-2">{tabs.find((tab) => tab.id === activeTab)?.metric}</div>
               <div className="col-span-1 text-right">WR%</div>
-              <div className="col-span-2 text-right">GAINS</div>
+              <div className="col-span-2 text-right">RÉCOMPENSES</div>
               <div className="col-span-2 text-right">FIAB.</div>
             </div>
 
@@ -403,7 +403,7 @@ const PublicClassementsPage: React.FC = () => {
             </div>
             <div className="text-sm text-white/70 max-w-xl">
               Crée un compte, joue un match arbitré, et entre dans les classements — ELO strict,
-              gains Mobile Money, réputation vérifiée.
+              récompenses Mobile Money, réputation vérifiée.
             </div>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">

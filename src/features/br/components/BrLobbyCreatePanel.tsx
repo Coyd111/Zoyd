@@ -356,7 +356,7 @@ export const BrLobbyCreatePanel: React.FC<{ onCreated?: (lobbyId: string) => voi
         <div>
           <div className="flex items-center justify-between mb-2">
             <span className="text-[10px] font-mono text-white/70 uppercase tracking-wider flex items-center gap-1.5">
-              <User className="w-3 h-3" aria-hidden="true" /> Répartition de la cagnotte
+              <User className="w-3 h-3" aria-hidden="true" /> Répartition de la dotation
             </span>
             <span className={`text-[10px] font-mono ${Math.abs(totalSum - 1) < 1e-6 ? 'text-green-400' : 'text-red-400'}`}>
               Total {Math.round(totalSum * 1000) / 10} %
@@ -399,7 +399,7 @@ export const BrLobbyCreatePanel: React.FC<{ onCreated?: (lobbyId: string) => voi
           {payoutError && <p className="text-[10px] text-red-400 mt-2">{payoutError}</p>}
           {!payoutError && (
             <p className="text-[10px] font-mono text-white/50 mt-2">
-              Cagnotte de {formatZC(maxPlayers * entryFee)} si le salon est plein :{' '}
+              Dotation de {formatZC(maxPlayers * entryFee)} si le salon est plein :{' '}
               {formatZC((maxPlayers * entryFee) * (payout.first || 0))} au 1er,{' '}
               {formatZC((maxPlayers * entryFee) * (payout.arbiterRate || 0))} à l'arbitre.
             </p>

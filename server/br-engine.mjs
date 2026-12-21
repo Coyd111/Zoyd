@@ -398,7 +398,7 @@ export const leaveBrLobbyOnServer = async (lobbies, actor, lobbyId) => {
   if (lobby.status !== 'scheduled') {
     throw makeError(
       'LOBBY_CLOSED',
-      'La partie a commence : le pass n\'est plus rembourse (il finance la cagnotte des presents).',
+      'La partie a commence : le pass n\'est plus rembourse (il finance la dotation des presents).',
     );
   }
 

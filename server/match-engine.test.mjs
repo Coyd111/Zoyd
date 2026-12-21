@@ -1075,7 +1075,7 @@ describe('match-engine - confirmation obligatoire des deux equipes', () => {
     const done = await matchEngine.confirmMatchResultOnServer(first.matches, { id: 'b' }, 'M-C');
     await expect(matchEngine.resolveDisputeOnServer(
       done.matches, { id: 'root' }, 'M-C', 'trop tard', { action: 'refund' },
-    )).rejects.toThrow(/déjà distribués/);
+    )).rejects.toThrow(/déjà distribuées/);
   });
 
   // P3 C1 (audit-3) : la derive de statut. Une action de jeu ordinaire

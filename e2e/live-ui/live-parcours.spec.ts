@@ -153,13 +153,13 @@ test.describe('LIVE — Parcours joueur de bout en bout', () => {
       { nom: 'BR League', chemin: '/br-league', attendu: /BR|LEAGUE/i },
       { nom: 'Messages', chemin: '/chat', attendu: /MESSAGES|CHAT/i },
       { nom: 'Infos CODM', chemin: '/infos', attendu: /INFOS|CODM/i },
-      { nom: 'Gains', chemin: '/earnings', attendu: /FINANCIER|GAINS|CAGNOTTES/i },
+      { nom: 'Gains', chemin: '/earnings', attendu: /FINANCIER|RÉCOMPENSES|DOTATION/i },
       { nom: 'Profil', chemin: '/profil', attendu: /PROFIL|pseudo|AUDIT|PARC/i },
       { nom: 'Parametres', chemin: '/parametres', attendu: /PARAM|PROFIL|NOTIFICATION/i },
       { nom: 'Classements', chemin: '/classements', attendu: /CLASSEMENT|LEADERBOARD|JOUEUR/i },
     ];
     if (match?.id) etapes.push({ nom: 'Detail du match', chemin: `/mj/match/${match.id}`, attendu: /MATCH|ZC|ARBITRE/i });
-    if (tournament?.id) etapes.push({ nom: 'Detail du tournoi', chemin: `/mj/tournois/${tournament.id}`, attendu: /TOURNOI|BRACKET|CAGNOTTE/i });
+    if (tournament?.id) etapes.push({ nom: 'Detail du tournoi', chemin: `/mj/tournois/${tournament.id}`, attendu: /TOURNOI|BRACKET|DOTATION/i });
     if (lobby?.id) etapes.push({ nom: 'Detail du salon BR', chemin: `/br/${lobby.id}`, attendu: /SALON|ANNULÉ|ISOLATED/i });
     if (season?.id) etapes.push({ nom: 'Detail de la saison BR', chemin: `/br-league/${season.id}`, attendu: /SAISON|BR|LEAGUE|QUALIFICATION/i });
 

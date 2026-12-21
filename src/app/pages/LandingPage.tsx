@@ -83,9 +83,9 @@ const usePublicStats = () => {
 
 const platformCards = [
   {
-    title: 'Wagers Sécurisés',
+    title: 'Matchs Sécurisés',
     description:
-      'Mise sur ton talent en 1VS1 à 5VS5. Un arbitre ZOYD est toujours présent en jeu pour garantir l\'équité. Preuves obligatoires uniquement en cas de litige.',
+      'Prouve ton talent en 1VS1 à 5VS5. Un arbitre ZOYD est toujours présent en jeu pour garantir l\'équité. Preuves obligatoires uniquement en cas de litige.',
     icon: ShieldCheck,
   },
   {
@@ -97,7 +97,7 @@ const platformCards = [
   {
     title: 'Mobile Money Intégré',
     description:
-      'Gère tes dépôts et retire tes gains par Mobile Money (MTN, Moov, Celtiis selon ton pays) directement depuis ton téléphone.',
+      'Gère tes dépôts et retire tes récompenses par Mobile Money (MTN, Moov, Celtiis selon ton pays) directement depuis ton téléphone.',
     icon: Wallet,
   },
   // Hierarchie produit (D6, arbitrage 2026-11-02) : 4e pilier = le second
@@ -118,10 +118,10 @@ const playerJourney = [
   },
   {
     title: 'Le Choix de l\'Arène',
-    body: 'Crée un pari pour prouver ta force, ou rejoins un match en attente d\'arbitre pour travailler.',
+    body: 'Crée un match pour prouver ta force, ou rejoins un match en attente d\'arbitre pour travailler.',
   },
   {
-    title: 'Le Match et les Gains',
+    title: 'Le Match et les Récompenses',
     body: 'Joue ta partie ou spectate-la. À la fin, les deux équipes confirment le résultat, puis le gagnant et l\'arbitre sont payés.',
   },
 ];
@@ -148,8 +148,8 @@ export default function LandingPage() {
   return (
     <div className="min-h-dvh bg-zoyd-black text-white font-ui scanline selection:bg-zoyd-yellow selection:text-black overflow-x-hidden safe-top">
       <SEOHead
-        title="ZOYD — Wagers sécurisés et arbitrage rémunéré sur CODM"
-        description="Wagers sécurisés, arbitrage rémunéré, gains Mobile Money. Créez vos matchs compétitifs sur CODM — la plateforme conçue pour l'Afrique."
+        title="ZOYD — Matchs sécurisés et arbitrage rémunéré sur CODM"
+        description="Matchs sécurisés, arbitrage rémunéré, récompenses Mobile Money. Créez vos matchs compétitifs sur CODM — la plateforme conçue pour l'Afrique."
         path="/"
       />
       <SkipLink />
@@ -196,7 +196,7 @@ export default function LandingPage() {
                 </h1>
 
                 <p className="text-base md:text-xl text-white/70 leading-relaxed max-w-2xl mb-10">
-                  Wagers sécurisés, arbitrage rémunéré, gains Mobile Money, salons Battle Royale. La première plateforme compétitive CODM conçue pour l'Afrique.
+                  Matchs sécurisés, arbitrage rémunéré, récompenses Mobile Money, salons Battle Royale. La première plateforme compétitive CODM conçue pour l'Afrique.
                 </p>
 
                 <div className="flex flex-wrap gap-4 mb-8">
@@ -216,7 +216,7 @@ export default function LandingPage() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 max-w-2xl">
-                  <SignalStrip label="Gains" value="Mobile Money" />
+                  <SignalStrip label="Récompenses" value="Mobile Money" />
                   <SignalStrip label="Sécurité" value="Arbitre en direct" />
                   <SignalStrip label="Classement" value="Elo strict" />
                   <SignalStrip label="Formats" value="1VS1 à 5VS5" />
@@ -242,7 +242,7 @@ export default function LandingPage() {
                           <span className="text-xs font-mono uppercase tracking-widest text-white/75">Match de démo</span>
                         </div>
                         <div className="text-zoyd-yellow text-[10px] font-mono uppercase tracking-widest">
-                          Pari 1v1
+                          Match 1v1
                         </div>
                       </div>
 
@@ -265,7 +265,7 @@ export default function LandingPage() {
 
                       {/* Cagnotte */}
                       <div className="p-4 flex flex-col items-center justify-center gap-1 my-2 relative overflow-hidden">
-                        <span className="text-[10px] font-mono uppercase text-white/70 tracking-widest relative z-10">Cagnotte</span>
+                        <span className="text-[10px] font-mono uppercase text-white/70 tracking-widest relative z-10">Dotation</span>
                         <span className="text-3xl font-display font-black text-zoyd-yellow relative z-10">200 ZC</span>
                       </div>
 
@@ -365,7 +365,7 @@ export default function LandingPage() {
               </p>
               <div className="space-y-3">
                 {[
-                  'Des wagers sur tes pairs, réglés par confirmation des deux équipes',
+                  'Des matchs sur tes pairs, réglés par confirmation des deux équipes',
                   'Des commissions réelles pour l\'arbitrage',
                   'Un écosystème sain et sans triche',
                   'Des opportunités de revenus pour tous',
@@ -391,7 +391,7 @@ export default function LandingPage() {
                     Le Joueur
                   </h3>
                   <p className="text-white/70 leading-relaxed max-w-xl">
-                    Mise sur ton propre talent dans des salons 1VS1 à 5VS5. Monte dans le classement Elo africain et prouve que tu es une légende. ZOYD sécurise ton argent et gère tes gains.
+                    Prouve ton propre talent dans des salons 1VS1 à 5VS5. Monte dans le classement Elo africain et prouve que tu es une légende. ZOYD sécurise ton argent et gère tes récompenses.
                   </p>
                 </div>
                 <div className="flex items-center justify-between pt-8 mt-8">
@@ -493,7 +493,7 @@ export default function LandingPage() {
             </h2>
             <p className="text-white/70 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10">
               Crée ton compte, configure ton profil CODM et retrouve une plateforme pensée pour la competition, la
-              progression et tes gains.
+              progression et tes récompenses.
             </p>
 
             <div className="flex flex-wrap justify-center gap-4">

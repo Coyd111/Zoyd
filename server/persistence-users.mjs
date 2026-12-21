@@ -711,7 +711,7 @@ export const deleteUserAccount = async (userId) => withUserMutex(userId, async (
   if (lockedTotal > 0) {
     throw makeError(
       'ACTIVE_WAGER',
-      'Tu as des wagers en cours. Termine ou annule tes matchs avant de supprimer ton compte.'
+      'Tu as des matchs en cours. Termine ou annule tes matchs avant de supprimer ton compte.'
     );
   }
   // Retraits FedaPay dont le statut est inconnu (`pending_review`) : le

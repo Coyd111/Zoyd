@@ -83,7 +83,7 @@ const BracketHeader: React.FC<{ tournament: Tournament }> = ({ tournament }) => 
 
         <div className="flex items-center gap-8">
           <div className="flex flex-col items-end">
-            <span className="text-[10px] font-mono text-white/70 uppercase tracking-widest">Cagnotte joueurs</span>
+            <span className="text-[10px] font-mono text-white/70 uppercase tracking-widest">Dotation joueurs</span>
             <span className="text-2xl font-display font-black text-zoyd-yellow italic">
               {formatZC(tournament.payout.playerPool)}
             </span>

@@ -30,7 +30,7 @@ export const getPublishCtaState = ({
     };
   }
   return {
-    label: isArbiterCreator ? 'Publier le match' : 'Verrouiller la mise et publier',
+    label: isArbiterCreator ? 'Publier le match' : 'Verrouiller le pass et publier',
     badge: 'Prêt à publier',
   };
 };

@@ -9,7 +9,7 @@ test.describe('Landing Page', () => {
 
   test('displays platform feature cards', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('text=Wagers Sécurisés').first()).toBeVisible();
+    await expect(page.locator('text=Matchs Sécurisés').first()).toBeVisible();
     await expect(page.locator('text=Arbitrage Rémunéré').first()).toBeVisible();
     await expect(page.locator('text=Mobile Money').first()).toBeVisible();
   });

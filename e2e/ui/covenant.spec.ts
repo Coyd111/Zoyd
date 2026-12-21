@@ -56,7 +56,7 @@ test.describe('Serment d’intégrité — bannière + modale 3 écrans, jamais 
     await expect(page.locator('aside').first()).toBeVisible();
 
     // La bannière, avec ses deux portes.
-    const banniere = page.getByText(/Serment d.int.grit. . signer avant de miser/);
+    const banniere = page.getByText(/Serment d.int.grit. . signer avant de jouer/);
     await expect(banniere).toBeVisible();
     await expect(page.getByRole('button', { name: 'Signer' })).toBeVisible();
     await expect(page.getByRole('button', { name: /D.couvrir d.abord/ })).toBeVisible();
@@ -91,13 +91,13 @@ test.describe('Serment d’intégrité — bannière + modale 3 écrans, jamais 
 
     // Le scellement est passe : la modale se ferme et la bannière part.
     await expect(modale).toHaveCount(0);
-    await expect(page.getByText(/Serment d.int.grit. . signer avant de miser/)).toHaveCount(0);
+    await expect(page.getByText(/Serment d.int.grit. . signer avant de jouer/)).toHaveCount(0);
     await expect(page.locator('#main-content')).toBeVisible();
 
     // Recharge : la session hydrate un user scellé — pas de nouvelle porte.
     await page.reload();
     await expect(page.locator('#main-content')).toBeVisible();
-    await expect(page.getByText(/Serment d.int.grit. . signer avant de miser/)).toHaveCount(0);
+    await expect(page.getByText(/Serment d.int.grit. . signer avant de jouer/)).toHaveCount(0);
 
     // Le sceau promis au dernier écran vit sur le profil PROPRE. Regex sur
     // la seule sous-chaine stable (SCEAU D'INT...) : la chaine complete

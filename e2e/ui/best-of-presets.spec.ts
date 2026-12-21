@@ -75,7 +75,7 @@ test.describe('presets BO1/BO3/BO5 - formulaire tournoi', () => {
     await expect(bestOf).toHaveValue('5');
 
     // Helper source unique sous le champ (marqueur du referentiel partage).
-    await expect(page.getByText('Scene wager (DuelX) : BO1, BO3 ou BO5', { exact: false })).toBeVisible();
+    await expect(page.getByText('Scene match (DuelX) : BO1, BO3 ou BO5', { exact: false })).toBeVisible();
   });
 
   test('P5 : la checkbox alternance n existe qu en BO3+ (garde P3)', async ({ page }) => {

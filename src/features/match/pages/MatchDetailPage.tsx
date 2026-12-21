@@ -305,8 +305,8 @@ const MatchDetailPage: React.FC = () => {
   // On ne pretend pas qu'un litige est possible : on dit ce qui est possible.
   const closedRecourseMessage = matchIsClosed
     ? (match?.result
-      ? 'Le score de ce match est validé et les gains sont réglés. Pour contester un arbitrage, contacte le support avec tes preuves : un admin peut réexaminer le résultat.'
-      : 'Ce match est cloture et ses mises ont ete remboursees. Pour tout reclamant, contacte le support.')
+      ? 'Le score de ce match est validé et les récompenses sont réglées. Pour contester un arbitrage, contacte le support avec tes preuves : un admin peut réexaminer le résultat.'
+            : 'Ce match est cloture et ses pass ont ete rembourses. Pour tout reclamant, contacte le support.')
     : undefined;
   const countdown = match?.scheduledAt ? getCountdownDisplay(match.scheduledAt) : null;
   // Fenêtre de confirmation des deux équipes : compte à rebours jusqu'à
@@ -430,7 +430,7 @@ const MatchDetailPage: React.FC = () => {
     try {
       const response = await cancelOwnMatch(match.id);
       applyMatchResponse(response);
-      toast.success('Match annulé. Ta mise a été remboursée intégralement.');
+      toast.success('Match annulé. Ton pass a été remboursé intégralement.');
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'L\'annulation de ce match n\'est plus possible.');
     } finally {
@@ -583,7 +583,7 @@ const MatchDetailPage: React.FC = () => {
         category: disputeCategory,
       });
       applyMatchResponse(response);
-      toast.success('Litige ouvert. Les gains restent bloqués jusqu\u2019à résolution.');
+      toast.success('Litige ouvert. Les récompenses restent bloquées jusqu\u2019à résolution.');
       setDisputeReason('');
       setDisputeEvidence('');
     } catch (error) {
@@ -648,7 +648,7 @@ const MatchDetailPage: React.FC = () => {
       // sont immédiatement reflétés.
       applyMatchResponse(response);
       if (response.settled) {
-        toast.success('Les deux équipes ont confirmé : la cagnotte est versée.');
+        toast.success('Les deux équipes ont confirmé : la dotation est versée.');
         return;
       }
       // `waitingFor` contient des userId et le payload de match n'expose plus
@@ -906,7 +906,7 @@ const MatchDetailPage: React.FC = () => {
           >
             <div className="space-y-5">
               <p className="text-sm text-white/70">
-                Cette action soumet le score et ouvre la fenêtre de confirmation des deux equipes. La cagnotte n'est versee qu'apres leur accord, ou a l'expiration du delai.
+                Cette action soumet le score et ouvre la fenêtre de confirmation des deux equipes. La dotation n'est versee qu'apres leur accord, ou a l'expiration du delai.
               </p>
               <dl className="border border-white/10 bg-black/40 divide-y divide-white/5 text-sm">
                 <div className="flex items-center justify-between px-4 py-3">
@@ -918,7 +918,7 @@ const MatchDetailPage: React.FC = () => {
                   <dd className="font-display font-black text-zoyd-yellow">{winnerLabel}</dd>
                 </div>
                 <div className="flex items-center justify-between px-4 py-3">
-                  <dt className="text-white/75">Cagnotte réelle</dt>
+                  <dt className="text-white/75">Dotation réelle</dt>
                   <dd className="font-display font-black text-white">{formatZC(match.projectedPayouts?.basis ?? pot)}</dd>
                 </div>
                 <div className="flex items-center justify-between px-4 py-3">
@@ -974,7 +974,7 @@ const MatchDetailPage: React.FC = () => {
                   Confirmer ce résultat ?
                 </h3>
                 <p className="text-white/60 text-sm">
-                  Ta confirmation est définitive : des que l&apos;autre équipe a aussi confirmé, la cagnotte est versée. Si le score est faux, ouvre un litige à la place.
+                  Ta confirmation est définitive : des que l&apos;autre équipe a aussi confirmé, la dotation est versée. Si le score est faux, ouvre un litige à la place.
                 </p>
               </div>
             </div>
@@ -1020,7 +1020,7 @@ const MatchDetailPage: React.FC = () => {
                   Ouvrir un litige ?
                 </h3>
                 <p className="text-white/60 text-sm">
-                  Les gains restent bloqués jusqu&apos;a résolution du litige. Assure-toi d&apos;avoir fourni suffisamment de preuves.
+                  Les récompenses restent bloquées jusqu&apos;a résolution du litige. Assure-toi d&apos;avoir fourni suffisamment de preuves.
                 </p>
               </div>
             </div>
@@ -1101,7 +1101,7 @@ const MatchDetailPage: React.FC = () => {
                   Annuler ce match ?
                 </h3>
                 <p className="text-white/60 text-sm">
-                  Personne n&apos;a encore posé de pass à part toi : ta mise te revient intégralement, et le match quitte la liste publique. Cette action est définitive.
+                  Personne n&apos;a encore posé de pass à part toi : ton pass te revient intégralement, et le match quitte la liste publique. Cette action est définitive.
                 </p>
               </div>
             </div>

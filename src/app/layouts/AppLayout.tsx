@@ -85,7 +85,7 @@ const AppLayout = ({ requireAdmin = false, children }: AppLayoutProps) => {
       ) : null}
       {covenantMissing && !showCovenantModal && !covenantDismissed ? (
         <div className="sticky top-0 z-40 flex items-center justify-between gap-3 border-b border-zoyd-yellow/30 bg-zoyd-black/95 px-4 py-2 text-[11px] font-mono uppercase tracking-widest text-white/80">
-          <span>Serment d'intégrité à signer avant de miser</span>
+          <span>Serment d'intégrité à signer avant de jouer</span>
           <span className="flex shrink-0 gap-2">
             <Button
                 variant="primary"

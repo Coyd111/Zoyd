@@ -42,7 +42,7 @@ const GatewayLoading: React.FC = () => (
 
 // Fallback du lazy : squelettes de lignes, famille visuelle du tableau.
 const RowsFallback: React.FC = () => (
-  <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 py-8">
+  <div className="max-w-375 mx-auto px-4 sm:px-6 md:px-8 py-8">
     <div className="space-y-2">
       {[1, 2, 3, 4, 5].map((i) => (
         <Skeleton key={i} className="h-16 bg-white/5" />

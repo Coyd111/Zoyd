@@ -435,7 +435,7 @@ const AdminDashboardPage: React.FC = () => {
           nom="duel-operateurs"
           className="absolute inset-0 w-full h-full object-cover opacity-10 mix-blend-overlay grayscale pointer-events-none"
         />
-        <div className="relative z-10 max-w-[1500px] mx-auto px-4 sm:px-4 md:px-8 py-10">
+        <div className="relative z-10 max-w-375 mx-auto px-4 sm:px-4 md:px-8 py-10">
           <div className="flex flex-col 2xl:flex-row 2xl:items-end 2xl:justify-between gap-8">
             <div className="min-w-0">
               <div className="flex items-center gap-4 mb-2">
@@ -454,7 +454,7 @@ const AdminDashboardPage: React.FC = () => {
           </div>
         </div>
       </header>
-      <main className="max-w-[1500px] mx-auto px-4 sm:px-4 md:px-8 py-8 md:py-12 relative z-10">
+      <main className="max-w-375 mx-auto px-4 sm:px-4 md:px-8 py-8 md:py-12 relative z-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-12">
           <StatCard icon={<Swords className="w-5 h-5 text-zoyd-blue" aria-hidden="true" />} label="MATCHS OUVERTS" value={adminInsights.operationalMatches.length.toString()} />
           <StatCard icon={<AlertTriangle className="w-5 h-5 text-red-400" aria-hidden="true" />} label="LITIGES OUVERTS" value={adminInsights.openDisputes.length.toString()} />

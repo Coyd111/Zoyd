@@ -114,7 +114,7 @@ const ToastContainer: React.FC = () => {
                   initial={{ scaleX: 1 }}
                   animate={{ scaleX: 0 }}
                   transition={{ duration: toast.duration / 1000, ease: 'linear' }}
-                  className={`absolute bottom-0 left-0 right-0 h-[2px] origin-left ${cfg.text.replace('text-', 'bg-')}`}
+                  className={`absolute bottom-0 left-0 right-0 h-0.5 origin-left ${cfg.text.replace('text-', 'bg-')}`}
                 />
               )}
             </motion.div>

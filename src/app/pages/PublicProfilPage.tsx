@@ -141,7 +141,7 @@ const PublicProfilPage = () => {
   if (!bootstrapReady || (!ownProfile && remoteState === 'loading' && !publicProfile)) {
     return (
       <div className="min-h-dvh bg-zoyd-black text-white flex items-center justify-center">
-        <div className="max-w-[1500px] w-full px-4 py-8 space-y-4">
+        <div className="max-w-375 w-full px-4 py-8 space-y-4">
           <Skeleton className="h-48 w-full bg-white/5" />
           <div className="grid grid-cols-2 gap-4">
             <Skeleton className="h-24 bg-white/5" />

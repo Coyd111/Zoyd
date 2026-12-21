@@ -92,7 +92,7 @@ const ModeSelectionPage: React.FC = () => {
           animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
           className="max-w-4xl mb-8 md:mb-12"
         >
-          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-black uppercase italic tracking-[-0.05em] leading-[0.88] mb-4 md:mb-5">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-black uppercase italic tracking-tighter leading-[0.88] mb-4 md:mb-5">
             Choisis ton
             <br />
             <span className="text-zoyd-yellow">terrain de jeu.</span>
@@ -113,7 +113,7 @@ const ModeSelectionPage: React.FC = () => {
             onClick={handleMJClick}
             className="group text-left h-full"
           >
-            <div className="relative h-full min-h-[350px] sm:min-h-[420px] md:min-h-[520px] overflow-hidden border border-zoyd-blue/20 bg-black hover:border-zoyd-yellow transition-all duration-300 group/card">
+            <div className="relative h-full min-h-87.5 sm:min-h-105 md:min-h-130 overflow-hidden border border-zoyd-blue/20 bg-black hover:border-zoyd-yellow transition-all duration-300 group/card">
               <Illustration
                 nom="duel-operateurs"
                 className="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-luminosity grayscale group-hover/card:scale-105 group-hover/card:grayscale-0 transition-all duration-700"
@@ -138,7 +138,7 @@ const ModeSelectionPage: React.FC = () => {
                     <Swords className="w-5 h-5" />
                     <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em]">Mode ouvert</span>
                   </div>
-                  <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-black uppercase italic tracking-[-0.05em] leading-[0.88] mb-4 md:mb-5">
+                  <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-black uppercase italic tracking-tighter leading-[0.88] mb-4 md:mb-5">
                     Multijoueur
                   </h2>
                   <p className="text-white/75 text-base sm:text-lg leading-relaxed max-w-2xl mb-6 md:mb-8">
@@ -167,7 +167,7 @@ const ModeSelectionPage: React.FC = () => {
             onClick={handleBRClick}
             className="group text-left h-full mt-4 lg:mt-0"
           >
-            <div className="relative h-full min-h-[350px] sm:min-h-[420px] md:min-h-[520px] overflow-hidden border border-zoyd-yellow/20 bg-black/80 hover:border-zoyd-yellow/40 transition-all duration-300 group/br">
+            <div className="relative h-full min-h-87.5 sm:min-h-105 md:min-h-130 overflow-hidden border border-zoyd-yellow/20 bg-black/80 hover:border-zoyd-yellow/40 transition-all duration-300 group/br">
               <Illustration
                 nom="affiche-promo-cod"
                 className="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity grayscale group-hover/br:scale-105 group-hover/br:grayscale-0 transition-all duration-700"
@@ -192,7 +192,7 @@ const ModeSelectionPage: React.FC = () => {
                     <Gamepad2 className="w-5 h-5" />
                     <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em]">Mode ouvert</span>
                   </div>
-                  <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-black uppercase italic tracking-[-0.05em] leading-[0.88] mb-4 md:mb-5">
+                  <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-black uppercase italic tracking-tighter leading-[0.88] mb-4 md:mb-5">
                     Battle Royale
                   </h2>
                   <p className="text-white/75 text-base sm:text-lg leading-relaxed max-w-2xl mb-6 md:mb-8">

@@ -738,7 +738,7 @@ cancelled = true;
                   >
                     <ChevronLeft className="w-4 h-4" /> RETOUR
                   </Button>
-                  <Button type="submit" variant="primary" fullWidth size="lg" className="flex-[2]">
+                  <Button type="submit" variant="primary" fullWidth size="lg" className="flex-2">
                     VERIFIER LA CONFIG <ChevronRight className="w-5 h-5 ml-2" />
                   </Button>
                 </div>

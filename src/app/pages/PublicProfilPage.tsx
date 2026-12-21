@@ -276,7 +276,7 @@ const PublicProfilPage = () => {
       }
       headerActions={
         !ownProfile ? (
-          <div className="flex flex-col gap-2 min-w-[220px]">
+          <div className="flex flex-col gap-2 min-w-55">
             <Button variant="primary" size="sm" onClick={handleAddFriend} disabled={alreadyFriend || blocked || sending} className="touch-target" aria-label={alreadyFriend ? 'Déjà ami' : blocked ? 'Joueur bloqué' : `Ajouter ${publicProfile.pseudo} en ami`}>
               <UserPlus className="w-4 h-4 mr-2" aria-hidden="true" />
               {alreadyFriend ? 'Déjà ami' : blocked ? 'Bloqué' : 'Ajouter en ami'}

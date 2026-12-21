@@ -444,7 +444,7 @@ cancelled = true;
           nom="operateur-lame"
           className="absolute inset-0 w-full h-full object-cover opacity-5 mix-blend-luminosity grayscale pointer-events-none"
         />
-        <div className="w-full max-w-[560px]">
+        <div className="w-full max-w-140">
           <header className="mb-10">
             <div className="flex items-center justify-between mb-8">
               <Link to="/" className="flex items-center gap-2 group">
@@ -534,7 +534,7 @@ cancelled = true;
                   {password && (
                     <div className="mt-2">
                       <div className="flex items-center justify-between">
-                        <div className="flex gap-1 flex-1 max-w-[120px]">
+                        <div className="flex gap-1 flex-1 max-w-30">
                           {[1, 2, 3, 4].map((index) => (
                             <div key={index} className={`h-1 flex-1 rounded-full ${index <= passwordStrength ? 'bg-zoyd-blue' : 'bg-white/5'}`} />
                           ))}

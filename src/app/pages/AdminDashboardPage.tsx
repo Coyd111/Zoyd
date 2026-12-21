@@ -445,7 +445,7 @@ const AdminDashboardPage: React.FC = () => {
               <h1 className="text-3xl md:text-6xl font-display font-black uppercase tracking-tighter italic">Centre de <span className="text-white/70">commandement</span></h1>
               <p className="text-white/70 max-w-2xl mt-2">Vue opérationnelle pour prioriser les litiges, garder un œil sur les files bloquées et agir vite sur les comptes qui dégringolent en score de confiance.</p>
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 min-w-0 2xl:min-w-[650px] 2xl:max-w-[720px]">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 min-w-0 2xl:min-w-162.5 2xl:max-w-180">
               <FocusCard icon={<AlertTriangle className="w-4 h-4 text-red-300" aria-hidden="true" />} label="Litiges" value={adminInsights.openDisputes.length.toString()} detail="A trancher" tone="danger" />
               <FocusCard icon={<Users className="w-4 h-4 text-zoyd-yellow" aria-hidden="true" />} label="Signalements" value={pendingReports.length.toString()} detail="En attente" tone="warning" />
               <FocusCard icon={<Swords className="w-4 h-4 text-green-400" aria-hidden="true" />} label="Salon live" value={matchQueues.live.length.toString()} detail="En cours" tone="success" />

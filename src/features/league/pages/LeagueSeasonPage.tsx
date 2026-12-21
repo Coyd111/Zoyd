@@ -442,7 +442,7 @@ const LeagueSeasonPage = () => {
 
         {myStanding && (
           <div className="border border-zoyd-yellow/20 bg-zoyd-yellow/5 px-4 py-3 mb-6 flex items-center gap-4">
-            <Medal className="w-5 h-5 text-zoyd-yellow flex-shrink-0" />
+            <Medal className="w-5 h-5 text-zoyd-yellow shrink-0" />
             <div className="text-sm text-white">
               Tu es <span className="font-bold text-zoyd-yellow">#{season.standings.indexOf(myStanding) + 1}</span> avec{' '}
               <span className="font-bold text-white">{myStanding.totalPoints} points</span>
@@ -523,7 +523,7 @@ const LeagueSeasonPage = () => {
                             <tr
                               key={result.userId || result.pseudo || index}
                               className={`border-b border-white/5 ${
-                                index === 0 ? 'bg-zoyd-yellow/5' : index < 3 ? 'bg-white/[0.02]' : ''
+                                index === 0 ? 'bg-zoyd-yellow/5' : index < 3 ? 'bg-white/2' : ''
                               }`}
                             >
                               <td className="px-4 py-3">

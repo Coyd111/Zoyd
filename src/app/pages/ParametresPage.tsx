@@ -312,8 +312,8 @@ if (form.phone && !isAnySupportedPhone(form.phone)) {
           nom="arme-bleue"
           className="absolute inset-0 w-full h-full object-cover opacity-10 mix-blend-overlay grayscale pointer-events-none"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-zoyd-black via-zoyd-black/60 to-transparent pointer-events-none" />
-        <div className="relative z-10 max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 pb-12">
+        <div className="absolute inset-0 bg-linear-to-t from-zoyd-black via-zoyd-black/60 to-transparent pointer-events-none" />
+        <div className="relative z-10 max-w-375 mx-auto px-4 sm:px-6 md:px-8 pb-12">
           <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-7xl font-display font-black uppercase tracking-tighter italic leading-none">
             Paramètres
           </h1>
@@ -323,7 +323,7 @@ if (form.phone && !isAnySupportedPhone(form.phone)) {
         </div>
       </header>
 
-      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-12 grid grid-cols-1 lg:grid-cols-4 gap-8 relative z-10">
+      <div className="max-w-375 mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-12 grid grid-cols-1 lg:grid-cols-4 gap-8 relative z-10">
         <div className="lg:col-span-1 space-y-2">
           <nav className="space-y-2" role="tablist" aria-label="Paramètres" aria-orientation="vertical">
             {tabs.map((tab, index) => {
@@ -451,7 +451,7 @@ if (form.phone && !isAnySupportedPhone(form.phone)) {
                         Affiche un pseudo different quand tu veux jouer ou streamer plus discretement.
                       </div>
                     </div>
-                    <label className="flex items-center gap-3 cursor-pointer touch-target min-h-[44px]">
+                    <label className="flex items-center gap-3 cursor-pointer touch-target min-h-11">
                       <input
                         type="checkbox"
                         checked={form.streamerMode}
@@ -1062,8 +1062,8 @@ const NotificationRow = React.memo(({
 }) => {
   const id = `notif-${label.toLowerCase().replace(/\s+/g, '-')}`;
   return (
-    <div className="hud-panel p-4 min-h-[44px] bg-zoyd-surface/20 flex items-center justify-between gap-4">
-      <label htmlFor={id} className="flex-1 cursor-pointer min-h-[44px] flex flex-col justify-center">
+    <div className="hud-panel p-4 min-h-11 bg-zoyd-surface/20 flex items-center justify-between gap-4">
+      <label htmlFor={id} className="flex-1 cursor-pointer min-h-11 flex flex-col justify-center">
         <div className="font-display font-black text-white text-sm uppercase italic">{label}</div>
         <div className="text-[10px] font-mono text-white/70 mt-1">{desc}</div>
       </label>

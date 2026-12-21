@@ -246,7 +246,7 @@ const FriendsWidget: React.FC = () => {
                 animate={false}
                             onClick={() => { removeFriend(friend.id); setConfirmRemoveId(null); }}
                             aria-label={`Confirmer la suppression de ${friend.pseudo} des amis`}
-                            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[10px] font-mono font-black uppercase tracking-wider text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-full transition-colors"
+                            className="min-w-11 min-h-11 flex items-center justify-center text-[10px] font-mono font-black uppercase tracking-wider text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-full transition-colors"
                           >
                             Oui
                           </Button>
@@ -255,7 +255,7 @@ const FriendsWidget: React.FC = () => {
                 animate={false}
                             onClick={() => setConfirmRemoveId(null)}
                             aria-label={`Garder ${friend.pseudo} en ami`}
-                            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[10px] font-mono font-black uppercase tracking-wider text-white/60 hover:text-white transition-colors rounded-full"
+                            className="min-w-11 min-h-11 flex items-center justify-center text-[10px] font-mono font-black uppercase tracking-wider text-white/60 hover:text-white transition-colors rounded-full"
                           >
                             Non
                           </Button>

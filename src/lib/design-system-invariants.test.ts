@@ -9,7 +9,7 @@ import { resolve } from 'node:path';
  * -------------------------
  * Le design system n est utile que si ses garanties sont INVIOLABLES.
  * Une garantie posee dans un commentaire (« toutes les tailles gardent
- * min-h-[44px] ») n est qu une intention : le jour ou quelqu un
+ * min-h-11 ») n est qu une intention : le jour ou quelqu un
  * touche au composant, personne ne le voit.
  *
  * Ces tests lisent la SOURCE du composant : ils sont donc verifiables
@@ -22,17 +22,18 @@ describe('Design system - invariants', () => {
     const button = source('src/app/components/ui/Button.tsx');
     // La cible tactile est dans la base cva : elle s applique donc a
     // toutes les variantes ET a toutes les tailles.
-    expect(button).toMatch(/min-h-\[44px\]/);
+    expect(button).toMatch(/min-h-11/);
     // Et elle ne doit pas etre neutralisee par une taille.
     const tailles = button.match(/^\s{8}(sm|md|lg|xl):\s*'([^']*)'/gm) || [];
     expect(tailles.length).toBeGreaterThanOrEqual(4);
     for (const ligne of tailles) {
-      // Une taille peut REDIRE la cible (min-h-[44px]) : ce qui est
+      // Une taille peut REDIRE la cible (min-h-11) : ce qui est
       // interdit, c est de la REDUIRE.
-      const trouve = ligne.match(/min-h-\[(\d+)px\]/);
+      const trouve = ligne.match(/min-h-\[(\d+)px\]|min-h-(\d+)/);
       if (!trouve) continue;
+      const px = trouve[1] ? Number(trouve[1]) : Number(trouve[2]) * 4;
       expect(
-        Number(trouve[1]),
+        px,
         `la taille ${ligne.trim()} ne peut pas reduire la cible tactile`,
       ).toBeGreaterThanOrEqual(44);
     }
@@ -68,10 +69,11 @@ describe('Design system - invariants', () => {
     const tailles = button.match(/^\s{8}(\w+):\s*'([^']*)'/gm) || [];
     for (const ligne of tailles) {
       const nom = /^\s{8}(\w+):/.exec(ligne)?.[1];
-      const trouve = ligne.match(/min-h-\[(\d+)px\]/);
+      const trouve = ligne.match(/min-h-\[(\d+)px\]|min-h-(\d+)/);
       if (!trouve) continue;
       if (nom === 'link') continue;
-      expect(Number(trouve[1]), `la taille ${nom} garde la cible tactile`).toBeGreaterThanOrEqual(44);
+      const px = trouve[1] ? Number(trouve[1]) : Number(trouve[2]) * 4;
+      expect(px, `la taille ${nom} garde la cible tactile`).toBeGreaterThanOrEqual(44);
     }
     expect(button).toMatch(/link: 'px-0 py-0 min-h-0'/);
   });

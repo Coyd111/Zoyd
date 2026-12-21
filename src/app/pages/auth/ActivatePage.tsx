@@ -159,7 +159,7 @@ const ActivatePage: React.FC = () => {
               <Button
                 variant="ghost"
                 size="link"
-                animate={false} type="button" onClick={() => navigate('/auth/login')} className="text-zoyd-yellow hover:text-white underline min-h-[44px] inline-flex items-center px-2">
+                animate={false} type="button" onClick={() => navigate('/auth/login')} className="text-zoyd-yellow hover:text-white underline min-h-11 inline-flex items-center px-2">
                 Aller à la connexion
               </Button>
             </p>

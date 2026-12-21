@@ -163,8 +163,8 @@ cancelled = true;
           />
         </motion.div>
 
-        <div className="absolute inset-0 bg-gradient-to-t from-zoyd-black via-zoyd-black/60 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-zoyd-black/40 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-zoyd-black via-zoyd-black/60 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-zoyd-black/40 to-transparent" />
 
         <div className="absolute top-8 right-8 z-10">
           <div className="flex items-center gap-2 px-3 py-1.5 bg-black/40 backdrop-blur-sm border border-white/10">
@@ -289,7 +289,7 @@ cancelled = true;
             <div className="flex justify-end">
               <Link
                 to="/auth/forgot"
-                className="inline-flex items-center min-h-[44px] text-xs text-white/60 hover:text-zoyd-yellow transition-colors touch-target py-2"
+                className="inline-flex items-center min-h-11 text-xs text-white/60 hover:text-zoyd-yellow transition-colors touch-target py-2"
               >
                 Mot de passe oublié ?
               </Link>
@@ -335,7 +335,7 @@ cancelled = true;
           <footer className="mt-12 text-center border-t border-white/5 pt-8">
             <p className="text-white/70 text-[11px] font-mono uppercase tracking-widest">
               Pas encore de compte ?{' '}
-              <Link to="/auth/register" className="text-zoyd-yellow hover:text-white transition-colors font-black italic ml-2 inline-flex items-center min-h-[44px]">
+              <Link to="/auth/register" className="text-zoyd-yellow hover:text-white transition-colors font-black italic ml-2 inline-flex items-center min-h-11">
                 CRÉER MON COMPTE
               </Link>
             </p>

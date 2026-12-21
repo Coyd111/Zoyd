@@ -394,7 +394,7 @@ cancelled = true;
           />
         </motion.div>
 
-        <div className="absolute inset-0 bg-gradient-to-t from-zoyd-black via-zoyd-black/60 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-zoyd-black via-zoyd-black/60 to-transparent" />
 
         <div className="absolute top-8 left-8 z-10">
           <div className="flex items-center gap-2 px-3 py-1.5 bg-black/40 backdrop-blur-sm border border-white/10">
@@ -605,7 +605,7 @@ cancelled = true;
                           type="button"
                           onClick={() => setSelectedDevice(device.id)}
                           aria-label={`Appareil: ${device.label}`}
-                          className={`p-4 min-h-[44px] border transition-all flex flex-col items-center gap-2 ${
+                          className={`p-4 min-h-11 border transition-all flex flex-col items-center gap-2 ${
                             selectedDevice === device.id
                               ? 'bg-white text-black border-white'
                               : 'bg-zoyd-surface/20 border-white/5 text-white/70 hover:border-white/20'
@@ -635,7 +635,7 @@ cancelled = true;
                           type="button"
                           onClick={() => setValue('controllerType', option.id)}
                           aria-label={`Contrôle: ${option.label}`}
-                          className={`p-4 min-h-[44px] border text-left transition-all ${
+                          className={`p-4 min-h-11 border text-left transition-all ${
                             selectedController === option.id
                               ? 'bg-white text-black border-white'
                               : 'bg-zoyd-surface/20 border-white/5 text-white/70 hover:border-white/20'
@@ -734,7 +734,7 @@ cancelled = true;
                       setCurrentStep(1);
                     }}
                     aria-label="Retour à l'étape précédente"
-                    className="flex-1 min-h-[44px] border border-white/10 py-5 font-display font-black text-[10px] tracking-widest uppercase opacity-40 hover:opacity-100 flex items-center justify-center gap-2 transition-all"
+                    className="flex-1 min-h-11 border border-white/10 py-5 font-display font-black text-[10px] tracking-widest uppercase opacity-40 hover:opacity-100 flex items-center justify-center gap-2 transition-all"
                   >
                     <ChevronLeft className="w-4 h-4" /> RETOUR
                   </Button>
@@ -838,7 +838,7 @@ cancelled = true;
                       setCurrentStep(2);
                     }}
                     aria-label="Retour aux réglages"
-                    className="flex-1 min-h-[44px] border border-white/10 py-5 font-display font-black text-[10px] tracking-widest uppercase opacity-40 hover:opacity-100 flex items-center justify-center gap-2 transition-all"
+                    className="flex-1 min-h-11 border border-white/10 py-5 font-display font-black text-[10px] tracking-widest uppercase opacity-40 hover:opacity-100 flex items-center justify-center gap-2 transition-all"
                   >
                     RÉGLAGES
                   </Button>
@@ -898,7 +898,7 @@ cancelled = true;
           <footer className="mt-12 text-center border-t border-white/5 pt-8">
             <p className="text-white/70 text-[11px] font-mono uppercase tracking-widest">
               Déjà membre ?{' '}
-              <Link to="/auth/login" className="text-zoyd-yellow hover:text-white transition-colors font-black italic ml-2 inline-flex items-center min-h-[44px]">
+              <Link to="/auth/login" className="text-zoyd-yellow hover:text-white transition-colors font-black italic ml-2 inline-flex items-center min-h-11">
                 ME CONNECTER
               </Link>
             </p>

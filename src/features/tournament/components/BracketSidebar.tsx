@@ -83,7 +83,7 @@ const BracketSidebar: React.FC<BracketSidebarProps> = ({
             {tournament.entries.length} / {tournament.maxEntries} {participantSlotLabel}
           </div>
         </div>
-        <div className="space-y-3 max-h-[420px] overflow-auto pr-1">
+        <div className="space-y-3 max-h-105 overflow-auto pr-1">
           {tournament.entries.map((entry) => (
             <div
               key={entry.id}

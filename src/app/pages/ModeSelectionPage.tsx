@@ -75,7 +75,7 @@ const ModeSelectionPage: React.FC = () => {
       />
       <div className="fixed inset-0 tactical-grid opacity-10 pointer-events-none" />
 
-      <div id="mode-sélection" className="relative max-w-[1500px] mx-auto px-5 md:px-8 py-8 md:py-14 safe-bottom">
+      <div id="mode-sélection" className="relative max-w-375 mx-auto px-5 md:px-8 py-8 md:py-14 safe-bottom">
         <div className="flex items-center justify-between gap-4 mb-12">
           <Link
             to="/"

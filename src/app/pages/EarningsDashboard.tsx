@@ -268,7 +268,7 @@ const EarningsDashboard: React.FC = () => {
                   </p>
                   <Link
                     to="/mode"
-                    className="mt-5 inline-flex min-h-[44px] items-center justify-center bg-zoyd-yellow px-5 text-black font-display font-black text-[10px] uppercase italic tracking-[0.2em] hover:bg-white transition-colors"
+                    className="mt-5 inline-flex min-h-11 items-center justify-center bg-zoyd-yellow px-5 text-black font-display font-black text-[10px] uppercase italic tracking-[0.2em] hover:bg-white transition-colors"
                   >
                     Trouver un match
                   </Link>

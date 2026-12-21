@@ -138,7 +138,7 @@ export const NotificationDropdown: React.FC = () => {
             </div>
 
             {/* LIST */}
-            <div className="max-h-[420px] overflow-y-auto">
+            <div className="max-h-105 overflow-y-auto">
               {notificationPermission !== 'granted' ? (
                 <div className="px-4 py-3 border-b border-white/5 bg-zoyd-blue/5">
                   <Button variant="ghost"

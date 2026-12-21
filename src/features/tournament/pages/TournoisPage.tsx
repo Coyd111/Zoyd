@@ -99,7 +99,7 @@ const TournoisPage: React.FC = () => {
     return (
       <div className="min-h-dvh bg-zoyd-black text-white scanline font-ui pb-20 safe-top">
         <div className="fixed inset-0 tactical-grid opacity-10 pointer-events-none" />
-        <div className="max-w-[1500px] mx-auto px-4 md:px-8 py-12 md:py-24 relative z-10">
+        <div className="max-w-375 mx-auto px-4 md:px-8 py-12 md:py-24 relative z-10">
           <div className="border border-white/10 bg-zoyd-surface/20 px-6 py-5 text-sm text-white/60">
             Chargement du circuit tournoi...
           </div>
@@ -118,7 +118,7 @@ const TournoisPage: React.FC = () => {
       <div className="fixed inset-0 tactical-grid opacity-10 pointer-events-none" />
 
       <header className="relative border-b border-white/5 bg-zoyd-surface/40 pt-16">
-        <div className="max-w-[1500px] mx-auto px-4 md:px-8 pb-10 md:pb-20 flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 md:gap-12">
+        <div className="max-w-375 mx-auto px-4 md:px-8 pb-10 md:pb-20 flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 md:gap-12">
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 mb-4 md:mb-6">
               <div className="w-8 h-8 md:w-10 md:h-10 border border-zoyd-yellow flex items-center justify-center text-zoyd-yellow">
@@ -139,7 +139,7 @@ const TournoisPage: React.FC = () => {
             <div className="mt-4 md:mt-6">
               <Link
                 to="/mj/tournois/creer"
-                className="inline-flex items-center justify-center min-h-[44px] w-full sm:w-auto gap-3 bg-zoyd-yellow text-black px-4 sm:px-6 py-3 sm:py-4 font-display font-black uppercase tracking-widest text-xs italic hover:bg-white transition-colors"
+                className="inline-flex items-center justify-center min-h-11 w-full sm:w-auto gap-3 bg-zoyd-yellow text-black px-4 sm:px-6 py-3 sm:py-4 font-display font-black uppercase tracking-widest text-xs italic hover:bg-white transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 Créer un tournoi
@@ -156,7 +156,7 @@ const TournoisPage: React.FC = () => {
         </div>
       </header>
 
-      <main className="max-w-[1500px] mx-auto px-4 md:px-8 py-8 md:py-16 relative z-10">
+      <main className="max-w-375 mx-auto px-4 md:px-8 py-8 md:py-16 relative z-10">
         {loadError ? (
           <div className="mb-8 border border-red-400/20 bg-red-400/5 px-5 py-4 text-sm text-red-200">
             {loadError}
@@ -175,21 +175,21 @@ const TournoisPage: React.FC = () => {
                 <TabsTrigger
                   value="upcoming"
                   aria-label="Tournois à rejoindre"
-                  className="flex-1 sm:flex-none px-2 sm:px-6 md:px-8 py-3.5 min-h-[44px] text-[12px] md:text-[10px] font-display font-black uppercase tracking-[0.1em] md:tracking-[0.15em] italic data-[state=active]:bg-white data-[state=active]:text-black transition-all rounded-none"
+                  className="flex-1 sm:flex-none px-2 sm:px-6 md:px-8 py-3.5 min-h-11 text-[12px] md:text-[10px] font-display font-black uppercase tracking-[0.1em] md:tracking-[0.15em] italic data-[state=active]:bg-white data-[state=active]:text-black transition-all rounded-none"
                 >
                   A rejoindre
                 </TabsTrigger>
                 <TabsTrigger
                   value="live"
                   aria-label="Tournois en cours"
-                  className="flex-1 sm:flex-none px-2 sm:px-6 md:px-8 py-3.5 min-h-[44px] text-[12px] md:text-[10px] font-display font-black uppercase tracking-[0.1em] md:tracking-[0.15em] italic text-white/60 data-[state=active]:bg-zoyd-blue data-[state=active]:text-black transition-all rounded-none"
+                  className="flex-1 sm:flex-none px-2 sm:px-6 md:px-8 py-3.5 min-h-11 text-[12px] md:text-[10px] font-display font-black uppercase tracking-[0.1em] md:tracking-[0.15em] italic text-white/60 data-[state=active]:bg-zoyd-blue data-[state=active]:text-black transition-all rounded-none"
                 >
                   En cours
                 </TabsTrigger>
                 <TabsTrigger
                   value="history"
                   aria-label="Historique des tournois terminés"
-                  className="flex-1 sm:flex-none px-2 sm:px-6 md:px-8 py-3.5 min-h-[44px] text-[12px] md:text-[10px] font-display font-black uppercase tracking-[0.1em] md:tracking-[0.15em] italic text-white/60 data-[state=active]:bg-zoyd-surface data-[state=active]:text-white transition-all rounded-none"
+                  className="flex-1 sm:flex-none px-2 sm:px-6 md:px-8 py-3.5 min-h-11 text-[12px] md:text-[10px] font-display font-black uppercase tracking-[0.1em] md:tracking-[0.15em] italic text-white/60 data-[state=active]:bg-zoyd-surface data-[state=active]:text-white transition-all rounded-none"
                 >
                   Terminés
                 </TabsTrigger>
@@ -218,7 +218,7 @@ const TournoisPage: React.FC = () => {
                 animate={false}
                   key={format}
                   onClick={() => setFilters({ format: format === 'TOUS' ? 'all' : format })}
-                  className={`px-4 sm:px-5 py-3 sm:py-3.5 min-h-[44px] text-[12px] sm:text-[10px] font-display font-black tracking-widest uppercase italic transition-all border ${
+                  className={`px-4 sm:px-5 py-3 sm:py-3.5 min-h-11 text-[12px] sm:text-[10px] font-display font-black tracking-widest uppercase italic transition-all border ${
                     (format === 'TOUS' && (!filters.format || filters.format === 'all')) || filters.format === format
                       ? 'bg-white text-black border-white'
                       : 'bg-black text-white/70 border-white/5 hover:border-white/20'

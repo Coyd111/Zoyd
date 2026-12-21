@@ -193,9 +193,9 @@ const LeaksPage: React.FC = () => {
             nom="operatrice-studio"
             className="absolute inset-0 w-full h-full object-cover opacity-10 mix-blend-overlay grayscale pointer-events-none"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-zoyd-black via-zoyd-black/60 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-zoyd-black via-zoyd-black/60 to-transparent" />
         </div>
-        <div className="relative z-10 max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 pb-12">
+        <div className="relative z-10 max-w-375 mx-auto px-4 sm:px-6 md:px-8 pb-12">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 border border-zoyd-yellow flex items-center justify-center text-zoyd-yellow">
               <Newspaper className="w-5 h-5" />
@@ -222,13 +222,13 @@ const LeaksPage: React.FC = () => {
         </div>
       </header>
 
-      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-12 relative z-10">
+      <div className="max-w-375 mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-12 relative z-10">
 
         {/* Live Data Tabs */}
         <div className="mb-12 border border-white/10 bg-zoyd-surface/30">
           <div className="relative">
-            <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-zoyd-black to-transparent z-10" />
-            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-zoyd-black to-transparent z-10" />
+            <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-6 bg-linear-to-r from-zoyd-black to-transparent z-10" />
+            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-6 bg-linear-to-l from-zoyd-black to-transparent z-10" />
             <div className="flex border-b border-white/5 overflow-x-auto scrollbar-hide">
               {([
                 { id: 'bundles' as LiveTab, label: 'BOUTIQUE CODM', icon: ShoppingBag, badge: bundles.length > 0 ? bundles.length : undefined },
@@ -371,8 +371,8 @@ const LeaksPage: React.FC = () => {
                 </div>
               </div>
               <div className="relative">
-                <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-zoyd-black to-transparent z-10" />
-                <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-zoyd-black to-transparent z-10" />
+                <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-6 bg-linear-to-r from-zoyd-black to-transparent z-10" />
+                <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-6 bg-linear-to-l from-zoyd-black to-transparent z-10" />
                 <div className="flex flex-nowrap gap-1.5 mb-6 overflow-x-auto scrollbar-hide pb-2">
                   {WEAPON_CATEGORIES.map((cat) => (
                     <Button
@@ -406,7 +406,7 @@ const LeaksPage: React.FC = () => {
 
         {/* Category Filters */}
         <div role="tablist" aria-label="Catégories" className="relative mb-12 border-b border-white/5 pb-4">
-          <div className="pointer-events-none absolute left-0 top-0 bottom-4 w-12 bg-gradient-to-r from-zoyd-black to-transparent pointer-events-none z-10" />
+          <div className="pointer-events-none absolute left-0 top-0 bottom-4 w-12 bg-linear-to-r from-zoyd-black to-transparent pointer-events-none z-10" />
           <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-2">
             {categories.map((cat) => {
               const Icon = cat.icon;
@@ -422,7 +422,7 @@ const LeaksPage: React.FC = () => {
               );
             })}
           </div>
-          <div className="absolute right-0 top-0 bottom-4 w-12 bg-gradient-to-l from-zoyd-black to-transparent pointer-events-none md:hidden" />
+          <div className="absolute right-0 top-0 bottom-4 w-12 bg-linear-to-l from-zoyd-black to-transparent pointer-events-none md:hidden" />
         </div>
 
         {/* Featured Article */}
@@ -438,11 +438,11 @@ const LeaksPage: React.FC = () => {
                 {imageUne && !imgErrors.has('featured') ? (
                   <>
                     <img src={imageUne} alt={featured.titre} onError={() => markImgError('featured')} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                    <div className="absolute inset-0 bg-gradient-to-r from-zoyd-black/60 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-linear-to-r from-zoyd-black/60 via-transparent to-transparent" />
                   </>
                 ) : (
                   <>
-                    <div className="absolute inset-0 bg-gradient-to-br from-zoyd-yellow/10 via-transparent to-zoyd-blue/10" />
+                    <div className="absolute inset-0 bg-linear-to-br from-zoyd-yellow/10 via-transparent to-zoyd-blue/10" />
                     <div className="relative z-10 text-center p-8">
                       <div className="w-20 h-20 border-2 border-zoyd-yellow/40 mx-auto mb-4 flex items-center justify-center">
                         <Gamepad2 className="w-10 h-10 text-zoyd-yellow" />
@@ -493,11 +493,11 @@ const LeaksPage: React.FC = () => {
                   {image && !imgErrors.has('article-' + article.id) ? (
                     <>
                       <img src={image} alt={article.titre} onError={() => markImgError('article-' + article.id)} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-zoyd-black/70 via-transparent to-transparent" />
+                      <div className="absolute inset-0 bg-linear-to-t from-zoyd-black/70 via-transparent to-transparent" />
                     </>
                   ) : (
                     <>
-                      <div className="absolute inset-0 bg-gradient-to-br from-white/[0.02] via-transparent to-white/[0.02]" />
+                      <div className="absolute inset-0 bg-linear-to-br from-white/[0.02] via-transparent to-white/[0.02]" />
                       <div className="relative z-10 flex items-center justify-center w-16 h-16 border border-white/10 group-hover:border-zoyd-yellow/30 transition-colors">
                         {article.categorie === 'saison' && <Zap className="w-7 h-7 text-white/60 group-hover:text-zoyd-yellow/60 transition-colors" />}
                         {article.categorie === 'armes' && <Swords className="w-7 h-7 text-white/60 group-hover:text-red-400/80 transition-colors" />}

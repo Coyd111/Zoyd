@@ -40,7 +40,7 @@ const Input = ({ className, type, label, error, helperText, ref, id: idProp, ...
         id={inputId}
         type={type}
         className={cn(
-          'flex w-full border-0 border-b border-white/20 bg-transparent py-3 min-h-[44px] text-base text-white rounded-none',
+          'flex w-full border-0 border-b border-white/20 bg-transparent py-3 min-h-11 text-base text-white rounded-none',
           'placeholder:text-white/60',
           'focus:border-zoyd-yellow',
           'disabled:cursor-not-allowed disabled:opacity-50',

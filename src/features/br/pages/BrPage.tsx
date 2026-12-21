@@ -217,7 +217,7 @@ const BrPage: React.FC = () => {
         path="/br"
       />
 
-      <div className="max-w-[1500px] mx-auto">
+      <div className="max-w-375 mx-auto">
         <header className="mb-8">
           <div className="flex items-center gap-2 text-[10px] font-mono text-zoyd-yellow uppercase tracking-[0.3em] mb-2">
             <Trophy className="w-3.5 h-3.5" aria-hidden="true" />

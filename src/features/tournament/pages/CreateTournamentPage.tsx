@@ -236,7 +236,7 @@ const CreateTournamentPage: React.FC = () => {
       <SEOHead title="Créer un tournoi — ZOYD" description="Crée un tournoi avec brackets automatiques." path="/mj/tournois/creer" noindex />
       <div className="fixed inset-0 tactical-grid opacity-10 pointer-events-none" />
 
-      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 py-8 relative z-10">
+      <div className="max-w-375 mx-auto px-4 sm:px-6 py-8 relative z-10">
         <div className="flex items-center justify-between gap-4 mb-10">
           <Link
             to="/mj/tournois"
@@ -256,7 +256,7 @@ const CreateTournamentPage: React.FC = () => {
               nom="arme-bleue"
               className="w-full h-full object-cover opacity-20 mix-blend-luminosity grayscale pointer-events-none"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-zoyd-black via-zoyd-black/80 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-r from-zoyd-black via-zoyd-black/80 to-transparent" />
             <div className="absolute inset-0 tactical-grid opacity-10" />
           </div>
           <div className="relative z-10">
@@ -404,7 +404,7 @@ const CreateTournamentPage: React.FC = () => {
                   <label htmlFor="map-pool" className="text-[10px] font-mono font-black text-zoyd-blue tracking-widest uppercase mb-3 block">
                     Cartes au programme
                   </label>
-                  <div id="map-pool" role="group" aria-label="Sélection des cartes" className="max-h-[300px] overflow-y-auto pr-1 scrollbar-hide grid grid-cols-2 md:grid-cols-4 gap-2">
+                  <div id="map-pool" role="group" aria-label="Sélection des cartes" className="max-h-75 overflow-y-auto pr-1 scrollbar-hide grid grid-cols-2 md:grid-cols-4 gap-2">
                     {MJ_MAP_POOL.map((map) => {
                       const selected = selectedMapPool.includes(map);
                       return (
@@ -418,7 +418,7 @@ const CreateTournamentPage: React.FC = () => {
                           aria-checked={selected}
                           aria-label={`Carte ${map}`}
                           onClick={() => toggleMap(map)}
-                          className={`min-h-[44px] p-3 border text-xs font-display font-black italic uppercase transition-all focus:ring-2 focus:ring-zoyd-blue focus:ring-offset-2 focus:ring-offset-zoyd-black ${
+                          className={`min-h-11 p-3 border text-xs font-display font-black italic uppercase transition-all focus:ring-2 focus:ring-zoyd-blue focus:ring-offset-2 focus:ring-offset-zoyd-black ${
                             selected
                               ? 'bg-white text-black border-white'
                               : 'border-white/5 hover:border-white/20 text-white/70'
@@ -500,7 +500,7 @@ const CreateTournamentPage: React.FC = () => {
                           type="button"
                           onClick={() => setValue('bestOf', preset)}
                           aria-label={`BO${preset} — au meilleur de ${preset}`}
-                          className={`min-h-[44px] inline-flex items-center px-3 border text-[11px] font-display font-black italic uppercase tracking-widest transition-colors ${
+                          className={`min-h-11 inline-flex items-center px-3 border text-[11px] font-display font-black italic uppercase tracking-widest transition-colors ${
                             selectedBestOf === preset
                               ? 'border-white bg-white/10 text-white'
                               : 'border-white/10 text-white/70 hover:border-white/30 hover:text-white/70'
@@ -524,7 +524,7 @@ const CreateTournamentPage: React.FC = () => {
                 {showPicksAlternance ? (
                   <div>
                     <label htmlFor="picks-alternance" className="flex items-center gap-4 cursor-pointer group mt-8">
-                      <div className="min-w-[44px] min-h-[44px] w-11 h-11 border-2 border-white/20 flex items-center justify-center group-hover:border-zoyd-blue transition-colors">
+                      <div className="min-w-11 min-h-11 w-11 h-11 border-2 border-white/20 flex items-center justify-center group-hover:border-zoyd-blue transition-colors">
                         <input
                           id="picks-alternance"
                           type="checkbox"
@@ -544,7 +544,7 @@ const CreateTournamentPage: React.FC = () => {
                 ) : null}
 
                 <label htmlFor="melee-allowed" className="flex items-center gap-4 cursor-pointer group">
-                  <div className="min-w-[44px] min-h-[44px] w-11 h-11 border-2 border-white/20 flex items-center justify-center group-hover:border-zoyd-blue transition-colors">
+                  <div className="min-w-11 min-h-11 w-11 h-11 border-2 border-white/20 flex items-center justify-center group-hover:border-zoyd-blue transition-colors">
                     <input
                       id="melee-allowed"
                       type="checkbox"
@@ -594,7 +594,7 @@ const CreateTournamentPage: React.FC = () => {
                         aria-checked={selectedEntryFee === amount}
                         aria-label={`Frais d'entree ${amount} ZC`}
                         onClick={() => setValue('entryFee', amount)}
-                        className={`min-h-[44px] p-3 border font-display font-black italic text-sm transition-all focus:ring-2 focus:ring-zoyd-blue focus:ring-offset-2 focus:ring-offset-zoyd-black ${
+                        className={`min-h-11 p-3 border font-display font-black italic text-sm transition-all focus:ring-2 focus:ring-zoyd-blue focus:ring-offset-2 focus:ring-offset-zoyd-black ${
                           selectedEntryFee === amount
                             ? 'border-zoyd-yellow bg-zoyd-yellow/10 text-zoyd-yellow'
                             : 'border-white/5 hover:border-zoyd-yellow text-zoyd-yellow'
@@ -622,7 +622,7 @@ const CreateTournamentPage: React.FC = () => {
                         aria-checked={selectedMaxEntries === amount}
                         aria-label={`${amount} places maximum`}
                         onClick={() => setValue('maxEntries', amount)}
-                        className={`min-h-[44px] p-4 border font-display font-black italic text-sm transition-all focus:ring-2 focus:ring-zoyd-blue focus:ring-offset-2 focus:ring-offset-zoyd-black ${
+                        className={`min-h-11 p-4 border font-display font-black italic text-sm transition-all focus:ring-2 focus:ring-zoyd-blue focus:ring-offset-2 focus:ring-offset-zoyd-black ${
                           selectedMaxEntries === amount
                             ? 'bg-white text-black border-white'
                             : 'border-white/10 text-white/70 hover:border-white/30'
@@ -673,7 +673,7 @@ const CreateTournamentPage: React.FC = () => {
                 </div>
 
                 <label htmlFor="reserve-arbiter" className="flex items-center gap-4 cursor-pointer group">
-                  <div className="min-w-[44px] min-h-[44px] w-11 h-11 border-2 border-white/20 flex items-center justify-center group-hover:border-zoyd-blue transition-colors">
+                  <div className="min-w-11 min-h-11 w-11 h-11 border-2 border-white/20 flex items-center justify-center group-hover:border-zoyd-blue transition-colors">
                     <input
                       id="reserve-arbiter"
                       type="checkbox"

@@ -124,8 +124,8 @@ const HubMJPage: React.FC = () => {
             nom="escouade-action"
             className="absolute inset-0 w-full h-full object-cover opacity-10 mix-blend-overlay grayscale pointer-events-none"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-zoyd-black via-zoyd-black/80 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-zoyd-black via-transparent to-zoyd-black/50" />
+          <div className="absolute inset-0 bg-linear-to-t from-zoyd-black via-zoyd-black/80 to-transparent" />
+                    <div className="absolute inset-0 bg-linear-to-r from-zoyd-black via-transparent to-zoyd-black/50" />
         </div>
         <div className="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8 pb-10 md:pb-20 flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 md:gap-12">
           <div className="max-w-3xl">
@@ -259,7 +259,7 @@ className={`px-3 py-3.5 touch-target text-[10px] font-display font-black trackin
               </Button>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full lg:w-[420px]">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full lg:w-105">
               <div className="relative w-full sm:flex-1 sm:min-w-0">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/70" />
                 <input

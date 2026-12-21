@@ -174,10 +174,10 @@ export default function ProfileView({
             nom="portrait-ghost"
             className="absolute inset-0 w-full h-full object-cover opacity-10 mix-blend-overlay grayscale pointer-events-none"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-zoyd-black via-zoyd-black/80 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-zoyd-black via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-r from-zoyd-black via-zoyd-black/80 to-transparent" />
+                    <div className="absolute inset-0 bg-linear-to-t from-zoyd-black via-transparent to-transparent" />
         </div>
-        <div className="relative z-10 max-w-[1500px] mx-auto px-4 sm:px-6 py-12">
+        <div className="relative z-10 max-w-375 mx-auto px-4 sm:px-6 py-12">
           {backLink && <div className="flex items-center gap-3 mb-6">{backLink}</div>}
 
           <div className="flex flex-col lg:flex-row items-start lg:items-center gap-8">
@@ -239,7 +239,7 @@ export default function ProfileView({
             </div>
 
             {showProgression && lvl ? (
-              <div className={`${lvl.bg} border border-white/5 p-4 min-w-[210px] w-full sm:w-auto`}>
+              <div className={`${lvl.bg} border border-white/5 p-4 min-w-52.5 w-full sm:w-auto`}>
                 <div className={`text-[10px] font-mono font-black uppercase tracking-widest mb-2 ${lvl.color}`}>
                   {lvl.label}
                 </div>
@@ -269,7 +269,7 @@ export default function ProfileView({
             ) : null}
 
             {headerActions ? (
-              <div className="min-w-[210px] w-full sm:w-auto">{headerActions}</div>
+              <div className="min-w-52.5 w-full sm:w-auto">{headerActions}</div>
             ) : null}
           </div>
         </div>
@@ -278,7 +278,7 @@ export default function ProfileView({
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
         animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-        className="max-w-[1500px] mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 xl:grid-cols-[0.9fr_1.1fr] gap-8 relative z-10"
+        className="max-w-375 mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 xl:grid-cols-[0.9fr_1.1fr] gap-8 relative z-10"
       >
         <div className="space-y-6">
           <div className="space-y-4">

@@ -176,9 +176,9 @@ const PublicClassementsPage: React.FC = () => {
             nom="operatrice-studio"
             className="absolute inset-0 w-full h-full object-cover opacity-10 mix-blend-overlay grayscale pointer-events-none"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-zoyd-black via-zoyd-black/60 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-zoyd-black via-zoyd-black/60 to-transparent" />
         </div>
-        <div className="relative z-10 max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 pb-12">
+        <div className="relative z-10 max-w-375 mx-auto px-4 sm:px-6 md:px-8 pb-12">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 border border-zoyd-yellow flex items-center justify-center text-zoyd-yellow">
               <Trophy className="w-5 h-5" />
@@ -215,10 +215,10 @@ const PublicClassementsPage: React.FC = () => {
         </div>
       </header>
 
-      <main id="contenu-principal" tabIndex={-1} className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-12 relative z-10">
+      <main id="contenu-principal" tabIndex={-1} className="max-w-375 mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-12 relative z-10">
         <div className="relative">
-          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-zoyd-black to-transparent z-10" />
-          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-zoyd-black to-transparent z-10" />
+          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-6 bg-linear-to-r from-zoyd-black to-transparent z-10" />
+                    <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-6 bg-linear-to-l from-zoyd-black to-transparent z-10" />
           <div
             role="tablist"
             aria-label="Types de classements publics"

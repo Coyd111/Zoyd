@@ -229,7 +229,7 @@ export const BrLobbyCreatePanel: React.FC<{ onCreated?: (lobbyId: string) => voi
             proposer une map retiree du jeu. */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="br-map" className="block text-[10px] font-mono text-white/70 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <label htmlFor="br-map" className="text-[10px] font-mono text-white/70 uppercase tracking-wider mb-2 flex items-center gap-1.5">
               <MapIcon className="w-3 h-3" aria-hidden="true" /> Map
             </label>
             <select
@@ -251,7 +251,7 @@ export const BrLobbyCreatePanel: React.FC<{ onCreated?: (lobbyId: string) => voi
             )}
           </div>
           <div>
-            <label htmlFor="br-mode" className="block text-[10px] font-mono text-white/70 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <label htmlFor="br-mode" className="text-[10px] font-mono text-white/70 uppercase tracking-wider mb-2 flex items-center gap-1.5">
               <Swords className="w-3 h-3" aria-hidden="true" /> Mode
             </label>
             <select
@@ -279,7 +279,7 @@ export const BrLobbyCreatePanel: React.FC<{ onCreated?: (lobbyId: string) => voi
             pas. Les listes viennent du serveur (meme discipline que maps et
             modes). */}
         <div>
-          <label htmlFor="br-variant" className="block text-[10px] font-mono text-white/70 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+          <label htmlFor="br-variant" className="text-[10px] font-mono text-white/70 uppercase tracking-wider mb-2 flex items-center gap-1.5">
             <Swords className="w-3 h-3" aria-hidden="true" /> Variante en jeu
           </label>
           <select
@@ -301,7 +301,7 @@ export const BrLobbyCreatePanel: React.FC<{ onCreated?: (lobbyId: string) => voi
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="br-fee" className="block text-[10px] font-mono text-white/70 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <label htmlFor="br-fee" className="text-[10px] font-mono text-white/70 uppercase tracking-wider mb-2 flex items-center gap-1.5">
               <Coins className="w-3 h-3" aria-hidden="true" /> Pass (ZC)
             </label>
             <input
@@ -322,7 +322,7 @@ export const BrLobbyCreatePanel: React.FC<{ onCreated?: (lobbyId: string) => voi
             </p>
           </div>
           <div>
-            <label htmlFor="br-date" className="block text-[10px] font-mono text-white/70 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <label htmlFor="br-date" className="text-[10px] font-mono text-white/70 uppercase tracking-wider mb-2 flex items-center gap-1.5">
               <Calendar className="w-3 h-3" aria-hidden="true" /> Début (24 h à 48 h)
             </label>
             <input
@@ -337,7 +337,7 @@ export const BrLobbyCreatePanel: React.FC<{ onCreated?: (lobbyId: string) => voi
         </div>
 
         <div>
-          <label htmlFor="br-ranking" className="block text-[10px] font-mono text-white/70 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+          <label htmlFor="br-ranking" className="text-[10px] font-mono text-white/70 uppercase tracking-wider mb-2 flex items-center gap-1.5">
             <Trophy className="w-3 h-3" aria-hidden="true" /> Classement final
           </label>
           <select

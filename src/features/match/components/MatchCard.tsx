@@ -119,7 +119,7 @@ const MatchCard: React.FC<MatchCardProps> = React.memo(({
             />
           )}
           <div className="absolute inset-0 w-full h-full tactical-grid opacity-20" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-r from-black/90 via-black/50 to-transparent" />
           <div className="absolute inset-y-0 left-6 flex items-center z-10">
             <div className="flex flex-col">
               <span className="text-[10px] font-mono text-zoyd-yellow uppercase tracking-widest font-black mb-1">Carte choisie</span>

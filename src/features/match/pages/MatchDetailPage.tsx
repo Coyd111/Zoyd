@@ -743,7 +743,7 @@ const MatchDetailPage: React.FC = () => {
   if (!bootstrapReady) {
     return (
       <div className="min-h-dvh bg-zoyd-black text-white flex items-center justify-center safe-top safe-bottom">
-        <div className="max-w-[1500px] w-full px-4 py-8 space-y-4">
+        <div className="max-w-375 w-full px-4 py-8 space-y-4">
           <Skeleton className="h-8 w-48 bg-white/5" />
           <Skeleton className="h-40 w-full bg-white/5" />
           <div className="grid grid-cols-2 gap-4">
@@ -773,7 +773,7 @@ const MatchDetailPage: React.FC = () => {
     <div className="min-h-dvh bg-zoyd-black text-white scanline safe-top">
       <SEOHead title="Détails du match — ZOYD" description="Consulte les détails d'un match ZOYD." path={`/mj/match/${id ?? ''}`} noindex />
       <div className="fixed inset-0 tactical-grid opacity-10 pointer-events-none" />
-      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-10 relative z-10">
+      <div className="max-w-375 mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-10 relative z-10">
         <MatchHeader match={match} statusLabel={statusLabel} />
         <div className="grid xl:grid-cols-[1.15fr_0.85fr] gap-8">
           <div className="space-y-8 min-w-0">

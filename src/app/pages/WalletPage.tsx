@@ -413,7 +413,7 @@ if (!payoutCountry) {
               nom="duel-operateurs"
               className="absolute inset-0 w-full h-full object-cover opacity-10 mix-blend-overlay grayscale pointer-events-none"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-zoyd-black via-zoyd-black/80 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-r from-zoyd-black via-zoyd-black/80 to-transparent" />
             <div className="absolute inset-0 tactical-grid opacity-10" />
           </div>
           <div className="relative z-10">
@@ -451,7 +451,7 @@ if (!payoutCountry) {
                 <h2 className="text-xl font-display font-black italic text-white">{fundingCopy.title}</h2>
                 <p className="text-sm text-white/60 max-w-2xl">{fundingCopy.body}</p>
               </div>
-              <div className="grid sm:grid-cols-2 gap-3 min-w-full lg:min-w-[360px]">
+              <div className="grid sm:grid-cols-2 gap-3 min-w-full lg:min-w-90">
                 <FundingMetric label="Pass demande" value={formatZC(fundingPrompt.requiredAmount)} />
                 <FundingMetric
                   label={canResumeFundingFlow ? 'Solde pret' : 'A ajouter maintenant'}
@@ -587,7 +587,7 @@ if (!payoutCountry) {
                       onClick={() => setDepositAmount(preset.toString())}
                       aria-label={`Ajouter ${preset} ZC`}
                       aria-pressed={depositAmount === preset.toString()}
-                      className={`px-3 py-3 min-h-[44px] whitespace-nowrap touch-target border font-display font-bold transition-all ${
+                      className={`px-3 py-3 min-h-11 whitespace-nowrap touch-target border font-display font-bold transition-all ${
                         depositAmount === preset.toString()
                           ? 'bg-white/10 border-zoyd-yellow text-white'
                           : 'bg-white/5 border-white/10 hover:border-zoyd-yellow text-zoyd-yellow'
@@ -689,7 +689,7 @@ if (!payoutCountry) {
                 animate={false}
                     type="button"
                     onClick={() => setWithdrawAmount(String(cashBalance))}
-                    className="font-mono uppercase tracking-wider text-zoyd-yellow hover:text-white underline underline-offset-2 min-h-[44px] px-2"
+                    className="font-mono uppercase tracking-wider text-zoyd-yellow hover:text-white underline underline-offset-2 min-h-11 px-2"
                   >
                     Tout retirer
                   </Button>
@@ -849,7 +849,7 @@ const OperatorBadge = React.memo(({ operator }: { operator: PayoutOperator }) =>
 ));
 
 const BalanceCard = React.memo(({ label, numeric, hint, accent = false }: { label: string; numeric: number; hint: string; accent?: boolean }) => (
-  <Card className={accent ? 'bg-gradient-to-br from-zoyd-yellow/10 to-transparent border-zoyd-yellow' : ''}>
+  <Card className={accent ? 'bg-linear-to-br from-zoyd-yellow/10 to-transparent border-zoyd-yellow' : ''}>
     <CardHeader>
       <CardTitle className="text-white/60 text-sm">{label}</CardTitle>
     </CardHeader>

@@ -176,8 +176,8 @@ export default function LandingPage() {
           <div className="absolute inset-0 tactical-grid opacity-10" />
           <div className="absolute inset-0 scanline opacity-20" />
 
-          <div className="absolute left-[-10rem] top-24 h-[24rem] w-[24rem] rounded-full bg-zoyd-yellow/10 blur-[120px]" />
-          <div className="absolute right-[-7rem] top-40 h-[22rem] w-[22rem] rounded-full bg-zoyd-blue/10 blur-[110px]" />
+          <div className="absolute -left-40 top-24 h-96 w-96 rounded-full bg-zoyd-yellow/10 blur-[120px]" />
+          <div className="absolute -right-28 top-40 h-88 w-88 rounded-full bg-zoyd-blue/10 blur-[110px]" />
 
           <div className="relative z-10 max-w-[1600px] mx-auto px-5 md:px-8 pt-24 md:pt-32 pb-20 safe-bottom min-h-dvh flex items-center">
             <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-14 xl:gap-20 items-center w-full">
@@ -187,7 +187,7 @@ export default function LandingPage() {
                 transition={{ duration: 0.6 }}
                 className="max-w-3xl"
               >
-                <h1 className="text-[2.5rem] md:text-[5.5rem] xl:text-[6.8rem] leading-[0.84] font-display font-black uppercase italic tracking-[-0.05em] mb-7">
+                <h1 className="text-[2.5rem] md:text-[5.5rem] xl:text-[6.8rem] leading-[0.84] font-display font-black uppercase italic tracking-tighter mb-7">
                   L'Arène Ultime
                   <br />
                   de CODM en
@@ -381,7 +381,7 @@ export default function LandingPage() {
             <div className="grid md:grid-cols-2 gap-6">
               {/* Joueur Card */}
               <div
-                className="p-8 md:p-10 min-h-[310px] flex flex-col justify-between"
+                className="p-8 md:p-10 min-h-77.5 flex flex-col justify-between"
               >
                 <div>
                   <div className="text-[10px] font-mono uppercase tracking-[0.28em] mb-5 text-zoyd-blue">
@@ -414,7 +414,7 @@ export default function LandingPage() {
 
               {/* Arbitre Card */}
               <div
-                className="p-8 md:p-10 min-h-[310px] flex flex-col justify-between"
+                className="p-8 md:p-10 min-h-77.5 flex flex-col justify-between"
               >
                 <div>
                   <div className="text-[10px] font-mono uppercase tracking-[0.28em] mb-5 text-zoyd-yellow">

@@ -446,7 +446,7 @@ const CreateMatchPage: React.FC = () => {
                 size="md"
                 animate={false}
                   onClick={onStep1Submit}
-                  className="bg-white text-black w-full py-5 min-h-[44px] font-display font-black italic tracking-widest uppercase hover:bg-zoyd-yellow disabled:opacity-20 transition-all flex items-center justify-center gap-4"
+                  className="bg-white text-black w-full py-5 min-h-11 font-display font-black italic tracking-widest uppercase hover:bg-zoyd-yellow disabled:opacity-20 transition-all flex items-center justify-center gap-4"
                   disabled={!selectedFormat}
                   aria-label="Continuer à l'étape suivante"
                 >
@@ -492,7 +492,7 @@ const CreateMatchPage: React.FC = () => {
                       <label id="map-heading" className="text-[10px] font-mono font-black text-zoyd-blue tracking-widest uppercase mb-4 block underline">
                         02 / Carte choisie
                       </label>
-                      <div id="map-pool" role="radiogroup" aria-labelledby="map-heading" onKeyDown={onRadioGroupKeyDown} className="max-h-[400px] overflow-y-auto pr-1 scrollbar-hide grid grid-cols-2 md:grid-cols-4 gap-3">
+                      <div id="map-pool" role="radiogroup" aria-labelledby="map-heading" onKeyDown={onRadioGroupKeyDown} className="max-h-100 overflow-y-auto pr-1 scrollbar-hide grid grid-cols-2 md:grid-cols-4 gap-3">
                         {availableMaps.map((map) => (
                           <Button
                 variant="secondary"
@@ -513,7 +513,7 @@ const CreateMatchPage: React.FC = () => {
                                 className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${selectedMap === map ? 'opacity-80 mix-blend-normal' : 'opacity-40 mix-blend-luminosity hover:opacity-60'}`}
                               />
                             )}
-                            <div className={`absolute inset-0 bg-gradient-to-t ${selectedMap === map ? 'from-black/90 to-transparent' : 'from-black/80 to-black/20'}`} />
+                            <div className={`absolute inset-0 bg-linear-to-t ${selectedMap === map ? 'from-black/90 to-transparent' : 'from-black/80 to-black/20'}`} />
                             <span className={`relative z-10 flex h-full items-end p-3 text-xs font-display font-black italic uppercase tracking-wider ${selectedMap === map ? 'text-zoyd-blue' : 'text-white'}`}>
                               {map}
                             </span>
@@ -682,7 +682,7 @@ const CreateMatchPage: React.FC = () => {
                     <Button
                 variant="primary"
                 size="md"
-                animate={false} type="submit" aria-label="Le Pass — passer à l'étape suivante" className="flex-[2] bg-white text-black py-5 font-display font-black italic tracking-widest uppercase hover:bg-zoyd-yellow transition-all flex items-center justify-center gap-4 touch-target">
+                animate={false} type="submit" aria-label="Le Pass — passer à l'étape suivante" className="flex-2 bg-white text-black py-5 font-display font-black italic tracking-widest uppercase hover:bg-zoyd-yellow transition-all flex items-center justify-center gap-4 touch-target">
                       Le Pass <ChevronRight className="w-6 h-6" />
                     </Button>
                   </div>
@@ -831,13 +831,13 @@ const CreateMatchPage: React.FC = () => {
                     <Button
                 variant="secondary"
                 size="md"
-                animate={false} type="button" onClick={() => setCurrentStep(2)} aria-label="Retour à l'étape précédente" className="flex-1 border border-white/10 py-5 min-h-[44px] font-display font-black text-xs tracking-widest uppercase opacity-40 hover:opacity-100 flex items-center justify-center gap-2 touch-target">
+                animate={false} type="button" onClick={() => setCurrentStep(2)} aria-label="Retour à l'étape précédente" className="flex-1 border border-white/10 py-5 min-h-11 font-display font-black text-xs tracking-widest uppercase opacity-40 hover:opacity-100 flex items-center justify-center gap-2 touch-target">
                       <ChevronLeft className="w-4 h-4" /> Retour
                     </Button>
                     <Button
                 variant="primary"
                 size="md"
-                animate={false} type="submit" aria-label="Passer au récapitulatif" className="flex-[2] bg-white text-black py-5 min-h-[44px] font-display font-black italic tracking-widest uppercase hover:bg-zoyd-yellow transition-all flex items-center justify-center gap-4 touch-target">
+                animate={false} type="submit" aria-label="Passer au récapitulatif" className="flex-2 bg-white text-black py-5 min-h-11 font-display font-black italic tracking-widest uppercase hover:bg-zoyd-yellow transition-all flex items-center justify-center gap-4 touch-target">
                       Récapitulatif <ChevronRight className="w-6 h-6" />
                     </Button>
                   </div>
@@ -911,7 +911,7 @@ const CreateMatchPage: React.FC = () => {
                   <Button
                 variant="primary"
                 size="md"
-                animate={false} onClick={openPublishConfirm} disabled={isSubmitting} aria-label={publishLabel} className={`flex-[2] py-5 font-display font-black italic tracking-[0.1em] md:tracking-[0.2em] uppercase transition-all flex items-center justify-center gap-4 touch-target ${isSubmitting ? 'bg-white/50 text-black/50 cursor-not-allowed' : 'bg-white text-black hover:bg-zoyd-yellow'}`}>
+                animate={false} onClick={openPublishConfirm} disabled={isSubmitting} aria-label={publishLabel} className={`flex-2 py-5 font-display font-black italic tracking-widest md:tracking-[0.2em] uppercase transition-all flex items-center justify-center gap-4 touch-target ${isSubmitting ? 'bg-white/50 text-black/50 cursor-not-allowed' : 'bg-white text-black hover:bg-zoyd-yellow'}`}>
                     <span className="text-xs sm:text-sm">{publishLabel}</span> <ShieldCheck className="w-6 h-6" />
                   </Button>
                 </div>

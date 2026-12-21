@@ -40,7 +40,7 @@ export const MatchHeader: React.FC<MatchHeaderProps> = ({ match, statusLabel }) 
       </div>
     </div>
 
-    <header className="relative mb-10 overflow-hidden min-h-[300px] flex flex-col justify-end p-5 sm:p-8 -mx-4 sm:-mx-6 md:mx-0">
+    <header className="relative mb-10 overflow-hidden min-h-75 flex flex-col justify-end p-5 sm:p-8 -mx-4 sm:-mx-6 md:mx-0">
       {getMapImage(match.rules?.map) && (
         <img
           src={getMapImage(match.rules?.map)}
@@ -48,7 +48,7 @@ export const MatchHeader: React.FC<MatchHeaderProps> = ({ match, statusLabel }) 
           className="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity"
         />
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-zoyd-black via-zoyd-black/80 to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-t from-zoyd-black via-zoyd-black/80 to-transparent" />
       <div className="absolute inset-0 tactical-grid opacity-10 pointer-events-none" />
 
       <div className="relative z-10">

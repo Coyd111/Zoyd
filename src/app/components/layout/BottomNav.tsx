@@ -162,7 +162,7 @@ const BottomNav: React.FC = React.memo(() => {
       </Sheet>
 
       <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-zoyd-black/95 border-t border-white/10 safe-bottom backdrop-blur-xl">
-        <div className="flex items-center justify-around h-[4.5rem] relative">
+        <div className="flex items-center justify-around h-18 relative">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = location.pathname === item.path || (item.path !== '/mj' && location.pathname.startsWith(item.path));
@@ -180,7 +180,7 @@ const BottomNav: React.FC = React.memo(() => {
                 {isActive && (
                   <motion.div
                     layoutId="bottom-nav-indicator"
-                    className="absolute top-0 w-full h-[3px] bg-zoyd-yellow shadow-[0_4px_10px_rgba(255,230,0,0.5)]"
+                    className="absolute top-0 w-full h-0.75 bg-zoyd-yellow shadow-[0_4px_10px_rgba(255,230,0,0.5)]"
                   />
                 )}
                 <Icon className={cn("w-5 h-5 mb-1 transition-transform shrink-0", isActive ? "scale-110" : "")} />
@@ -209,13 +209,13 @@ const BottomNav: React.FC = React.memo(() => {
             {menuOpen && (
               <motion.div
                 layoutId="bottom-nav-indicator"
-                className="absolute top-0 w-full h-[3px] bg-zoyd-yellow shadow-[0_4px_10px_rgba(255,230,0,0.5)]"
+                className="absolute top-0 w-full h-0.75 bg-zoyd-yellow shadow-[0_4px_10px_rgba(255,230,0,0.5)]"
               />
             )}
-            <div className={cn("w-5 h-5 mb-1 flex flex-col items-center justify-center gap-[3px] transition-transform", menuOpen ? "scale-110" : "")}>
-              <span className="block w-4 h-[2px] bg-current rounded-full" />
-              <span className="block w-3 h-[2px] bg-current rounded-full" />
-              <span className="block w-4 h-[2px] bg-current rounded-full" />
+            <div className={cn("w-5 h-5 mb-1 flex flex-col items-center justify-center gap-0.75 transition-transform", menuOpen ? "scale-110" : "")}>
+                          <span className="block w-4 h-0.5 bg-current rounded-full" />
+                          <span className="block w-3 h-0.5 bg-current rounded-full" />
+                          <span className="block w-4 h-0.5 bg-current rounded-full" />
             </div>
             <span className="text-[10px] font-display font-black uppercase tracking-widest italic">PLUS</span>
           </Button>
